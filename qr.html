@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DEVI COFFEE DAY - All 12 Table QR Codes</title>
+  <title>DEVI COFFEE DAY - All 18 Table QR Codes</title>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     body { font-family: sans-serif; background: #fbf8f4; margin: 0; padding: 20px; text-align: center; color: #33180c; }
     h1 { margin-bottom: 4px; font-size: 24px; }
-    p.sub { color: #75675e; margin-bottom: 20px; font-weight: bold; }
-    .print-btn { background: #25D366; color: white; border: none; padding: 12px 28px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-bottom: 25px; }
+    p.sub { color: #75675e; margin-bottom: 16px; font-weight: bold; }
+    .controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+    .btn { border: none; padding: 12px 22px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+    .print-btn { background: #25D366; color: white; }
+    .filter-btn { background: #33180c; color: #e5b07b; }
+    .filter-btn.active { background: #d4a373; color: #33180c; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1000px; margin: auto; }
     .card { background: white; padding: 16px; border-radius: 12px; border: 2px solid #d4a373; box-shadow: 0 4px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .card.new-table { border-color: #25D366; }
     .card h2 { margin: 0 0 12px; font-size: 18px; color: #33180c; }
     .qr-box { padding: 6px; background: #fff; display: inline-block; }
     .card .hint { margin-top: 10px; font-size: 13px; color: #555; font-weight: bold; }
     @media print {
       body { background: white; padding: 0; }
-      .print-btn, p.sub { display: none; }
+      .controls, p.sub { display: none; }
       .grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
       .card { page-break-inside: avoid; border: 1.5px solid #33180c; box-shadow: none; }
     }
@@ -25,8 +30,13 @@
 </head>
 <body>
   <h1>☕ DEVI COFFEE DAY</h1>
-  <p class="sub">૧ થી ૧૨ ટેબલના સ્માર્ટ ઓર્ડરિંગ QR કોડ્સ</p>
-  <button class="print-btn" onclick="window.print()">🖨️ બધા QR કોડ પ્રિન્ટ કરો</button>
+  <p class="sub" id="subTitle">૧૩ થી ૧૮ (નવા ૬ ટેબલ) ના સ્માર્ટ ઓર્ડરિંગ QR કોડ્સ</p>
+  
+  <div class="controls">
+    <button class="btn filter-btn active" id="btnNew" onclick="renderQRs(13, 18, 'btnNew')">✨ ફક્ત નવા ૧૩ થી ૧૮ ટેબલ</button>
+    <button class="btn filter-btn" id="btnAll" onclick="renderQRs(1, 18, 'btnAll')">📋 બધા ૧ થી ૧૮ ટેબલ</button>
+    <button class="btn print-btn" onclick="window.print()">🖨️ QR કોડ પ્રિન્ટ કરો</button>
+  </div>
   
   <div class="grid" id="qrGrid"></div>
 
@@ -34,34 +44,47 @@
     const baseUrl = "https://ashokdscom-wq.github.io/Devi-Coffee-Day-Manu/?table=";
     const grid = document.getElementById("qrGrid");
 
-    for (let i = 1; i <= 12; i++) {
-      const card = document.createElement("div");
-      card.className = "card";
-      
-      const title = document.createElement("h2");
-      title.innerText = "ટેબલ નંબર: " + i;
-      card.appendChild(title);
+    function renderQRs(start, end, activeBtnId) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(activeBtnId).classList.add('active');
 
-      const qrContainer = document.createElement("div");
-      qrContainer.className = "qr-box";
-      card.appendChild(qrContainer);
+      document.getElementById('subTitle').innerText = 
+        start === 13 ? "૧૩ થી ૧૮ (નવા ૬ ટેબલ) ના સ્માર્ટ ઓર્ડરિંગ QR કોડ્સ" : "૧ થી ૧૮ (બધા ટેબલ) ના સ્માર્ટ ઓર્ડરિંગ QR કોડ્સ";
 
-      new QRCode(qrContainer, {
-        text: baseUrl + i,
-        width: 170,
-        height: 170,
-        colorDark : "#000000",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.M
-      });
+      grid.innerHTML = "";
 
-      const hint = document.createElement("div");
-      hint.className = "hint";
-      hint.innerText = "📱 સ્કેન કરીને ઓર્ડર આપો";
-      card.appendChild(hint);
+      for (let i = start; i <= end; i++) {
+        const card = document.createElement("div");
+        card.className = i >= 13 ? "card new-table" : "card";
+        
+        const title = document.createElement("h2");
+        title.innerText = "ટેબલ નંબર: " + i;
+        card.appendChild(title);
 
-      grid.appendChild(card);
+        const qrContainer = document.createElement("div");
+        qrContainer.className = "qr-box";
+        card.appendChild(qrContainer);
+
+        new QRCode(qrContainer, {
+          text: baseUrl + i,
+          width: 170,
+          height: 170,
+          colorDark : "#000000",
+          colorLight : "#ffffff",
+          correctLevel : QRCode.CorrectLevel.M
+        });
+
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.innerText = "📱 સ્કેન કરીને ઓર્ડર આપો";
+        card.appendChild(hint);
+
+        grid.appendChild(card);
+      }
     }
+
+    // ડિફોલ્ટ રૂપે નવા 6 ટેબલ (13 થી 18) બતાવશે
+    renderQRs(13, 18, 'btnNew');
   </script>
 </body>
 </html>
