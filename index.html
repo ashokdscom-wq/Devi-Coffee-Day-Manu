@@ -867,7 +867,6 @@
     const RESTAURANT_PHONE = "919898237900";
     const SHEET_ID = "1tmy2M5sRI8pNpvsgv_dwRXyIGitCTDlVUBDpQI2bjaU";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyv_3sImVVqtMJ8e8qUuHnwPy0waFcDxB-BhVXf8AQpU1Y1XP9w0PMwqBrOzFBlW5p2/exec";
-    const PIZZA_SIZES_KEY = "dcd_pizza_sizes_v1";
     const TOTAL_TABLES = 18;
 
     const params = new URLSearchParams(window.location.search);
@@ -1226,25 +1225,41 @@
     let cart = {};
     let activeCategory = 'hot-coffee';
 
-    function applySavedPizzaSizesToMenu() {
-      const savedMap = JSON.parse(localStorage.getItem(PIZZA_SIZES_KEY)) || {};
-      menuData.forEach(item => {
-        if (item.isPizza && Array.isArray(item.sizes) && savedMap[item.id]) {
-          item.sizes = item.sizes.map(s => {
-            const match = savedMap[item.id].find(x => x.name === s.name);
-            const isEn = match ? (match.enabled !== false) : (s.enabled !== false);
-            if (!isEn) {
-              const cartKey = item.id + '_' + s.name;
-              if (cart[cartKey]) delete cart[cartKey];
-            }
-            return { ...s, price: (match && match.price) || s.price, enabled: isEn };
-          });
-          const anySizeOn = item.sizes.some(s => s.enabled !== false);
-          if (!anySizeOn) {
-            item.isAvailable = false;
+    function applyStatusToMenuItem(item, statusVal) {
+      const st = String(statusVal || "on").toLowerCase().trim();
+      if (item.isPizza && Array.isArray(item.sizes)) {
+        const s8 = item.sizes.find(x => String(x.name).includes("8"));
+        const s11 = item.sizes.find(x => String(x.name).includes("11"));
+
+        if (st === "off" || st === "no" || st === "0" || st === "false" || st === "soldout" || st === "sold out") {
+          if (s8) s8.enabled = false;
+          if (s11) s11.enabled = false;
+          item.isAvailable = false;
+          delete cart[item.id + '_8 Inch'];
+          delete cart[item.id + '_11 Inch'];
+        } else if (st === "off-8") {
+          if (s8) s8.enabled = false;
+          if (s11) s11.enabled = true;
+          item.isAvailable = true;
+          delete cart[item.id + '_8 Inch'];
+        } else if (st === "off-11") {
+          if (s8) s8.enabled = true;
+          if (s11) s11.enabled = false;
+          item.isAvailable = true;
+          delete cart[item.id + '_11 Inch'];
+        } else {
+          if (s8) s8.enabled = true;
+          if (s11) s11.enabled = true;
+          item.isAvailable = true;
+        }
+      } else {
+        item.isAvailable = !["off", "no", "0", "false", "soldout", "sold out"].includes(st);
+        if (!item.isAvailable) {
+          for (let key in cart) {
+            if (cart[key].id === item.id) delete cart[key];
           }
         }
-      });
+      }
     }
 
     function applyRowStatus(rowId, statusVal, photoVal, priceVal) {
@@ -1252,23 +1267,13 @@
       if (!item) return;
 
       if (statusVal !== undefined && statusVal !== null && String(statusVal).trim() !== '') {
-        const status = String(statusVal).toUpperCase().trim();
-        item.isAvailable = (status !== 'OFF' && status !== 'NO' && status !== '0' && status !== 'FALSE' && status !== 'SOLDOUT' && status !== 'SOLD OUT');
+        applyStatusToMenuItem(item, statusVal);
       }
       if (photoVal !== undefined && photoVal !== null) {
         item.img = String(photoVal).trim();
       }
       if (priceVal !== undefined && priceVal !== null && !isNaN(Number(priceVal)) && Number(priceVal) > 0) {
         item.price = Number(priceVal);
-      }
-
-      if (!item.isAvailable) {
-        if (item.isPizza && Array.isArray(item.sizes)) {
-          item.sizes.forEach(s => { s.enabled = false; });
-        }
-        for (let key in cart) {
-          if (cart[key].id === item.id) delete cart[key];
-        }
       }
     }
 
@@ -1316,7 +1321,6 @@
         } catch (err) {}
       }
 
-      applySavedPizzaSizesToMenu();
       updateTotal();
       renderMenu();
       if (document.getElementById('billModal').classList.contains('active')) {
@@ -1361,7 +1365,7 @@
           renderCategories();
           renderMenu();
         };
-        nav.appendChild(btn);
+        nav.appendChild(b);
       });
 
       const currentCatObj = categoriesList.find(c => c.id === activeCategory);
@@ -1759,7 +1763,6 @@
     }
 
     document.getElementById('lblTableNum').innerText = UI_TRANSLATIONS[currentLang].tableText;
-    applySavedPizzaSizesToMenu();
     renderCategories();
     renderMenu();
     syncWithSheet();
