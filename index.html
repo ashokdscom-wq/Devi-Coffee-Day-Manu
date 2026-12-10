@@ -17,98 +17,284 @@
       --text-muted: #5c5249;
       --border-color: #e5d5c5;
       --veg-green: #0d8235;
+      --jain-green: #15803d;
       --whatsapp: #25D366;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background-color: var(--bg); color: var(--text-dark); padding-bottom: 120px; overflow-x: hidden; }
 
+    /* ====== WELCOME SPLASH SCREEN ====== */
     #welcomeSplash {
       position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
       background: radial-gradient(circle at center, #2e1509 0%, #150803 100%);
       z-index: 99999;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    #welcomeSplash.fade-out { opacity: 0; transform: scale(1.05); pointer-events: none; }
+    #welcomeSplash.fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
     .splash-logo-box {
-      width: 110px; height: 110px; border-radius: 50%;
-      background: #eedcc9; border: 3px solid var(--accent-gold);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #eedcc9;
+      border: 3px solid var(--accent-gold);
       box-shadow: 0 0 25px rgba(229, 176, 123, 0.45);
-      overflow: hidden; margin-bottom: 18px;
-      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      margin-bottom: 18px;
+      animation: pulseLogo 2s infinite alternate ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .splash-logo-box img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.2); }
-    .splash-tagline-top { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-gold); font-weight: 700; margin-bottom: 6px; }
-    .splash-brand-title { font-family: 'Playfair Display', serif; font-size: 28px; color: #ffffff; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 10px; }
-    .splash-divider { width: 60px; height: 2px; background: var(--accent-gold); margin: 8px auto 14px; border-radius: 2px; }
-    .splash-quote { font-size: 14px; color: #f1ede7; font-weight: 600; line-height: 1.5; max-width: 280px; }
-    .splash-subtext { font-size: 11px; color: var(--accent-gold); margin-top: 10px; letter-spacing: 0.5px; }
+    .splash-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(2.2);
+    }
+    @keyframes pulseLogo {
+      0% { transform: scale(0.96); box-shadow: 0 0 15px rgba(229, 176, 123, 0.3); }
+      100% { transform: scale(1.04); box-shadow: 0 0 30px rgba(229, 176, 123, 0.6); }
+    }
+    .splash-tagline-top {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .splash-brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+    }
+    .splash-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--accent-gold);
+      margin: 8px auto 14px;
+      border-radius: 2px;
+    }
+    .splash-quote {
+      font-size: 14px;
+      color: #f1ede7;
+      font-weight: 600;
+      line-height: 1.5;
+      max-width: 280px;
+    }
+    .splash-subtext {
+      font-size: 11px;
+      color: var(--accent-gold);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
 
+    /* Header */
     .header {
-      position: relative; padding: 16px; text-align: center; color: #fff;
-      overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.35);
-      min-height: 200px; display: flex; flex-direction: column; justify-content: center;
+      position: relative;
+      padding: 16px;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .header-bg-slider { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; background: #1f0d05; }
-    .slide-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease-in-out; }
+
+    .header-bg-slider {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+      background: #1f0d05;
+    }
+    .slide-img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+    }
     .slide-img.active { opacity: 1; }
-    .header-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.85) 100%); z-index: 2; }
+
+    .header-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.85) 100%);
+      z-index: 2;
+    }
+
     .header-content { position: relative; z-index: 3; }
 
-    .lang-switcher { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
-    .lang-btn {
-      background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.4);
-      color: #ffffff; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer;
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .lang-btn.active { background: var(--accent-gold); color: var(--primary); border-color: var(--accent-gold); }
+    .lang-btn {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .lang-btn.active {
+      background: var(--accent-gold);
+      color: var(--primary);
+      border-color: var(--accent-gold);
+    }
 
     .brand-logo-wrap {
-      width: 76px; height: 76px; margin: 0 auto 6px; border-radius: 50%;
-      background: #eedcc9; border: 2px solid var(--accent-gold); overflow: hidden;
-      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: #eedcc9;
+      border: 2px solid var(--accent-gold);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
     }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(2.4); }
-    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 1.2px; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
-    .brand-sub { font-size: 10px; letter-spacing: 2px; color: var(--accent-gold); text-transform: uppercase; font-weight: 800; text-shadow: 0 2px 6px rgba(0,0,0,0.9); }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(2.4);
+    }
 
-    .top-controls { max-width: 900px; margin: auto; padding: 10px 12px 6px; }
-    .service-bar { display: flex; gap: 8px; margin-bottom: 8px; }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    }
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      font-weight: 800;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    }
+
+    /* Top Action Bar (Service & Search) */
+    .top-controls {
+      max-width: 900px;
+      margin: auto;
+      padding: 10px 12px 6px;
+    }
+    .service-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
     .service-btn {
-      flex: 1; background: #ffffff; border: 1.5px solid var(--border-color);
-      padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      color: var(--primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+      flex: 1;
+      background: #ffffff;
+      border: 1.5px solid var(--border-color);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
     }
     .search-box input {
-      width: 100%; padding: 10px 14px; border-radius: 10px;
-      border: 1.5px solid var(--border-color); outline: none; font-size: 13px; background: #ffffff;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      outline: none;
+      font-size: 13px;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
     }
 
+    /* 2-COLUMN MAIN LAYOUT */
     .layout-wrapper {
-      display: flex; max-width: 900px; margin: 8px auto 0;
-      height: calc(100vh - 250px); min-height: 480px; border-top: 1px solid var(--border-color);
+      display: flex;
+      max-width: 900px;
+      margin: 8px auto 0;
+      height: calc(100vh - 250px);
+      min-height: 480px;
+      border-top: 1px solid var(--border-color);
     }
 
+    /* Left Sidebar: Categories */
     .categories-nav {
-      width: 98px; min-width: 98px; background: #f4ede4;
-      overflow-y: auto; overflow-x: hidden; padding: 6px 4px 60px;
-      display: flex; flex-direction: column; gap: 7px;
-      border-right: 1.5px solid var(--border-color); scrollbar-width: none;
+      width: 98px;
+      min-width: 98px;
+      background: #f4ede4;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 6px 4px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-right: 1.5px solid var(--border-color);
+      scrollbar-width: none;
     }
     .categories-nav::-webkit-scrollbar { display: none; }
 
     .cat-btn {
-      width: 100%; border-radius: 12px; padding: 8px 4px; cursor: pointer; text-align: center;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.04); border: 1.5px solid transparent;
+      width: 100%;
+      border-radius: 12px;
+      padding: 8px 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      border: 1.5px solid transparent;
     }
     .cat-btn .cat-icon { font-size: 20px; line-height: 1; }
-    .cat-btn .cat-name { font-size: 11px; font-weight: 800; line-height: 1.15; word-break: break-word; }
+    .cat-btn .cat-name {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      word-break: break-word;
+    }
 
+    /* Category Specific Colors */
     .cat-btn-hot-coffee    { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .cat-btn-hot-chocolate { background: #fce7f3; color: #9d174d; border-color: #fbcfe8; }
     .cat-btn-cold-coffee   { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
@@ -132,47 +318,103 @@
     .cat-btn-jain          { background: #d1fae5; color: #065f46; border-color: #34d399; font-weight: 800; }
     .cat-btn-extra         { background: #f3f4f6; color: #1f2937; border-color: #d1d5db; }
 
+    /* Active Category Style */
     .cat-btn.active {
-      background: var(--primary) !important; color: #ffffff !important;
-      border-color: var(--accent-gold) !important; transform: scale(0.96);
+      background: var(--primary) !important;
+      color: #ffffff !important;
+      border-color: var(--accent-gold) !important;
+      transform: scale(0.96);
+      box-shadow: 0 4px 10px rgba(31, 13, 5, 0.35);
     }
     .cat-btn.active .cat-name { color: #ffffff !important; }
 
-    .menu-scroll-area { flex: 1; overflow-y: auto; padding: 8px 10px 80px; }
-    .active-cat-header {
-      font-size: 15px; font-weight: 800; color: var(--primary);
-      margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1.5px solid var(--border-color);
-      display: flex; align-items: center; gap: 6px;
+    /* Right Side: Menu Items Content */
+    .menu-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 80px;
     }
 
+    .active-cat-header {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Jain Info Banner */
     .jain-info-banner {
       background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      border: 1.5px solid #6ee7b7; border-radius: 10px; padding: 8px 12px;
-      margin-bottom: 10px; font-size: 11px; color: #065f46; font-weight: 700;
-      display: none; align-items: center; gap: 8px;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: #065f46;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 5px rgba(16, 185, 129, 0.1);
     }
 
     .menu-card {
-      background: var(--card-bg); border-radius: 12px; padding: 12px 10px;
-      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; border: 1.5px solid var(--border-color); box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
     }
     .menu-card.disabled { opacity: 0.55; background: #f1ece7; }
 
+    /* Item Image Thumbnail */
     .item-thumb-wrap {
-      width: 66px; height: 66px; border-radius: 10px; overflow: hidden;
-      border: 1.5px solid var(--border-color); background: #f7efe6; flex-shrink: 0; cursor: pointer;
+      width: 66px;
+      height: 66px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-color);
+      background: #f7efe6;
+      flex-shrink: 0;
+      cursor: pointer;
     }
-    .item-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     .item-details { flex: 1; min-width: 0; }
     .item-top { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; flex-wrap: wrap; }
     .veg-icon {
-      width: 14px; height: 14px; border: 1.5px solid var(--veg-green);
-      display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--veg-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      flex-shrink: 0;
     }
     .veg-icon span { width: 6px; height: 6px; background: var(--veg-green); border-radius: 50%; }
-    .item-badge { font-size: 9px; padding: 2px 5px; border-radius: 5px; font-weight: 800; text-transform: uppercase; }
+    .item-badge {
+      font-size: 9px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
     .badge-bestseller { background: #fff1d6; color: #8a5300; }
     .badge-special { background: #fee2e2; color: #991b1b; }
     .badge-jain { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
@@ -181,108 +423,280 @@
     .item-desc { font-size: 11px; color: var(--text-muted); line-height: 1.3; margin: 2px 0 5px; }
     .item-price { font-size: 15px; font-weight: 800; color: var(--primary); }
 
+    /* Quantity Controls */
     .qty-controls {
-      display: flex; align-items: center; background: #f7efe6; border-radius: 8px;
-      padding: 2px 4px; border: 1.5px solid var(--border-color); flex-shrink: 0; gap: 4px;
+      display: flex;
+      align-items: center;
+      background: #f7efe6;
+      border-radius: 8px;
+      padding: 2px 4px;
+      border: 1.5px solid var(--border-color);
+      flex-shrink: 0;
+      gap: 4px;
     }
     .qty-btn {
-      background: #ffffff; color: var(--primary); border: 1px solid #d9c7b5;
-      width: 26px; height: 26px; border-radius: 6px; font-size: 15px; font-weight: 800;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid #d9c7b5;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .qty-count { min-width: 20px; text-align: center; font-weight: 800; font-size: 13px; color: var(--primary); }
     .soldout-tag {
-      font-size: 10px; font-weight: 800; color: #dc2626; background: #fef2f2;
-      padding: 4px 6px; border-radius: 5px; border: 1px solid #fecaca; flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fef2f2;
+      padding: 4px 6px;
+      border-radius: 5px;
+      border: 1px solid #fecaca;
+      flex-shrink: 0;
     }
 
+    /* Note & Social Footer */
     .note-section { padding: 8px 4px; }
     .note-section input {
-      width: 100%; padding: 10px 14px; border-radius: 10px;
-      border: 1.5px solid var(--border-color); background: #ffffff; font-size: 12px; outline: none;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #ffffff;
+      font-size: 12px;
+      outline: none;
     }
-    .social-footer { text-align: center; padding: 10px 4px; }
+    .social-footer {
+      text-align: center;
+      padding: 10px 4px;
+    }
     .instagram-link {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700;
-      text-decoration: none; padding: 6px 14px; border-radius: 20px;
-      color: #9d2d6d; background: #fdf0f7; border: 1px solid #f8c8e3;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      color: #9d2d6d;
+      background: #fdf0f7;
+      border: 1px solid #f8c8e3;
     }
 
+    /* Bottom Cart Bar */
     .cart-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff;
-      padding: 8px 16px; box-shadow: 0 -4px 15px rgba(0,0,0,0.12);
-      border-top: 1.5px solid var(--border-color); z-index: 999;
-      display: flex; align-items: center; justify-content: space-between;
-      max-width: 900px; margin: auto; transition: transform 0.2s ease;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      padding: 8px 16px;
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.12);
+      border-top: 1.5px solid var(--border-color);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 900px;
+      margin: auto;
+      transition: transform 0.2s ease;
     }
-    .cart-bar.cart-bump { transform: scale(1.02); }
-    .cart-info { cursor: pointer; display: flex; flex-direction: column; }
+    .cart-bar.cart-bump {
+      transform: scale(1.02);
+    }
+    .cart-info {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
     .cart-total-price { font-size: 17px; font-weight: 800; color: var(--primary); }
     .cart-gst-hint { font-size: 10px; color: var(--text-muted); font-weight: 700; }
-    .view-bill-btn { font-size: 11px; color: var(--primary); font-weight: 800; text-decoration: underline; }
+    .view-bill-btn {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: underline;
+    }
     .btn-whatsapp {
-      background: var(--whatsapp); color: #ffffff; border: none; padding: 10px 18px;
-      border-radius: 10px; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; cursor: pointer;
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
     }
 
+    /* Payment Badge in Bill */
     .payment-methods-strip {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      font-size: 11px; font-weight: 700; color: var(--text-muted); background: #f6f0ea;
-      padding: 6px 10px; border-radius: 8px; margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f6f0ea;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 10px;
     }
 
+    /* Modals */
     .modal-overlay {
-      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 1000;
-      align-items: flex-end; justify-content: center;
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      align-items: flex-end;
+      justify-content: center;
     }
     .modal-overlay.active { display: flex; }
-    .modal-overlay.center-modal { align-items: center; padding: 20px; }
+    .modal-overlay.center-modal {
+      align-items: center;
+      padding: 20px;
+    }
     .bill-sheet {
-      background: #ffffff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0;
-      padding: 18px 16px 20px; max-height: 85vh; overflow-y: auto;
+      background: #ffffff;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
     }
     .bill-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 10px; border-bottom: 1.5px dashed var(--border-color); margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed var(--border-color);
+      margin-bottom: 12px;
     }
     .bill-header h3 { font-size: 17px; color: var(--primary); font-weight: 800; }
     .btn-close {
-      background: #f1ece7; border: none; width: 30px; height: 30px; border-radius: 50%;
-      font-size: 15px; font-weight: 800; cursor: pointer; color: var(--primary);
+      background: #f1ece7;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--primary);
     }
     .bill-items-list { margin-bottom: 14px; }
-    .bill-item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f4ece4; }
+    .bill-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f4ece4;
+    }
     .bill-item-info { flex: 1; }
     .bill-item-name { font-size: 13px; font-weight: 700; color: #222; }
     .bill-item-opt { font-size: 11px; color: #d97706; font-weight: 700; }
     .bill-item-price { font-size: 12px; color: var(--text-muted); }
-    .bill-summary-box { background: #fdfaf6; border: 1.5px solid var(--border-color); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
-    .summary-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
-    .summary-row.total-row { font-size: 15px; font-weight: 800; color: var(--primary); border-top: 1.5px dashed var(--border-color); padding-top: 8px; margin-top: 6px; margin-bottom: 0; }
+    .bill-summary-box {
+      background: #fdfaf6;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .summary-row.total-row {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      border-top: 1.5px dashed var(--border-color);
+      padding-top: 8px;
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
     .btn-order-modal {
-      width: 100%; background: var(--whatsapp); color: #ffffff; border: none; padding: 12px;
-      border-radius: 12px; font-size: 15px; font-weight: 800; display: flex; align-items: center;
-      justify-content: center; gap: 8px; cursor: pointer; margin-top: 14px;
+      width: 100%;
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
     }
 
+    /* Option Modal & Photo Preview Modal */
     .option-dialog {
-      background: #ffffff; width: 100%; max-width: 340px; border-radius: 16px;
-      padding: 20px 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      background: #ffffff;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
     }
     .option-dialog h4 { font-size: 16px; color: var(--primary); font-weight: 800; margin-bottom: 5px; }
     .option-dialog p { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
     .option-buttons { display: flex; flex-direction: column; gap: 8px; }
     .btn-option-item {
-      width: 100%; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 800;
-      cursor: pointer; border: 1.5px solid var(--border-color); background: #fdfaf6; color: var(--primary);
-      display: flex; justify-content: space-between; align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid var(--border-color);
+      background: #fdfaf6;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .photo-preview-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; border: 1.5px solid var(--border-color); }
+    .photo-preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--border-color);
+    }
   </style>
 </head>
 <body>
 
+  <!-- WELCOME SPLASH SCREEN -->
   <div id="welcomeSplash">
     <div class="splash-logo-box">
       <img src="logo.jpg" alt="DEVI COFFEE DAY" onerror="this.onerror=null; this.src='logo.png';">
@@ -294,6 +708,7 @@
     <div class="splash-subtext">✨ Fresh Coffee • Delicious Bites • 100% Pure Jain & Veg ✨</div>
   </div>
 
+  <!-- Header -->
   <header class="header">
     <div class="header-bg-slider" id="bgSlider">
       <div class="slide-img active" style="background-image: url('banner1.jpg'), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800');"></div>
@@ -319,6 +734,7 @@
     </div>
   </header>
 
+  <!-- Top Controls (Service & Search) -->
   <div class="top-controls">
     <div class="service-bar">
       <button class="service-btn" onclick="sendServiceReq('water')">💧 <span id="lblWater">પાણી મંગાવો</span></button>
@@ -329,10 +745,14 @@
     </div>
   </div>
 
+  <!-- 2-Column Main Layout: Left Vertical Categories, Right Menu Content -->
   <div class="layout-wrapper">
+    <!-- Left Vertical Category Sidebar -->
     <nav class="categories-nav" id="categoryNav"></nav>
 
+    <!-- Right Scrollable Menu Items -->
     <main class="menu-scroll-area">
+      <!-- Special Jain Info Strip -->
       <div id="jainBannerStrip" class="jain-info-banner">
         <span>🌱</span>
         <div><b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)</div>
@@ -341,10 +761,12 @@
       <div class="active-cat-header" id="currentCategoryTitle">☕ Hot Coffee</div>
       <div id="menuList"></div>
 
+      <!-- Note Input -->
       <div class="note-section">
         <input type="text" id="orderNote" placeholder="✍️ કોઈ ખાસ નોંધ? (દા.ત. Less Spicy, Jain)">
       </div>
 
+      <!-- Social Footer -->
       <div class="social-footer">
         <a href="https://instagram.com/devicoffeeday" target="_blank" class="instagram-link">
           📸 Instagram: <b>@devicoffeeday</b>
@@ -353,6 +775,7 @@
     </main>
   </div>
 
+  <!-- Bottom Cart Bar -->
   <footer class="cart-bar" id="cartBar">
     <div class="cart-info" onclick="openBillModal()">
       <span style="font-size:11px; color:var(--text-muted); font-weight:700;" id="cartCount">0 આઇટમ્સ સિલેક્ટ કરી</span>
@@ -364,6 +787,7 @@
     </button>
   </footer>
 
+  <!-- Option Modal (Pizza Sizes / Jain Maggi) -->
   <div class="modal-overlay center-modal" id="optionModal" onclick="closeOptionModal(event)">
     <div class="option-dialog" onclick="event.stopPropagation()">
       <div id="optionModalIcon" style="font-size:32px; margin-bottom:6px;">🍕</div>
@@ -374,6 +798,7 @@
     </div>
   </div>
 
+  <!-- Photo Preview Modal -->
   <div class="modal-overlay center-modal" id="photoModal" onclick="closePhotoModal()">
     <div class="option-dialog" onclick="event.stopPropagation()">
       <img id="photoModalImg" class="photo-preview-img" src="" alt="">
@@ -383,6 +808,7 @@
     </div>
   </div>
 
+  <!-- Bill Modal -->
   <div class="modal-overlay" id="billModal" onclick="closeBillModal(event)">
     <div class="bill-sheet" onclick="event.stopPropagation()">
       <div class="bill-header">
@@ -395,6 +821,7 @@
 
       <div class="bill-items-list" id="billItemsContainer"></div>
 
+      <!-- Calculation Details -->
       <div class="bill-summary-box">
         <div class="summary-row">
           <span id="lblSubtotal">આઇટમ સબટોટલ (AMOUNT):</span>
@@ -426,11 +853,12 @@
   </div>
 
   <script>
-    window.addEventListener("load", () => {
+    // Splash screen auto dismiss after 1.8 seconds
+    window.addEventListener('load', () => {
       setTimeout(() => {
-        const splash = document.getElementById("welcomeSplash");
+        const splash = document.getElementById('welcomeSplash');
         if (splash) {
-          splash.classList.add("fade-out");
+          splash.classList.add('fade-out');
           setTimeout(() => splash.remove(), 800);
         }
       }, 1800);
@@ -439,23 +867,25 @@
     const RESTAURANT_PHONE = "919898237900";
     const SHEET_ID = "1tmy2M5sRI8pNpvsgv_dwRXyIGitCTDlVUBDpQI2bjaU";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyv_3sImVVqtMJ8e8qUuHnwPy0waFcDxB-BhVXf8AQpU1Y1XP9w0PMwqBrOzFBlW5p2/exec";
+    const PIZZA_SIZES_KEY = "dcd_pizza_sizes_v1";
     const TOTAL_TABLES = 18;
 
     const params = new URLSearchParams(window.location.search);
-    const rawTable = parseInt(params.get("table") || params.get("Table") || params.get("t") || "1", 10);
-    const tableNumber = (!isNaN(rawTable) && rawTable >= 1 && rawTable <= TOTAL_TABLES) ? String(rawTable) : "1";
+    const rawTable = parseInt(params.get('table') || params.get('Table') || params.get('t') || '1', 10);
+    const tableNumber = (!isNaN(rawTable) && rawTable >= 1 && rawTable <= TOTAL_TABLES) ? String(rawTable) : '1';
 
-    let currentLang = "gu";
+    let currentLang = 'gu';
     let pendingItem = null;
 
-    const bgSlides = Array.from(document.querySelectorAll(".slide-img"));
+    // Background Slider
+    const bgSlides = Array.from(document.querySelectorAll('.slide-img'));
     let currentBgIdx = 0;
 
     setInterval(() => {
       if (bgSlides.length <= 1) return;
-      bgSlides[currentBgIdx].classList.remove("active");
+      bgSlides[currentBgIdx].classList.remove('active');
       currentBgIdx = (currentBgIdx + 1) % bgSlides.length;
-      bgSlides[currentBgIdx].classList.add("active");
+      bgSlides[currentBgIdx].classList.add('active');
     }, 3000);
 
     const UI_TRANSLATIONS = {
@@ -468,7 +898,7 @@
         orderBtn: "ઓર્ડર કરો",
         gstInclusive: "(GST સહિત) બિલ જુઓ 📋",
         billTitle: "🧾 તમારો ઓર્ડર (બિલ)",
-        tableText: "ટેબલ નંબર: " + tableNumber + " / " + TOTAL_TABLES,
+        tableText: `ટેબલ નંબર: ${tableNumber} / ${TOTAL_TABLES}`,
         subtotal: "આઇટમ સબટોટલ (AMOUNT):",
         grandTotal: "કુલ રકમ (GRAND TOTAL):",
         sendBtn: "Send Order on WhatsApp",
@@ -486,7 +916,7 @@
         orderBtn: "Place Order",
         gstInclusive: "(Incl. GST) View Bill 📋",
         billTitle: "🧾 Your Order (Bill)",
-        tableText: "Table Number: " + tableNumber + " / " + TOTAL_TABLES,
+        tableText: `Table Number: ${tableNumber} / ${TOTAL_TABLES}`,
         subtotal: "Item Amount (Subtotal):",
         grandTotal: "Grand Total:",
         sendBtn: "Send Order on WhatsApp",
@@ -504,7 +934,7 @@
         orderBtn: "ऑर्डर करें",
         gstInclusive: "(GST सहित) बिल देखें 📋",
         billTitle: "🧾 आपका ऑर्डर (बिल)",
-        tableText: "टेबल नंबर: " + tableNumber + " / " + TOTAL_TABLES,
+        tableText: `टेबल नंबर: ${tableNumber} / ${TOTAL_TABLES}`,
         subtotal: "आइटम सबटोटल (AMOUNT):",
         grandTotal: "कुल राशि (GRAND TOTAL):",
         sendBtn: "Send Order on WhatsApp",
@@ -516,271 +946,326 @@
     };
 
     const categoriesList = [
-      { id: "hot-coffee", icon: "☕", en: "Hot Coffee", gu: "Hot Coffee", hi: "हॉट कॉफ़ी", colorClass: "cat-btn-hot-coffee" },
-      { id: "hot-chocolate", icon: "🍫", en: "Hot Choco", gu: "Hot Choco", hi: "हૉટ ચોકલેટ", colorClass: "cat-btn-hot-chocolate" },
-      { id: "cold-coffee", icon: "🥤", en: "Cold Coffee", gu: "Cold Coffee", hi: "कोल्ड कॉफ़ी", colorClass: "cat-btn-cold-coffee" },
-      { id: "ice-blended", icon: "🧊", en: "Ice Blended", gu: "Ice Blended", hi: "आइस ब्लेंडेड", colorClass: "cat-btn-ice-blended" },
-      { id: "ice-latte", icon: "🧋", en: "Ice Latte", gu: "Ice Latte", hi: "આઇસ લાટે", colorClass: "cat-btn-ice-latte" },
-      { id: "mocktails", icon: "🍹", en: "Mocktails", gu: "Mocktails", hi: "मॉकटेल", colorClass: "cat-btn-mocktails" },
-      { id: "thick-shakes", icon: "🥤", en: "Thick Shakes", gu: "Thick Shakes", hi: "थिक शेक्स", colorClass: "cat-btn-thick-shakes" },
-      { id: "iced-coffee", icon: "🧊", en: "Iced Coffee", gu: "Iced Coffee", hi: "आइस्ड कॉफ़ी", colorClass: "cat-btn-iced-coffee" },
-      { id: "iced-tea", icon: "🧋", en: "Iced Tea", gu: "Iced Tea", hi: "आइस्ड टी", colorClass: "cat-btn-iced-tea" },
-      { id: "appetizers", icon: "🍟", en: "Appetisers", gu: "Appetisers", hi: "ऐपेटाइज़र", colorClass: "cat-btn-appetizers" },
-      { id: "toast", icon: "🍞", en: "Toast", gu: "Toast", hi: "ટોસ્ટ", colorClass: "cat-btn-toast" },
-      { id: "sandwich", icon: "🥪", en: "Sandwich", gu: "Sandwich", hi: "સैंडવિચ", colorClass: "cat-btn-sandwich" },
-      { id: "club-sandwich", icon: "🥪", en: "Club Sand.", gu: "Club Sand.", hi: "ક્લબ સેન્ડવિચ", colorClass: "cat-btn-club-sandwich" },
-      { id: "garlic-bread", icon: "🥖", en: "Garlic Bread", gu: "Garlic Bread", hi: "ગાર્લિક બ્રેડ", colorClass: "cat-btn-garlic-bread" },
-      { id: "pasta", icon: "🍝", en: "Pasta", gu: "Pasta", hi: "પાસ્તા", colorClass: "cat-btn-pasta" },
-      { id: "pizza", icon: "🍕", en: "Pizza", gu: "Pizza", hi: "पिज़्ज़ा", colorClass: "cat-btn-pizza" },
-      { id: "maggi", icon: "🍜", en: "Maggi", gu: "Maggi", hi: "मैगी", colorClass: "cat-btn-maggi" },
-      { id: "nachos", icon: "🧀", en: "Nachos", gu: "Nachos", hi: "નાચોસ", colorClass: "cat-btn-nachos" },
-      { id: "rice-bowl", icon: "🍚", en: "Rice Bowl", gu: "Rice Bowl", hi: "રાઇસ બાઉલ", colorClass: "cat-btn-rice-bowl" },
-      { id: "dessert", icon: "🍨", en: "Dessert", gu: "Dessert", hi: "ડેઝર્ટ", colorClass: "cat-btn-dessert" },
-      { id: "jain", icon: "🌱", en: "Pure Jain", gu: "જૈન સ્પેશિયલ", hi: "जैन स्पेशल", colorClass: "cat-btn-jain" },
-      { id: "extra", icon: "➕", en: "Extra", gu: "Extra", hi: "એક્સ્ટ્રા", colorClass: "cat-btn-extra" }
+      { id: 'hot-coffee', icon: '☕', en: 'Hot Coffee', gu: 'Hot Coffee', hi: 'हॉट कॉफ़ी', colorClass: 'cat-btn-hot-coffee' },
+      { id: 'hot-chocolate', icon: '🍫', en: 'Hot Choco', gu: 'Hot Choco', hi: 'हૉટ ચોકલેટ', colorClass: 'cat-btn-hot-chocolate' },
+      { id: 'cold-coffee', icon: '🥤', en: 'Cold Coffee', gu: 'Cold Coffee', hi: 'कोल्ड कॉफ़ी', colorClass: 'cat-btn-cold-coffee' },
+      { id: 'ice-blended', icon: '🧊', en: 'Ice Blended', gu: 'Ice Blended', hi: 'आइस ब्लेंडेड', colorClass: 'cat-btn-ice-blended' },
+      { id: 'ice-latte', icon: '🧋', en: 'Ice Latte', gu: 'Ice Latte', hi: 'આઇસ લાટે', colorClass: 'cat-btn-ice-latte' },
+      { id: 'mocktails', icon: '🍹', en: 'Mocktails', gu: 'Mocktails', hi: 'मॉकटेल', colorClass: 'cat-btn-mocktails' },
+      { id: 'thick-shakes', icon: '🥤', en: 'Thick Shakes', gu: 'Thick Shakes', hi: 'थिक शेक्स', colorClass: 'cat-btn-thick-shakes' },
+      { id: 'iced-coffee', icon: '🧊', en: 'Iced Coffee', gu: 'Iced Coffee', hi: 'आइस्ड कॉफ़ी', colorClass: 'cat-btn-iced-coffee' },
+      { id: 'iced-tea', icon: '🧋', en: 'Iced Tea', gu: 'Iced Tea', hi: 'आइस्ड टी', colorClass: 'cat-btn-iced-tea' },
+      { id: 'appetizers', icon: '🍟', en: 'Appetisers', gu: 'Appetisers', hi: 'ऐपेटाइज़र', colorClass: 'cat-btn-appetizers' },
+      { id: 'toast', icon: '🍞', en: 'Toast', gu: 'Toast', hi: 'ટોસ્ટ', colorClass: 'cat-btn-toast' },
+      { id: 'sandwich', icon: '🥪', en: 'Sandwich', gu: 'Sandwich', hi: 'સैंडવિચ', colorClass: 'cat-btn-sandwich' },
+      { id: 'club-sandwich', icon: '🥪', en: 'Club Sand.', gu: 'Club Sand.', hi: 'ક્લબ સેન્ડવિચ', colorClass: 'cat-btn-club-sandwich' },
+      { id: 'garlic-bread', icon: '🥖', en: 'Garlic Bread', gu: 'Garlic Bread', hi: 'ગાર્લિક બ્રેડ', colorClass: 'cat-btn-garlic-bread' },
+      { id: 'pasta', icon: '🍝', en: 'Pasta', gu: 'Pasta', hi: 'પાસ્તા', colorClass: 'cat-btn-pasta' },
+      { id: 'pizza', icon: '🍕', en: 'Pizza', gu: 'Pizza', hi: 'पिज़्ज़ा', colorClass: 'cat-btn-pizza' },
+      { id: 'maggi', icon: '🍜', en: 'Maggi', gu: 'Maggi', hi: 'मैगी', colorClass: 'cat-btn-maggi' },
+      { id: 'nachos', icon: '🧀', en: 'Nachos', gu: 'Nachos', hi: 'નાચોસ', colorClass: 'cat-btn-nachos' },
+      { id: 'rice-bowl', icon: '🍚', en: 'Rice Bowl', gu: 'Rice Bowl', hi: 'રાઇસ બાઉલ', colorClass: 'cat-btn-rice-bowl' },
+      { id: 'dessert', icon: '🍨', en: 'Dessert', gu: 'Dessert', hi: 'ડેઝર્ટ', colorClass: 'cat-btn-dessert' },
+      { id: 'jain', icon: '🌱', en: 'Pure Jain', gu: 'જૈન સ્પેશિયલ', hi: 'जैन स्पेशल', colorClass: 'cat-btn-jain' },
+      { id: 'extra', icon: '➕', en: 'Extra', gu: 'Extra', hi: 'એક્સ્ટ્રા', colorClass: 'cat-btn-extra' }
     ];
 
     let menuData = [
-      { id: 1, cat: "hot-coffee", name: "Espresso", price: 79, desc: "Creamy, brewed hot under pressure.", img: "", isAvailable: true },
-      { id: 2, cat: "hot-coffee", name: "Affogato", price: 149, desc: "Espresso poured over vanilla ice cream.", img: "", isAvailable: true },
-      { id: 3, cat: "hot-coffee", name: "Hot Americano", price: 159, desc: "Brewed coffee with hot water.", img: "", isAvailable: true },
-      { id: 4, cat: "hot-coffee", name: "Brew Cappuccino", price: 199, desc: "Espresso with velvety steamed milk.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 5, cat: "hot-coffee", name: "Honey Cinnamon", price: 219, desc: "Espresso with honey & cinnamon.", img: "", isAvailable: true },
-      { id: 6, cat: "hot-coffee", name: "Make Your Own Latte", price: 229, desc: "Latte in Vanilla, Hazelnut, Irish, Tiramisu, Caramel.", img: "", isAvailable: true },
-      { id: 7, cat: "hot-coffee", name: "Spiced Vanilla", price: 239, desc: "Coffee, cinnamon powder & sweet vanilla syrup.", img: "", isAvailable: true },
-      { id: 8, cat: "hot-coffee", name: "Hazelnut Mocha", price: 249, desc: "Mocha & nutty hazelnut sweetness.", img: "", isAvailable: true },
-      { id: 9, cat: "hot-coffee", name: "Spanish Latte", price: 249, desc: "Latte with sweet condensed milk.", badge: "special", img: "", isAvailable: true },
+      { id: 1, cat: 'hot-coffee', name: 'Espresso', price: 79, desc: 'Creamy, brewed hot under pressure.', img: '', isAvailable: true },
+      { id: 2, cat: 'hot-coffee', name: 'Affogato', price: 149, desc: 'Espresso poured over vanilla ice cream.', img: '', isAvailable: true },
+      { id: 3, cat: 'hot-coffee', name: 'Hot Americano', price: 159, desc: 'Brewed coffee with hot water.', img: '', isAvailable: true },
+      { id: 4, cat: 'hot-coffee', name: 'Brew Cappuccino', price: 199, desc: 'Espresso with velvety steamed milk.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 5, cat: 'hot-coffee', name: 'Honey Cinnamon', price: 219, desc: 'Espresso with honey & cinnamon.', img: '', isAvailable: true },
+      { id: 6, cat: 'hot-coffee', name: 'Make Your Own Latte', price: 229, desc: 'Latte in Vanilla, Hazelnut, Irish, Tiramisu, Caramel.', img: '', isAvailable: true },
+      { id: 7, cat: 'hot-coffee', name: 'Spiced Vanilla', price: 239, desc: 'Coffee, cinnamon powder & sweet vanilla syrup.', img: '', isAvailable: true },
+      { id: 8, cat: 'hot-coffee', name: 'Hazelnut Mocha', price: 249, desc: 'Mocha & nutty hazelnut sweetness.', img: '', isAvailable: true },
+      { id: 9, cat: 'hot-coffee', name: 'Spanish Latte', price: 249, desc: 'Latte with sweet condensed milk.', badge: 'special', img: '', isAvailable: true },
 
-      { id: 10, cat: "hot-chocolate", name: "Signature Hot Chocolate", price: 229, desc: "Classic thick cocoa delight.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 11, cat: "hot-chocolate", name: "Hazelnut Hot Chocolate", price: 239, desc: "Hot chocolate with hazelnut.", img: "", isAvailable: true },
-      { id: 12, cat: "hot-chocolate", name: "Orange Hot Chocolate", price: 249, desc: "Hot chocolate with hint of orange.", img: "", isAvailable: true },
-      { id: 13, cat: "hot-chocolate", name: "Nutella Hot Chocolate", price: 279, desc: "Blended with alluring Nutella.", img: "", isAvailable: true },
+      { id: 10, cat: 'hot-chocolate', name: 'Signature Hot Chocolate', price: 229, desc: 'Classic thick cocoa delight.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 11, cat: 'hot-chocolate', name: 'Hazelnut Hot Chocolate', price: 239, desc: 'Hot chocolate with hazelnut.', img: '', isAvailable: true },
+      { id: 12, cat: 'hot-chocolate', name: 'Orange Hot Chocolate', price: 249, desc: 'Hot chocolate with hint of orange.', img: '', isAvailable: true },
+      { id: 13, cat: 'hot-chocolate', name: 'Nutella Hot Chocolate', price: 279, desc: 'Blended with alluring Nutella.', img: '', isAvailable: true },
 
-      { id: 14, cat: "cold-coffee", name: "Classic Cold Coffee", price: 199, desc: "Thick and creamy chilled coffee.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 15, cat: "cold-coffee", name: "Mocha Cold Coffee", price: 209, desc: "Cold coffee with chocolate syrup.", img: "", isAvailable: true },
-      { id: 16, cat: "cold-coffee", name: "Oreo Coffee", price: 219, desc: "Blended with Oreo biscuits.", img: "", isAvailable: true },
-      { id: 17, cat: "cold-coffee", name: "Make Your Own Coffee", price: 229, desc: "Vanilla, Hazelnut, Irish, Tiramisu or Caramel.", img: "", isAvailable: true },
-      { id: 18, cat: "cold-coffee", name: "Java Chips", price: 229, desc: "Chilled coffee with crunchy Java chips.", img: "", isAvailable: true },
-      { id: 19, cat: "cold-coffee", name: "Nutella Cold Coffee", price: 249, desc: "Infused with richness of Nutella.", badge: "special", img: "", isAvailable: true },
-      { id: 20, cat: "cold-coffee", name: "Lotus Biscoff Cold Coffee", price: 249, desc: "Combined with Lotus Biscoff cookies.", badge: "special", img: "", isAvailable: true },
-      { id: 21, cat: "cold-coffee", name: "Add On: Espresso (30 ml)", price: 49, desc: "Extra fresh double shot espresso.", img: "", isAvailable: true },
+      { id: 14, cat: 'cold-coffee', name: 'Classic Cold Coffee', price: 199, desc: 'Thick and creamy chilled coffee.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 15, cat: 'cold-coffee', name: 'Mocha Cold Coffee', price: 209, desc: 'Cold coffee with chocolate syrup.', img: '', isAvailable: true },
+      { id: 16, cat: 'cold-coffee', name: 'Oreo Coffee', price: 219, desc: 'Blended with Oreo biscuits.', img: '', isAvailable: true },
+      { id: 17, cat: 'cold-coffee', name: 'Make Your Own Coffee', price: 229, desc: 'Vanilla, Hazelnut, Irish, Tiramisu or Caramel.', img: '', isAvailable: true },
+      { id: 18, cat: 'cold-coffee', name: 'Java Chips', price: 229, desc: 'Chilled coffee with crunchy Java chips.', img: '', isAvailable: true },
+      { id: 19, cat: 'cold-coffee', name: 'Nutella Cold Coffee', price: 249, desc: 'Infused with richness of Nutella.', badge: 'special', img: '', isAvailable: true },
+      { id: 20, cat: 'cold-coffee', name: 'Lotus Biscoff Cold Coffee', price: 249, desc: 'Combined with Lotus Biscoff cookies.', badge: 'special', img: '', isAvailable: true },
+      { id: 21, cat: 'cold-coffee', name: 'Add On: Espresso (30 ml)', price: 49, desc: 'Extra fresh double shot espresso.', img: '', isAvailable: true },
 
-      { id: 22, cat: "ice-blended", name: "Oreo Ice-Blended", price: 169, desc: "Icy coffee blended with Oreo.", img: "", isAvailable: true },
-      { id: 23, cat: "ice-blended", name: "Caramel Ice-Blended", price: 179, desc: "Coffee swirled with caramel.", img: "", isAvailable: true },
-      { id: 24, cat: "ice-blended", name: "Hazelnut Ice-Blended", price: 189, desc: "Nutty bliss iced coffee.", img: "", isAvailable: true },
+      { id: 22, cat: 'ice-blended', name: 'Oreo Ice-Blended', price: 169, desc: 'Icy coffee blended with Oreo.', img: '', isAvailable: true },
+      { id: 23, cat: 'ice-blended', name: 'Caramel Ice-Blended', price: 179, desc: 'Coffee swirled with caramel.', img: '', isAvailable: true },
+      { id: 24, cat: 'ice-blended', name: 'Hazelnut Ice-Blended', price: 189, desc: 'Nutty bliss iced coffee.', img: '', isAvailable: true },
 
-      { id: 25, cat: "mocktails", name: "Fresh Lime Soda", price: 149, desc: "Classic lemon soda.", img: "", isAvailable: true },
-      { id: 26, cat: "mocktails", name: "Chiaseeds Lemonade", price: 179, desc: "Lemonade with chia seeds.", img: "", isAvailable: true },
-      { id: 27, cat: "mocktails", name: "Virgin Mojito", price: 199, desc: "Lemon & fresh mint mojito.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 28, cat: "mocktails", name: "Watermelon Mojito", price: 209, desc: "Watermelon twist with Sprite.", img: "", isAvailable: true },
-      { id: 29, cat: "mocktails", name: "Orange Basil Mojito", price: 219, desc: "Fresh basil, orange & lemon.", img: "", isAvailable: true },
-      { id: 30, cat: "mocktails", name: "Bloody Marry (Mocktail)", price: 219, desc: "Cranberry juice, lemon & grenadine.", img: "", isAvailable: true },
-      { id: 31, cat: "mocktails", name: "Blue Lagoon", price: 219, desc: "Blue curacao, lemon & Sprite.", img: "", isAvailable: true },
-      { id: 32, cat: "mocktails", name: "Cucumber Mojito", price: 229, desc: "Mojito with fresh cucumber.", img: "", isAvailable: true },
-      { id: 33, cat: "mocktails", name: "Sex on the Beach (Mocktail)", price: 229, desc: "Peach, cranberry & fizz.", img: "", isAvailable: true },
-      { id: 34, cat: "mocktails", name: "Spicy Guava Martini", price: 229, desc: "Guava with Tabasco & spices.", badge: "special", img: "", isAvailable: true },
-      { id: 35, cat: "mocktails", name: "Spicy Mango", price: 229, desc: "Spicy mango syrup, soda & Tabasco.", img: "", isAvailable: true },
-      { id: 36, cat: "mocktails", name: "Kashmir to Kanyakumari", price: 239, desc: "Green apple, coconut & peach.", img: "", isAvailable: true },
-      { id: 37, cat: "mocktails", name: "Berry Mist", price: 249, desc: "Berries and lemon juice with soda.", img: "", isAvailable: true },
-      { id: 38, cat: "mocktails", name: "Redbull Mojito", price: 259, desc: "Red Bull with mojito mint.", img: "", isAvailable: true },
+      { id: 25, cat: 'mocktails', name: 'Fresh Lime Soda', price: 149, desc: 'Classic lemon soda.', img: '', isAvailable: true },
+      { id: 26, cat: 'mocktails', name: 'Chiaseeds Lemonade', price: 179, desc: 'Lemonade with chia seeds.', img: '', isAvailable: true },
+      { id: 27, cat: 'mocktails', name: 'Virgin Mojito', price: 199, desc: 'Lemon & fresh mint mojito.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 28, cat: 'mocktails', name: 'Watermelon Mojito', price: 209, desc: 'Watermelon twist with Sprite.', img: '', isAvailable: true },
+      { id: 29, cat: 'mocktails', name: 'Orange Basil Mojito', price: 219, desc: 'Fresh basil, orange & lemon.', img: '', isAvailable: true },
+      { id: 30, cat: 'mocktails', name: 'Bloody Marry (Mocktail)', price: 219, desc: 'Cranberry juice, lemon & grenadine.', img: '', isAvailable: true },
+      { id: 31, cat: 'mocktails', name: 'Blue Lagoon', price: 219, desc: 'Blue curacao, lemon & Sprite.', img: '', isAvailable: true },
+      { id: 32, cat: 'mocktails', name: 'Cucumber Mojito', price: 229, desc: 'Mojito with fresh cucumber.', img: '', isAvailable: true },
+      { id: 33, cat: 'mocktails', name: 'Sex on the Beach (Mocktail)', price: 229, desc: 'Peach, cranberry & fizz.', img: '', isAvailable: true },
+      { id: 34, cat: 'mocktails', name: 'Spicy Guava Martini', price: 229, desc: 'Guava with Tabasco & spices.', badge: 'special', img: '', isAvailable: true },
+      { id: 35, cat: 'mocktails', name: 'Spicy Mango', price: 229, desc: 'Spicy mango syrup, soda & Tabasco.', img: '', isAvailable: true },
+      { id: 36, cat: 'mocktails', name: 'Kashmir to Kanyakumari', price: 239, desc: 'Green apple, coconut & peach.', img: '', isAvailable: true },
+      { id: 37, cat: 'mocktails', name: 'Berry Mist', price: 249, desc: 'Berries and lemon juice with soda.', img: '', isAvailable: true },
+      { id: 38, cat: 'mocktails', name: 'Redbull Mojito', price: 259, desc: 'Red Bull with mojito mint.', img: '', isAvailable: true },
 
-      { id: 39, cat: "thick-shakes", name: "Kitkat Thick Shake", price: 209, desc: "KitKat blended with choco ice cream.", img: "", isAvailable: true },
-      { id: 40, cat: "thick-shakes", name: "Snackers Doodles", price: 219, desc: "Cookies and cream shake.", img: "", isAvailable: true },
-      { id: 41, cat: "thick-shakes", name: "Strawberry Thick Shake", price: 229, desc: "Sweet strawberry shake.", img: "", isAvailable: true },
-      { id: 42, cat: "thick-shakes", name: "Peanut Butter Shake", price: 239, desc: "Rich peanut butter shake.", img: "", isAvailable: true },
-      { id: 43, cat: "thick-shakes", name: "Blue Berry Oreo Shake", price: 239, desc: "Blueberry with Oreo crunch.", img: "", isAvailable: true },
-      { id: 44, cat: "thick-shakes", name: "Nutella Brownie Shake", price: 249, desc: "Fudge brownie & Nutella.", badge: "special", img: "", isAvailable: true },
-      { id: 45, cat: "thick-shakes", name: "Choco Mud Pie", price: 249, desc: "Rich chocolate mud pie shake.", img: "", isAvailable: true },
-      { id: 46, cat: "thick-shakes", name: "Oreo Dipped Chocolate Cookie", price: 249, desc: "Vanilla shake with Oreo.", img: "", isAvailable: true },
-      { id: 47, cat: "thick-shakes", name: "Ferrero Rocher Shake", price: 259, desc: "Crunchy Ferrero Rocher shake.", badge: "special", img: "", isAvailable: true },
-      { id: 48, cat: "thick-shakes", name: "Lotus Biscoff Shake", price: 269, desc: "Lotus Biscoff cookies shake.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 49, cat: "thick-shakes", name: "Choco Dark Indulgence", price: 269, desc: "Dark chocolate & vanilla shake.", img: "", isAvailable: true },
+      { id: 39, cat: 'thick-shakes', name: 'Kitkat Thick Shake', price: 209, desc: 'KitKat blended with choco ice cream.', img: '', isAvailable: true },
+      { id: 40, cat: 'thick-shakes', name: 'Snackers Doodles', price: 219, desc: 'Cookies and cream shake.', img: '', isAvailable: true },
+      { id: 41, cat: 'thick-shakes', name: 'Strawberry Thick Shake', price: 229, desc: 'Sweet strawberry shake.', img: '', isAvailable: true },
+      { id: 42, cat: 'thick-shakes', name: 'Peanut Butter Shake', price: 239, desc: 'Rich peanut butter shake.', img: '', isAvailable: true },
+      { id: 43, cat: 'thick-shakes', name: 'Blue Berry Oreo Shake', price: 239, desc: 'Blueberry with Oreo crunch.', img: '', isAvailable: true },
+      { id: 44, cat: 'thick-shakes', name: 'Nutella Brownie Shake', price: 249, desc: 'Fudge brownie & Nutella.', badge: 'special', img: '', isAvailable: true },
+      { id: 45, cat: 'thick-shakes', name: 'Choco Mud Pie', price: 249, desc: 'Rich chocolate mud pie shake.', img: '', isAvailable: true },
+      { id: 46, cat: 'thick-shakes', name: 'Oreo Dipped Chocolate Cookie', price: 249, desc: 'Vanilla shake with Oreo.', img: '', isAvailable: true },
+      { id: 47, cat: 'thick-shakes', name: 'Ferrero Rocher Shake', price: 259, desc: 'Crunchy Ferrero Rocher shake.', badge: 'special', img: '', isAvailable: true },
+      { id: 48, cat: 'thick-shakes', name: 'Lotus Biscoff Shake', price: 269, desc: 'Lotus Biscoff cookies shake.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 49, cat: 'thick-shakes', name: 'Choco Dark Indulgence', price: 269, desc: 'Dark chocolate & vanilla shake.', img: '', isAvailable: true },
 
-      { id: 50, cat: "iced-coffee", name: "Iced Americano", price: 159, desc: "Espresso over ice.", img: "", isAvailable: true },
-      { id: 51, cat: "iced-coffee", name: "Espresso Tonic", price: 209, desc: "Espresso with tonic water.", img: "", isAvailable: true },
-      { id: 52, cat: "iced-coffee", name: "Cranberry Iced Coffee", price: 219, desc: "Coffee with cranberry twist.", img: "", isAvailable: true },
-      { id: 53, cat: "iced-coffee", name: "Espresso Ginger Ale", price: 229, desc: "Sparkling ginger ale coffee.", img: "", isAvailable: true },
-      { id: 54, cat: "iced-coffee", name: "Coffee Peach Spritzer", price: 239, desc: "Coffee infused with peach.", img: "", isAvailable: true },
-      { id: 55, cat: "iced-coffee", name: "Red Bull Coffee", price: 269, desc: "Iced coffee with Red Bull.", img: "", isAvailable: true },
+      { id: 50, cat: 'iced-coffee', name: 'Iced Americano', price: 159, desc: 'Espresso over ice.', img: '', isAvailable: true },
+      { id: 51, cat: 'iced-coffee', name: 'Espresso Tonic', price: 209, desc: 'Espresso with tonic water.', img: '', isAvailable: true },
+      { id: 52, cat: 'iced-coffee', name: 'Cranberry Iced Coffee', price: 219, desc: 'Coffee with cranberry twist.', img: '', isAvailable: true },
+      { id: 53, cat: 'iced-coffee', name: 'Espresso Ginger Ale', price: 229, desc: 'Sparkling ginger ale coffee.', img: '', isAvailable: true },
+      { id: 54, cat: 'iced-coffee', name: 'Coffee Peach Spritzer', price: 239, desc: 'Coffee infused with peach.', img: '', isAvailable: true },
+      { id: 55, cat: 'iced-coffee', name: 'Red Bull Coffee', price: 269, desc: 'Iced coffee with Red Bull.', img: '', isAvailable: true },
 
-      { id: 56, cat: "iced-tea", name: "Lemon Iced Tea", price: 169, desc: "Brewed tea with tangy lemon.", img: "", isAvailable: true },
-      { id: 57, cat: "iced-tea", name: "Peach Iced Tea", price: 179, desc: "Fruity tea with peach syrup.", img: "", isAvailable: true },
-      { id: 58, cat: "iced-tea", name: "Strawberry Iced Tea", price: 199, desc: "Strawberry infused iced tea.", img: "", isAvailable: true },
-      { id: 59, cat: "iced-tea", name: "Passion Fruit Iced Tea", price: 209, desc: "Passion fruit blended iced tea.", img: "", isAvailable: true },
-      { id: 60, cat: "iced-tea", name: "Cranberry Iced Tea", price: 219, desc: "Cranberry infused iced tea.", img: "", isAvailable: true },
+      { id: 56, cat: 'iced-tea', name: 'Lemon Iced Tea', price: 169, desc: 'Brewed tea with tangy lemon.', img: '', isAvailable: true },
+      { id: 57, cat: 'iced-tea', name: 'Peach Iced Tea', price: 179, desc: 'Fruity tea with peach syrup.', img: '', isAvailable: true },
+      { id: 58, cat: 'iced-tea', name: 'Strawberry Iced Tea', price: 199, desc: 'Strawberry infused iced tea.', img: '', isAvailable: true },
+      { id: 59, cat: 'iced-tea', name: 'Passion Fruit Iced Tea', price: 209, desc: 'Passion fruit blended iced tea.', img: '', isAvailable: true },
+      { id: 60, cat: 'iced-tea', name: 'Cranberry Iced Tea', price: 219, desc: 'Cranberry infused iced tea.', img: '', isAvailable: true },
 
-      { id: 61, cat: "appetizers", name: "Salted Fries", price: 149, desc: "Crispy salted fries.", img: "", isAvailable: true },
-      { id: 62, cat: "appetizers", name: "Peri Peri Fries", price: 169, desc: "Spicy peri peri fries.", img: "", isAvailable: true },
-      { id: 63, cat: "appetizers", name: "Cheese Corn Balls", price: 189, desc: "Cheese corn bites.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 64, cat: "appetizers", name: "Loaded Fries", price: 199, desc: "Fries loaded with cheese & jalapenos.", img: "", isAvailable: true },
-      { id: 65, cat: "appetizers", name: "Onion Ring", price: 199, desc: "Golden crispy onion rings.", img: "", isAvailable: true },
-      { id: 66, cat: "appetizers", name: "Potato Cheese Shots", price: 209, desc: "Potato balls filled with cheese.", img: "", isAvailable: true },
-      { id: 67, cat: "appetizers", name: "Veggie Fingers", price: 219, desc: "Crispy vegetable sticks.", img: "", isAvailable: true },
-      { id: 68, cat: "appetizers", name: "Coin Pizza", price: 249, desc: "Cheesy pocket pizza bites.", img: "", isAvailable: true },
+      { id: 61, cat: 'appetizers', name: 'Salted Fries', price: 149, desc: 'Crispy salted fries.', img: '', isAvailable: true },
+      { id: 62, cat: 'appetizers', name: 'Peri Peri Fries', price: 169, desc: 'Spicy peri peri fries.', img: '', isAvailable: true },
+      { id: 63, cat: 'appetizers', name: 'Cheese Corn Balls', price: 189, desc: 'Cheese corn bites.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 64, cat: 'appetizers', name: 'Loaded Fries', price: 199, desc: 'Fries loaded with cheese & jalapenos.', img: '', isAvailable: true },
+      { id: 65, cat: 'appetizers', name: 'Onion Ring', price: 199, desc: 'Golden crispy onion rings.', img: '', isAvailable: true },
+      { id: 66, cat: 'appetizers', name: 'Potato Cheese Shots', price: 209, desc: 'Potato balls filled with cheese.', img: '', isAvailable: true },
+      { id: 67, cat: 'appetizers', name: 'Veggie Fingers', price: 219, desc: 'Crispy vegetable sticks.', img: '', isAvailable: true },
+      { id: 68, cat: 'appetizers', name: 'Coin Pizza', price: 249, desc: 'Cheesy pocket pizza bites.', img: '', isAvailable: true },
 
-      { id: 69, cat: "toast", name: "Butter Toast", price: 89, desc: "Classic butter toast.", img: "", isAvailable: true },
-      { id: 70, cat: "toast", name: "Cheese Garlic Toast", price: 99, desc: "Cheese and garlic toast.", img: "", isAvailable: true },
-      { id: 71, cat: "toast", name: "Cheese Chilli Garlic Toast", price: 109, desc: "Zesty chili garlic toast.", img: "", isAvailable: true },
-      { id: 72, cat: "toast", name: "Cheese Corn Toast", price: 119, desc: "Cheese and sweet corn toast.", img: "", isAvailable: true },
-      { id: 73, cat: "toast", name: "Italian Toast", price: 139, desc: "Italian herb toast.", img: "", isAvailable: true },
-      { id: 74, cat: "toast", name: "Cheesy Peri Peri Paneer Toast", price: 149, desc: "Paneer toast with peri peri.", img: "", isAvailable: true },
+      { id: 69, cat: 'toast', name: 'Butter Toast', price: 89, desc: 'Classic butter toast.', img: '', isAvailable: true },
+      { id: 70, cat: 'toast', name: 'Cheese Garlic Toast', price: 99, desc: 'Cheese and garlic toast.', img: '', isAvailable: true },
+      { id: 71, cat: 'toast', name: 'Cheese Chilli Garlic Toast', price: 109, desc: 'Zesty chili garlic toast.', img: '', isAvailable: true },
+      { id: 72, cat: 'toast', name: 'Cheese Corn Toast', price: 119, desc: 'Cheese and sweet corn toast.', img: '', isAvailable: true },
+      { id: 73, cat: 'toast', name: 'Italian Toast', price: 139, desc: 'Italian herb toast.', img: '', isAvailable: true },
+      { id: 74, cat: 'toast', name: 'Cheesy Peri Peri Paneer Toast', price: 149, desc: 'Paneer toast with peri peri.', img: '', isAvailable: true },
 
-      { id: 75, cat: "sandwich", name: "Classic Veg Sandwich", price: 149, desc: "Fresh crisp vegetable sandwich.", img: "", isAvailable: true },
-      { id: 76, cat: "sandwich", name: "Cheese Chilli Garlic Sandwich", price: 159, desc: "Spicy garlic & cheese.", img: "", isAvailable: true },
-      { id: 77, cat: "sandwich", name: "Pasta Heaven Sandwich", price: 169, desc: "Pasta filled grilled sandwich.", img: "", isAvailable: true },
-      { id: 78, cat: "sandwich", name: "Tandoori Paneer Grilled Sandwich", price: 179, desc: "Spicy tandoori paneer sandwich.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 79, cat: "sandwich", name: "Cheese Chocolate Sandwich", price: 199, desc: "Cheese and sweet chocolate.", img: "", isAvailable: true },
-      { id: 80, cat: "sandwich", name: "Cheese Chutney Grilled", price: 199, desc: "Green chutney and cheese.", img: "", isAvailable: true },
-      { id: 81, cat: "sandwich", name: "Garlic Bonanza Grilled Sandwich", price: 209, desc: "Garlic flavor explosion.", img: "", isAvailable: true },
-      { id: 82, cat: "sandwich", name: "Pizzawhich", price: 219, desc: "Pizza grilled sandwich.", img: "", isAvailable: true },
+      { id: 75, cat: 'sandwich', name: 'Classic Veg Sandwich', price: 149, desc: 'Fresh crisp vegetable sandwich.', img: '', isAvailable: true },
+      { id: 76, cat: 'sandwich', name: 'Cheese Chilli Garlic Sandwich', price: 159, desc: 'Spicy garlic & cheese.', img: '', isAvailable: true },
+      { id: 77, cat: 'sandwich', name: 'Pasta Heaven Sandwich', price: 169, desc: 'Pasta filled grilled sandwich.', img: '', isAvailable: true },
+      { id: 78, cat: 'sandwich', name: 'Tandoori Paneer Grilled Sandwich', price: 179, desc: 'Spicy tandoori paneer sandwich.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 79, cat: 'sandwich', name: 'Cheese Chocolate Sandwich', price: 199, desc: 'Cheese and sweet chocolate.', img: '', isAvailable: true },
+      { id: 80, cat: 'sandwich', name: 'Cheese Chutney Grilled', price: 199, desc: 'Green chutney and cheese.', img: '', isAvailable: true },
+      { id: 81, cat: 'sandwich', name: 'Garlic Bonanza Grilled Sandwich', price: 209, desc: 'Garlic flavor explosion.', img: '', isAvailable: true },
+      { id: 82, cat: 'sandwich', name: 'Pizzawhich', price: 219, desc: 'Pizza grilled sandwich.', img: '', isAvailable: true },
 
-      { id: 83, cat: "club-sandwich", name: "American Club Grilled Sandwich", price: 249, desc: "Triple-decker club sandwich.", img: "", isAvailable: true },
-      { id: 84, cat: "club-sandwich", name: "Chipotle Blast Club Sandwich", price: 259, desc: "Chipotle sauce & melted cheese.", img: "", isAvailable: true },
-      { id: 85, cat: "club-sandwich", name: "Three in One Sandwich", price: 269, desc: "Potatoes, chutney, jam & cheese.", img: "", isAvailable: true },
-      { id: 86, cat: "club-sandwich", name: "Mexican Club Sandwich", price: 289, desc: "Spiced beans & cheese.", img: "", isAvailable: true },
-      { id: 87, cat: "club-sandwich", name: "Paneer Tikka Masala Club", price: 309, desc: "Paneer tikka masala sandwich.", img: "", isAvailable: true },
-      { id: 88, cat: "club-sandwich", name: "Devi Special Sandwich", price: 329, desc: "Chef special premium sandwich.", badge: "special", img: "", isAvailable: true },
+      { id: 83, cat: 'club-sandwich', name: 'American Club Grilled Sandwich', price: 249, desc: 'Triple-decker club sandwich.', img: '', isAvailable: true },
+      { id: 84, cat: 'club-sandwich', name: 'Chipotle Blast Club Sandwich', price: 259, desc: 'Chipotle sauce & melted cheese.', img: '', isAvailable: true },
+      { id: 85, cat: 'club-sandwich', name: 'Three in One Sandwich', price: 269, desc: 'Potatoes, chutney, jam & cheese.', img: '', isAvailable: true },
+      { id: 86, cat: 'club-sandwich', name: 'Mexican Club Sandwich', price: 289, desc: 'Spiced beans & cheese.', img: '', isAvailable: true },
+      { id: 87, cat: 'club-sandwich', name: 'Paneer Tikka Masala Club', price: 309, desc: 'Paneer tikka masala sandwich.', img: '', isAvailable: true },
+      { id: 88, cat: 'club-sandwich', name: 'Devi Special Sandwich', price: 329, desc: 'Chef special premium sandwich.', badge: 'special', img: '', isAvailable: true },
 
-      { id: 89, cat: "garlic-bread", name: "Cheese Garlic Bread", price: 179, desc: "Garlic bread with cheese.", img: "", isAvailable: true },
-      { id: 90, cat: "garlic-bread", name: "Cheese Corn Bread", price: 189, desc: "Sweet corn & garlic bread.", img: "", isAvailable: true },
-      { id: 91, cat: "garlic-bread", name: "Cheese Chilli Garlic Bread", price: 199, desc: "Fiery chili garlic bread.", img: "", isAvailable: true },
-      { id: 92, cat: "garlic-bread", name: "Italian Premium Bread", price: 209, desc: "Veggies & cheese garlic bread.", img: "", isAvailable: true },
-      { id: 93, cat: "garlic-bread", name: "Exotic Garlic Bread", price: 219, desc: "Olives, jalapenos & bell pepper.", badge: "bestseller", img: "", isAvailable: true },
+      { id: 89, cat: 'garlic-bread', name: 'Cheese Garlic Bread', price: 179, desc: 'Garlic bread with cheese.', img: '', isAvailable: true },
+      { id: 90, cat: 'garlic-bread', name: 'Cheese Corn Bread', price: 189, desc: 'Sweet corn & garlic bread.', img: '', isAvailable: true },
+      { id: 91, cat: 'garlic-bread', name: 'Cheese Chilli Garlic Bread', price: 199, desc: 'Fiery chili garlic bread.', img: '', isAvailable: true },
+      { id: 92, cat: 'garlic-bread', name: 'Italian Premium Bread', price: 209, desc: 'Veggies & cheese garlic bread.', img: '', isAvailable: true },
+      { id: 93, cat: 'garlic-bread', name: 'Exotic Garlic Bread', price: 219, desc: 'Olives, jalapenos & bell pepper.', badge: 'bestseller', img: '', isAvailable: true },
 
-      { id: 94, cat: "pasta", name: "Arrabiata Pasta (Red Sauce)", price: 269, desc: "Spicy tomato sauce pasta + Garlic Bread.", img: "", isAvailable: true },
-      { id: 95, cat: "pasta", name: "Alfredo Pasta (White Sauce)", price: 279, desc: "Creamy white cheese pasta + Garlic Bread.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 96, cat: "pasta", name: "Pesto Pasta (Green Sauce)", price: 289, desc: "Basil pesto sauce pasta.", img: "", isAvailable: true },
-      { id: 97, cat: "pasta", name: "Baked Penne Mozzarella Pasta", price: 299, desc: "Baked pasta with white cheese sauce.", img: "", isAvailable: true },
-      { id: 98, cat: "pasta", name: "Rosato Pasta (Pink Sauce)", price: 309, desc: "Pink sauce herb pasta.", img: "", isAvailable: true },
-      { id: 99, cat: "pasta", name: "Mac-N-Cheese Pasta", price: 329, desc: "Baked mac and cheddar cheese.", badge: "special", img: "", isAvailable: true },
+      { id: 94, cat: 'pasta', name: 'Arrabiata Pasta (Red Sauce)', price: 269, desc: 'Spicy tomato sauce pasta + Garlic Bread.', img: '', isAvailable: true },
+      { id: 95, cat: 'pasta', name: 'Alfredo Pasta (White Sauce)', price: 279, desc: 'Creamy white cheese pasta + Garlic Bread.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 96, cat: 'pasta', name: 'Pesto Pasta (Green Sauce)', price: 289, desc: 'Basil pesto sauce pasta.', img: '', isAvailable: true },
+      { id: 97, cat: 'pasta', name: 'Baked Penne Mozzarella Pasta', price: 299, desc: 'Baked pasta with white cheese sauce.', img: '', isAvailable: true },
+      { id: 98, cat: 'pasta', name: 'Rosato Pasta (Pink Sauce)', price: 309, desc: 'Pink sauce herb pasta.', img: '', isAvailable: true },
+      { id: 99, cat: 'pasta', name: 'Mac-N-Cheese Pasta', price: 329, desc: 'Baked mac and cheddar cheese.', badge: 'special', img: '', isAvailable: true },
 
-      { id: 101, cat: "pizza", name: "Classic Margherita Pizza", price: 249, desc: "Signature Sauce, Fresh Basil, Mozzarella cheese.", badge: "bestseller", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 249, enabled: true }, { name: "11 Inch", price: 349, enabled: true }] },
-      { id: 103, cat: "pizza", name: "Classic Veg Pizza", price: 279, desc: "Mozzarella, Corn, Black Olive, Onion, Pepper & Jalapeno.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 279, enabled: true }, { name: "11 Inch", price: 379, enabled: true }] },
-      { id: 105, cat: "pizza", name: "Quattro Fromaggi Pizza", price: 299, desc: "Four cheese: Cheddar, Mozzarella, White cheese & cheese jalapeno.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 299, enabled: true }, { name: "11 Inch", price: 409, enabled: true }] },
-      { id: 107, cat: "pizza", name: "Mexican Classic Pizza", price: 309, desc: "Mozzarella Cheese with Chilli, Jalapeno, Onion & Tabasco sauce.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 309, enabled: true }, { name: "11 Inch", price: 409, enabled: true }] },
-      { id: 109, cat: "pizza", name: "5 Peppers Pizza", price: 319, desc: "Mozzarella Cheese with colorful bellpeppers, green chilli, jalapeno.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 319, enabled: true }, { name: "11 Inch", price: 419, enabled: true }] },
-      { id: 111, cat: "pizza", name: "Spicy Paneer Tikka Pizza", price: 349, desc: "Tandoori Paneer Tikka, Onion, Tomato, Capsicum with Mozzarella Cheese.", badge: "special", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 349, enabled: true }, { name: "11 Inch", price: 459, enabled: true }] },
-      { id: 113, cat: "pizza", name: "Double Cheese", price: 99, desc: "Extra loaded cheese topping.", img: "", isAvailable: true },
-      { id: 115, cat: "pizza", name: "Jain", price: 69, desc: "Custom Jain preparation.", img: "", isAvailable: true },
-      { id: 117, cat: "pizza", name: "Indian Pizza", price: 269, desc: "Spice Mix Sprinkle over base of Red onions and green chillies.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 269, enabled: true }, { name: "11 Inch", price: 379, enabled: true }] },
-      { id: 119, cat: "pizza", name: "Pesto Pizza", price: 299, desc: "Pesto sauce with olives, onions, capsicum, and mozzarella cheese.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 299, enabled: true }, { name: "11 Inch", price: 399, enabled: true }] },
-      { id: 121, cat: "pizza", name: "Peri Peri Veggies Pizza", price: 319, desc: "Mozzarella Cheese, fresh veggies with fiery Peri Peri Spice.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 319, enabled: true }, { name: "11 Inch", price: 429, enabled: true }] },
-      { id: 123, cat: "pizza", name: "Cheese & Jalapeno Kick Pizza", price: 369, desc: "Mozzarella, Corn, Black Olive, Onion, Pepper & Jalapeno kick.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 369, enabled: true }, { name: "11 Inch", price: 549, enabled: true }] },
-      { id: 125, cat: "pizza", name: "Devi Special Pizza", price: 379, desc: "Mozzarella cheese, bellpepper, Onion, Olives, Jalapeno, Broccoli & Paneer.", badge: "special", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 379, enabled: true }, { name: "11 Inch", price: 579, enabled: true }] },
-      { id: 126, cat: "pizza", name: "Cheesy 7 Pizza", price: 399, desc: "Served with 7 different types of rich cheese.", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 399, enabled: true }, { name: "11 Inch", price: 619, enabled: true }] },
-      { id: 127, cat: "pizza", name: "Thin Crust", price: 69, desc: "Crispy Thin Crust base.", img: "", isAvailable: true },
-      { id: 128, cat: "pizza", name: "Pan Crust", price: 69, desc: "Soft and thick Pan Crust base.", img: "", isAvailable: true },
+      { 
+        id: 101, cat: 'pizza', name: 'Classic Margherita Pizza', price: 249,
+        desc: 'Signature Sauce, Fresh Basil, Mozzarella cheese.', badge: 'bestseller', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 249, enabled: true }, { name: '11 Inch', price: 349, enabled: true } ]
+      },
+      { 
+        id: 103, cat: 'pizza', name: 'Classic Veg Pizza', price: 279,
+        desc: 'Mozzarella, Corn, Black Olive, Onion, Pepper & Jalapeno.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 279, enabled: true }, { name: '11 Inch', price: 379, enabled: true } ]
+      },
+      { 
+        id: 105, cat: 'pizza', name: 'Quattro Fromaggi Pizza', price: 299,
+        desc: 'Four cheese: Cheddar, Mozzarella, White cheese & cheese jalapeno.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 299, enabled: true }, { name: '11 Inch', price: 409, enabled: true } ]
+      },
+      { 
+        id: 107, cat: 'pizza', name: 'Mexican Classic Pizza', price: 309,
+        desc: 'Mozzarella Cheese with Chilli, Jalapeno, Onion & Tabasco sauce.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 309, enabled: true }, { name: '11 Inch', price: 409, enabled: true } ]
+      },
+      { 
+        id: 109, cat: 'pizza', name: '5 Peppers Pizza', price: 319,
+        desc: 'Mozzarella Cheese with colorful bellpeppers, green chilli, jalapeno.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 319, enabled: true }, { name: '11 Inch', price: 419, enabled: true } ]
+      },
+      { 
+        id: 111, cat: 'pizza', name: 'Spicy Paneer Tikka Pizza', price: 349,
+        desc: 'Tandoori Paneer Tikka, Onion, Tomato, Capsicum with Mozzarella Cheese.', badge: 'special', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 349, enabled: true }, { name: '11 Inch', price: 459, enabled: true } ]
+      },
+      { id: 113, cat: 'pizza', name: 'Double Cheese', price: 99, desc: 'Extra loaded cheese topping.', img: '', isAvailable: true },
+      { id: 115, cat: 'pizza', name: 'Jain', price: 69, desc: 'Custom Jain preparation.', img: '', isAvailable: true },
+      { 
+        id: 117, cat: 'pizza', name: 'Indian Pizza', price: 269,
+        desc: 'Spice Mix Sprinkle over base of Red onions and green chillies.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 269, enabled: true }, { name: '11 Inch', price: 379, enabled: true } ]
+      },
+      { 
+        id: 119, cat: 'pizza', name: 'Pesto Pizza', price: 299,
+        desc: 'Pesto sauce with olives, onions, capsicum, and mozzarella cheese.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 299, enabled: true }, { name: '11 Inch', price: 399, enabled: true } ]
+      },
+      { 
+        id: 121, cat: 'pizza', name: 'Peri Peri Veggies Pizza', price: 319,
+        desc: 'Mozzarella Cheese, fresh veggies with fiery Peri Peri Spice.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 319, enabled: true }, { name: '11 Inch', price: 429, enabled: true } ]
+      },
+      { 
+        id: 123, cat: 'pizza', name: 'Cheese & Jalapeno Kick Pizza', price: 369,
+        desc: 'Mozzarella, Corn, Black Olive, Onion, Pepper & Jalapeno kick.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 369, enabled: true }, { name: '11 Inch', price: 549, enabled: true } ]
+      },
+      { 
+        id: 125, cat: 'pizza', name: 'Devi Special Pizza', price: 379,
+        desc: 'Mozzarella cheese, bellpepper, Onion, Olives, Jalapeno, Broccoli & Paneer.', badge: 'special', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 379, enabled: true }, { name: '11 Inch', price: 579, enabled: true } ]
+      },
+      { 
+        id: 126, cat: 'pizza', name: 'Cheesy 7 Pizza', price: 399,
+        desc: 'Served with 7 different types of rich cheese.', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 399, enabled: true }, { name: '11 Inch', price: 619, enabled: true } ]
+      },
+      { id: 127, cat: 'pizza', name: 'Thin Crust', price: 69, desc: 'Crispy Thin Crust base.', img: '', isAvailable: true },
+      { id: 128, cat: 'pizza', name: 'Pan Crust', price: 69, desc: 'Soft and thick Pan Crust base.', img: '', isAvailable: true },
 
-      { id: 129, cat: "maggi", name: "Masala Maggi", price: 99, desc: "Classic Maggi with spicy Indian masala.", img: "", isAvailable: true },
-      { id: 130, cat: "maggi", name: "Butter Maggi", price: 119, desc: "Enriched with buttery goodness.", img: "", isAvailable: true },
-      { id: 131, cat: "maggi", name: "Cheese Masala Maggi", price: 139, desc: "Maggi with mouthwatering melted cheese.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 132, cat: "maggi", name: "Vegetable Maggi", price: 149, desc: "Maggi with medley of fresh vegetables.", img: "", isAvailable: true },
-      { id: 133, cat: "maggi", name: "Cheese Vegetable Maggi", price: 169, desc: "Rich cheese with veggies & spices.", img: "", isAvailable: true },
+      { id: 129, cat: 'maggi', name: 'Masala Maggi', price: 99, desc: 'Classic Maggi with spicy Indian masala.', img: '', isAvailable: true },
+      { id: 130, cat: 'maggi', name: 'Butter Maggi', price: 119, desc: 'Enriched with buttery goodness.', img: '', isAvailable: true },
+      { id: 131, cat: 'maggi', name: 'Cheese Masala Maggi', price: 139, desc: 'Maggi with mouthwatering melted cheese.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 132, cat: 'maggi', name: 'Vegetable Maggi', price: 149, desc: 'Maggi with medley of fresh vegetables.', img: '', isAvailable: true },
+      { id: 133, cat: 'maggi', name: 'Cheese Vegetable Maggi', price: 169, desc: 'Rich cheese with veggies & spices.', img: '', isAvailable: true },
 
-      { id: 134, cat: "nachos", name: "Cheese Nachos", price: 179, desc: "Crispy Nachos with tangy salsa & cheese sauce.", img: "", isAvailable: true },
-      { id: 135, cat: "nachos", name: "Loaded Nachos", price: 209, desc: "Topped with cheese, olives, jalapenos & dips.", badge: "special", img: "", isAvailable: true },
+      { id: 134, cat: 'nachos', name: 'Cheese Nachos', price: 179, desc: 'Crispy Nachos with tangy salsa & cheese sauce.', img: '', isAvailable: true },
+      { id: 135, cat: 'nachos', name: 'Loaded Nachos', price: 209, desc: 'Topped with cheese, olives, jalapenos & dips.', badge: 'special', img: '', isAvailable: true },
 
-      { id: 136, cat: "rice-bowl", name: "Italian Risotto", price: 229, desc: "Creamy rice, veggies & white cheese gravy.", img: "", isAvailable: true },
-      { id: 137, cat: "rice-bowl", name: "Pink Risotto", price: 249, desc: "Rice & veggies in creamy pink sauce gravy.", img: "", isAvailable: true },
-      { id: 138, cat: "rice-bowl", name: "Mexican Hot Pot", price: 299, desc: "Rice, veggies, nachos with cheese sauce gravy.", img: "", isAvailable: true },
-      { id: 139, cat: "rice-bowl", name: "Paneer Tikka Rice Bowl", price: 329, desc: "Paneer tikka on rice with rich gravy.", badge: "bestseller", img: "", isAvailable: true },
+      { id: 136, cat: 'rice-bowl', name: 'Italian Risotto', price: 229, desc: 'Creamy rice, veggies & white cheese gravy.', img: '', isAvailable: true },
+      { id: 137, cat: 'rice-bowl', name: 'Pink Risotto', price: 249, desc: 'Rice & veggies in creamy pink sauce gravy.', img: '', isAvailable: true },
+      { id: 138, cat: 'rice-bowl', name: 'Mexican Hot Pot', price: 299, desc: 'Rice, veggies, nachos with cheese sauce gravy.', img: '', isAvailable: true },
+      { id: 139, cat: 'rice-bowl', name: 'Paneer Tikka Rice Bowl', price: 329, desc: 'Paneer tikka on rice with rich gravy.', badge: 'bestseller', img: '', isAvailable: true },
 
-      { id: 140, cat: "dessert", name: "Jamun Shot", price: 199, desc: "Refreshing Jamun Ice with sweet & lemon twist.", img: "", isAvailable: true },
-      { id: 141, cat: "dessert", name: "Sizzling Brownie", price: 249, desc: "Chocolate brownie, vanilla ice cream on sizzler.", badge: "special", img: "", isAvailable: true },
-      { id: 142, cat: "dessert", name: "Special Dessert", price: 269, desc: "Brownie topped with dual ice cream & KitKat.", img: "", isAvailable: true },
+      { id: 140, cat: 'dessert', name: 'Jamun Shot', price: 199, desc: 'Refreshing Jamun Ice with sweet & lemon twist.', img: '', isAvailable: true },
+      { id: 141, cat: 'dessert', name: 'Sizzling Brownie', price: 249, desc: 'Chocolate brownie, vanilla ice cream on sizzler.', badge: 'special', img: '', isAvailable: true },
+      { id: 142, cat: 'dessert', name: 'Special Dessert', price: 269, desc: 'Brownie topped with dual ice cream & KitKat.', img: '', isAvailable: true },
 
-      { id: 143, cat: "extra", name: "Water Bottle", price: 29, desc: "Packaged drinking water.", img: "", isAvailable: true },
-      { id: 144, cat: "extra", name: "Cheese Dip", price: 39, desc: "Cheesy dip sauce.", img: "", isAvailable: true },
-      { id: 145, cat: "extra", name: "Vanilla Ice Cream", price: 59, desc: "Single scoop.", img: "", isAvailable: true },
-      { id: 146, cat: "extra", name: "Chai", price: 59, desc: "Hot fresh brewed Indian tea.", img: "", isAvailable: true },
-      { id: 147, cat: "extra", name: "Chocolate Ice Cream", price: 79, desc: "Single scoop.", img: "", isAvailable: true },
-      { id: 148, cat: "extra", name: "Cookies And Cream", price: 99, desc: "Ice cream scoop.", img: "", isAvailable: true },
-      { id: 149, cat: "extra", name: "Cranberry Juice", price: 149, desc: "Chilled cranberry juice.", img: "", isAvailable: true },
-      { id: 150, cat: "extra", name: "Orange Juice", price: 149, desc: "Chilled orange juice.", img: "", isAvailable: true },
-      { id: 151, cat: "extra", name: "Red Bull Energy Drink", price: 179, desc: "Red Bull can.", img: "", isAvailable: true },
+      { id: 143, cat: 'extra', name: 'Water Bottle', price: 29, desc: 'Packaged drinking water.', img: '', isAvailable: true },
+      { id: 144, cat: 'extra', name: 'Cheese Dip', price: 39, desc: 'Cheesy dip sauce.', img: '', isAvailable: true },
+      { id: 145, cat: 'extra', name: 'Vanilla Ice Cream', price: 59, desc: 'Single scoop.', img: '', isAvailable: true },
+      { id: 146, cat: 'extra', name: 'Chai', price: 59, desc: 'Hot fresh brewed Indian tea.', img: '', isAvailable: true },
+      { id: 147, cat: 'extra', name: 'Chocolate Ice Cream', price: 79, desc: 'Single scoop.', img: '', isAvailable: true },
+      { id: 148, cat: 'extra', name: 'Cookies And Cream', price: 99, desc: 'Ice cream scoop.', img: '', isAvailable: true },
+      { id: 149, cat: 'extra', name: 'Cranberry Juice', price: 149, desc: 'Chilled cranberry juice.', img: '', isAvailable: true },
+      { id: 150, cat: 'extra', name: 'Orange Juice', price: 149, desc: 'Chilled orange juice.', img: '', isAvailable: true },
+      { id: 151, cat: 'extra', name: 'Red Bull Energy Drink', price: 179, desc: 'Red Bull can.', img: '', isAvailable: true },
 
-      { id: 152, cat: "ice-latte", name: "Honey Ice Latte", price: 199, desc: "Refreshing iced latte sweetened with honey over ice.", badge: "special", img: "", isAvailable: true },
-      { id: 153, cat: "ice-latte", name: "Hazelnut Ice Latte", price: 199, desc: "Chilled espresso and milk infused with hazelnut flavor.", badge: "bestseller", img: "", isAvailable: true },
-      { id: 154, cat: "ice-latte", name: "Tiramisu Ice Latte", price: 199, desc: "Iced coffee blended with classic tiramisu notes.", img: "", isAvailable: true },
-      { id: 155, cat: "ice-latte", name: "Vanilla Ice Latte", price: 199, desc: "Smooth chilled espresso combined with vanilla syrup.", img: "", isAvailable: true },
-      { id: 156, cat: "ice-latte", name: "Caramel Ice Latte", price: 199, desc: "Chilled espresso and milk layered with rich caramel.", badge: "special", img: "", isAvailable: true },
+      { id: 152, cat: 'ice-latte', name: 'Honey Ice Latte', price: 199, desc: 'Refreshing iced latte sweetened with honey over ice.', badge: 'special', img: '', isAvailable: true },
+      { id: 153, cat: 'ice-latte', name: 'Hazelnut Ice Latte', price: 199, desc: 'Chilled espresso and milk infused with hazelnut flavor.', badge: 'bestseller', img: '', isAvailable: true },
+      { id: 154, cat: 'ice-latte', name: 'Tiramisu Ice Latte', price: 199, desc: 'Iced coffee blended with classic tiramisu notes.', img: '', isAvailable: true },
+      { id: 155, cat: 'ice-latte', name: 'Vanilla Ice Latte', price: 199, desc: 'Smooth chilled espresso combined with vanilla syrup.', img: '', isAvailable: true },
+      { id: 156, cat: 'ice-latte', name: 'Caramel Ice Latte', price: 199, desc: 'Chilled espresso and milk layered with rich caramel.', badge: 'special', img: '', isAvailable: true },
 
-      { id: 202, cat: "jain", isJain: true, name: "Butter toast (jain)", price: 89, desc: "Crispy butter toasted bread without root vegetables.", badge: "jain", img: "", isAvailable: true },
-      { id: 203, cat: "jain", isJain: true, name: "Cheese corn toast (jain)", price: 119, desc: "Jain bread topped with premium cheese and tender sweet corn.", badge: "jain", img: "", isAvailable: true },
-      { id: 204, cat: "jain", isJain: true, name: "Italian toast (jain)", price: 139, desc: "Toasted with aromatic Italian herbs, cheese and capsicum.", badge: "jain", img: "", isAvailable: true },
-      { id: 205, cat: "jain", isJain: true, name: "Classic wage sandwich (2 lear jain)", price: 159, desc: "2-Layer grilled sandwich with tomatoes, capsicum, cucumber and cheese.", badge: "jain", img: "", isAvailable: true },
-      { id: 206, cat: "jain", isJain: true, name: "Cheese chutney grilled sandwich (2 lear jain)", price: 199, desc: "2-Layer grilled sandwich with fresh Jain mint-coriander chutney & cheese.", badge: "jain", img: "", isAvailable: true },
-      { id: 207, cat: "jain", isJain: true, name: "American club sandwich (3 lear jain)", price: 249, desc: "Triple-decker Jain club sandwich layered with fresh veggies and cheese.", badge: "jain", img: "", isAvailable: true },
-      { id: 208, cat: "jain", isJain: true, name: "Arabita pasta (jain)", price: 269, desc: "Penne in tangy Jain tomato sauce (No onion, No garlic) + Jain bread.", badge: "jain", img: "", isAvailable: true },
-      { id: 209, cat: "jain", isJain: true, name: "Alfredo pasta (jain)", price: 279, desc: "Rich creamy white cheese sauce pasta prepared in pure Jain style.", badge: "jain", img: "", isAvailable: true },
-      { id: 210, cat: "jain", isJain: true, name: "Bakedo pene muzela pasta (jain)", price: 299, desc: "Oven-baked pasta loaded with melted Mozzarella cheese (Jain).", badge: "jain", img: "", isAvailable: true },
-      { id: 211, cat: "jain", isJain: true, name: "Rojato pasta (jain)", price: 309, desc: "Pink sauce pasta blending creamy cheese & tangy tomato Jain base.", badge: "jain", img: "", isAvailable: true },
-      { id: 212, cat: "jain", isJain: true, name: "Classic Margherita Pizza (Jain)", price: 249, desc: "Fresh basil, signature Jain tomato sauce and 100% Mozzarella cheese.", badge: "jain", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 249, enabled: true }, { name: "11 Inch", price: 349, enabled: true }] },
-      { id: 214, cat: "jain", isJain: true, name: "Quattro Fromaggi Pizza (Jain)", price: 299, desc: "Four delicious cheeses baked to perfection without root vegetables (Jain).", badge: "jain", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 299, enabled: true }, { name: "11 Inch", price: 409, enabled: true }] },
-      { id: 216, cat: "jain", isJain: true, name: "5 Peppers Pizza (Jain)", price: 319, desc: "Colorful bell peppers, green chillies and spicy jalapenos on Jain cheese base.", badge: "jain", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 319, enabled: true }, { name: "11 Inch", price: 419, enabled: true }] },
-      { id: 218, cat: "jain", isJain: true, name: "7 Cheese Pizza (Jain)", price: 399, desc: "Ultimate cheese overload pizza with 7 types of rich cheese (Jain).", badge: "jain", img: "", isAvailable: true, isPizza: true, sizes: [{ name: "8 Inch", price: 399, enabled: true }, { name: "11 Inch", price: 619, enabled: true }] },
-      { id: 220, cat: "jain", isJain: true, isJainMaggi: true, name: "Masala meggi (Jain)", price: 99, desc: "Classic noodles in special Jain spices (No Onion/Garlic).", badge: "jain", img: "", isAvailable: true },
-      { id: 221, cat: "jain", isJain: true, isJainMaggi: true, name: "Butter Meggi (Jain)", price: 119, desc: "Buttery noodles cooked in pure Jain recipe.", badge: "jain", img: "", isAvailable: true },
-      { id: 222, cat: "jain", isJain: true, isJainMaggi: true, name: "Cheese masala meggi (Jain)", price: 139, desc: "Mouthwatering melted cheese Jain Maggi.", badge: "jain", img: "", isAvailable: true },
-      { id: 223, cat: "jain", isJain: true, isJainMaggi: true, name: "Vegetable meggi (Jain)", price: 149, desc: "Tossed with capsicum, corn and tomatoes.", badge: "jain", img: "", isAvailable: true },
-      { id: 224, cat: "jain", isJain: true, isJainMaggi: true, name: "Cheese Vegetable meggi (Jain)", price: 169, desc: "Loaded with rich cheese and fresh Jain veggies.", badge: "jain", img: "", isAvailable: true },
-      { id: 225, cat: "jain", isJain: true, name: "Cheese nachos (jain)", price: 179, desc: "Crisp nachos served with fresh Jain tomato salsa & warm cheese sauce.", badge: "jain", img: "", isAvailable: true },
-      { id: 226, cat: "jain", isJain: true, name: "Italian Risotto (jain)", price: 229, desc: "Creamy Italian rice with sweet corn, capsicum & white cheese gravy.", badge: "jain", img: "", isAvailable: true },
-      { id: 227, cat: "jain", isJain: true, name: "Pink Risotto (jain)", price: 249, desc: "Creamy pink sauce risotto with pure Jain herbs and veggies.", badge: "jain", img: "", isAvailable: true }
+      { id: 202, cat: 'jain', isJain: true, name: 'Butter toast (jain)', price: 89, desc: 'Crispy butter toasted bread without root vegetables.', badge: 'jain', img: '', isAvailable: true },
+      { id: 203, cat: 'jain', isJain: true, name: 'Cheese corn toast (jain)', price: 119, desc: 'Jain bread topped with premium cheese and tender sweet corn.', badge: 'jain', img: '', isAvailable: true },
+      { id: 204, cat: 'jain', isJain: true, name: 'Italian toast (jain)', price: 139, desc: 'Toasted with aromatic Italian herbs, cheese and capsicum.', badge: 'jain', img: '', isAvailable: true },
+      { id: 205, cat: 'jain', isJain: true, name: 'Classic wage sandwich (2 lear jain)', price: 159, desc: '2-Layer grilled sandwich with tomatoes, capsicum, cucumber and cheese.', badge: 'jain', img: '', isAvailable: true },
+      { id: 206, cat: 'jain', isJain: true, name: 'Cheese chutney grilled sandwich (2 lear jain)', price: 199, desc: '2-Layer grilled sandwich with fresh Jain mint-coriander chutney & cheese.', badge: 'jain', img: '', isAvailable: true },
+      { id: 207, cat: 'jain', isJain: true, name: 'American club sandwich (3 lear jain)', price: 249, desc: 'Triple-decker Jain club sandwich layered with fresh veggies and cheese.', badge: 'jain', img: '', isAvailable: true },
+      { id: 208, cat: 'jain', isJain: true, name: 'Arabita pasta (jain)', price: 269, desc: 'Penne in tangy Jain tomato sauce (No onion, No garlic) + Jain bread.', badge: 'jain', img: '', isAvailable: true },
+      { id: 209, cat: 'jain', isJain: true, name: 'Alfredo pasta (jain)', price: 279, desc: 'Rich creamy white cheese sauce pasta prepared in pure Jain style.', badge: 'jain', img: '', isAvailable: true },
+      { id: 210, cat: 'jain', isJain: true, name: 'Bakedo pene muzela pasta (jain)', price: 299, desc: 'Oven-baked pasta loaded with melted Mozzarella cheese (Jain).', badge: 'jain', img: '', isAvailable: true },
+      { id: 211, cat: 'jain', isJain: true, name: 'Rojato pasta (jain)', price: 309, desc: 'Pink sauce pasta blending creamy cheese & tangy tomato Jain base.', badge: 'jain', img: '', isAvailable: true },
+      { 
+        id: 212, cat: 'jain', isJain: true, name: 'Classic Margherita Pizza (Jain)', price: 249,
+        desc: 'Fresh basil, signature Jain tomato sauce and 100% Mozzarella cheese.', badge: 'jain', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 249, enabled: true }, { name: '11 Inch', price: 349, enabled: true } ]
+      },
+      { 
+        id: 214, cat: 'jain', isJain: true, name: 'Quattro Fromaggi Pizza (Jain)', price: 299,
+        desc: 'Four delicious cheeses baked to perfection without root vegetables (Jain).', badge: 'jain', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 299, enabled: true }, { name: '11 Inch', price: 409, enabled: true } ]
+      },
+      { 
+        id: 216, cat: 'jain', isJain: true, name: '5 Peppers Pizza (Jain)', price: 319,
+        desc: 'Colorful bell peppers, green chillies and spicy jalapenos on Jain cheese base.', badge: 'jain', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 319, enabled: true }, { name: '11 Inch', price: 419, enabled: true } ]
+      },
+      { 
+        id: 218, cat: 'jain', isJain: true, name: '7 Cheese Pizza (Jain)', price: 399,
+        desc: 'Ultimate cheese overload pizza with 7 types of rich cheese (Jain).', badge: 'jain', img: '', isAvailable: true,
+        isPizza: true, sizes: [ { name: '8 Inch', price: 399, enabled: true }, { name: '11 Inch', price: 619, enabled: true } ]
+      },
+      { id: 220, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Masala meggi (Jain)', price: 99, desc: 'Classic noodles in special Jain spices (No Onion/Garlic).', badge: 'jain', img: '', isAvailable: true },
+      { id: 221, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Butter Meggi (Jain)', price: 119, desc: 'Buttery noodles cooked in pure Jain recipe.', badge: 'jain', img: '', isAvailable: true },
+      { id: 222, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Cheese masala meggi (Jain)', price: 139, desc: 'Mouthwatering melted cheese Jain Maggi.', badge: 'jain', img: '', isAvailable: true },
+      { id: 223, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Vegetable meggi (Jain)', price: 149, desc: 'Tossed with capsicum, corn and tomatoes.', badge: 'jain', img: '', isAvailable: true },
+      { id: 224, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Cheese Vegetable meggi (Jain)', price: 169, desc: 'Loaded with rich cheese and fresh Jain veggies.', badge: 'jain', img: '', isAvailable: true },
+      { id: 225, cat: 'jain', isJain: true, name: 'Cheese nachos (jain)', price: 179, desc: 'Crisp nachos served with fresh Jain tomato salsa & warm cheese sauce.', badge: 'jain', img: '', isAvailable: true },
+      { id: 226, cat: 'jain', isJain: true, name: 'Italian Risotto (jain)', price: 229, desc: 'Creamy Italian rice with sweet corn, capsicum & white cheese gravy.', badge: 'jain', img: '', isAvailable: true },
+      { id: 227, cat: 'jain', isJain: true, name: 'Pink Risotto (jain)', price: 249, desc: 'Creamy pink sauce risotto with pure Jain herbs and veggies.', badge: 'jain', img: '', isAvailable: true }
     ];
 
     let cart = {};
-    let activeCategory = "hot-coffee";
+    let activeCategory = 'hot-coffee';
 
-    function applyStatusToMenuItem(item, statusVal) {
-      const st = String(statusVal || "on").toLowerCase().trim();
-      if (item.isPizza && Array.isArray(item.sizes)) {
-        const s8 = item.sizes.find(x => String(x.name).includes("8"));
-        const s11 = item.sizes.find(x => String(x.name).includes("11"));
-
-        if (st === "off" || st === "no" || st === "0" || st === "false" || st === "soldout" || st === "sold out") {
-          if (s8) s8.enabled = false;
-          if (s11) s11.enabled = false;
-          item.isAvailable = false;
-          delete cart[item.id + "_8 Inch"];
-          delete cart[item.id + "_11 Inch"];
-        } else if (st === "off-8") {
-          if (s8) s8.enabled = false;
-          if (s11) s11.enabled = true;
-          item.isAvailable = true;
-          delete cart[item.id + "_8 Inch"];
-        } else if (st === "off-11") {
-          if (s8) s8.enabled = true;
-          if (s11) s11.enabled = false;
-          item.isAvailable = true;
-          delete cart[item.id + "_11 Inch"];
-        } else {
-          if (s8) s8.enabled = true;
-          if (s11) s11.enabled = true;
-          item.isAvailable = true;
-        }
-      } else {
-        item.isAvailable = !["off", "no", "0", "false", "soldout", "sold out"].includes(st);
-        if (!item.isAvailable) {
-          for (let key in cart) {
-            if (cart[key].id === item.id) delete cart[key];
+    function applySavedPizzaSizesToMenu() {
+      const savedMap = JSON.parse(localStorage.getItem(PIZZA_SIZES_KEY)) || {};
+      menuData.forEach(item => {
+        if (item.isPizza && Array.isArray(item.sizes) && savedMap[item.id]) {
+          item.sizes = item.sizes.map(s => {
+            const match = savedMap[item.id].find(x => x.name === s.name);
+            const isEn = match ? (match.enabled !== false) : (s.enabled !== false);
+            if (!isEn) {
+              const cartKey = item.id + '_' + s.name;
+              if (cart[cartKey]) delete cart[cartKey];
+            }
+            return { ...s, price: (match && match.price) || s.price, enabled: isEn };
+          });
+          const anySizeOn = item.sizes.some(s => s.enabled !== false);
+          if (!anySizeOn) {
+            item.isAvailable = false;
           }
         }
-      }
+      });
     }
 
     function applyRowStatus(rowId, statusVal, photoVal, priceVal) {
       const item = menuData.find(m => m.id === Number(rowId));
       if (!item) return;
 
-      if (statusVal !== undefined && statusVal !== null && String(statusVal).trim() !== "") {
-        applyStatusToMenuItem(item, statusVal);
+      if (statusVal !== undefined && statusVal !== null && String(statusVal).trim() !== '') {
+        const status = String(statusVal).toUpperCase().trim();
+        item.isAvailable = (status !== 'OFF' && status !== 'NO' && status !== '0' && status !== 'FALSE' && status !== 'SOLDOUT' && status !== 'SOLD OUT');
       }
       if (photoVal !== undefined && photoVal !== null) {
         item.img = String(photoVal).trim();
       }
       if (priceVal !== undefined && priceVal !== null && !isNaN(Number(priceVal)) && Number(priceVal) > 0) {
         item.price = Number(priceVal);
+      }
+
+      if (!item.isAvailable) {
+        for (let key in cart) {
+          if (cart[key].id === item.id) delete cart[key];
+        }
       }
     }
 
@@ -789,7 +1274,7 @@
 
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
+          const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`, { cache: "no-store" });
           const data = await res.json();
           const list = Array.isArray(data) ? data : (data.items || data.rows || data.data || []);
           if (Array.isArray(list) && list.length > 0) {
@@ -809,7 +1294,7 @@
 
       if (!synced && SHEET_ID) {
         try {
-          const gvizUrl = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&_=" + Date.now();
+          const gvizUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&_=${Date.now()}`;
           const res = await fetch(gvizUrl, { cache: "no-store" });
           const text = await res.text();
           const json = JSON.parse(text.substring(47).slice(0, -2));
@@ -828,31 +1313,32 @@
         } catch (err) {}
       }
 
+      applySavedPizzaSizesToMenu();
       updateTotal();
       renderMenu();
-      if (document.getElementById("billModal").classList.contains("active")) {
+      if (document.getElementById('billModal').classList.contains('active')) {
         renderBillItems();
       }
     }
 
     function setLanguage(lang) {
       currentLang = lang;
-      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
-      document.getElementById("btn-" + lang).classList.add("active");
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('btn-' + lang).classList.add('active');
 
       const t = UI_TRANSLATIONS[lang];
-      document.getElementById("lblWater").innerText = t.water;
-      document.getElementById("lblWaiter").innerText = t.waiter;
-      document.getElementById("searchInput").placeholder = t.search;
-      document.getElementById("orderNote").placeholder = t.note;
-      document.getElementById("lblOrderBtn").innerText = t.orderBtn;
-      document.getElementById("lblGstInclusive").innerHTML = t.gstInclusive;
-      document.getElementById("lblBillTitle").innerText = t.billTitle;
-      document.getElementById("lblTableNum").innerText = t.tableText;
-      document.getElementById("lblSubtotal").innerText = t.subtotal;
-      document.getElementById("lblGrandTotal").innerText = t.grandTotal;
-      document.getElementById("lblSendOrderBtn").innerText = t.sendBtn;
-      document.getElementById("jainBannerStrip").innerHTML = "<span>🌱</span><div>" + t.jainBanner + "</div>";
+      document.getElementById('lblWater').innerText = t.water;
+      document.getElementById('lblWaiter').innerText = t.waiter;
+      document.getElementById('searchInput').placeholder = t.search;
+      document.getElementById('orderNote').placeholder = t.note;
+      document.getElementById('lblOrderBtn').innerText = t.orderBtn;
+      document.getElementById('lblGstInclusive').innerHTML = t.gstInclusive;
+      document.getElementById('lblBillTitle').innerText = t.billTitle;
+      document.getElementById('lblTableNum').innerText = t.tableText;
+      document.getElementById('lblSubtotal').innerText = t.subtotal;
+      document.getElementById('lblGrandTotal').innerText = t.grandTotal;
+      document.getElementById('lblSendOrderBtn').innerText = t.sendBtn;
+      document.getElementById('jainBannerStrip').innerHTML = `<span>🌱</span><div>${t.jainBanner}</div>`;
 
       renderCategories();
       renderMenu();
@@ -860,15 +1346,15 @@
     }
 
     function renderCategories() {
-      const nav = document.getElementById("categoryNav");
-      nav.innerHTML = "";
+      const nav = document.getElementById('categoryNav');
+      nav.innerHTML = '';
       categoriesList.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "cat-btn " + cat.colorClass + (activeCategory === cat.id ? " active" : "");
-        btn.innerHTML = "<span class=\"cat-icon\">" + cat.icon + "</span><span class=\"cat-name\">" + (cat[currentLang] || cat.en) + "</span>";
+        const btn = document.createElement('button');
+        btn.className = `cat-btn ${cat.colorClass}` + (activeCategory === cat.id ? ' active' : '');
+        btn.innerHTML = `<span class="cat-icon">${cat.icon}</span><span class="cat-name">${cat[currentLang] || cat.en}</span>`;
         btn.onclick = () => {
           activeCategory = cat.id;
-          document.getElementById("searchInput").value = "";
+          document.getElementById('searchInput').value = '';
           renderCategories();
           renderMenu();
         };
@@ -877,22 +1363,22 @@
 
       const currentCatObj = categoriesList.find(c => c.id === activeCategory);
       if (currentCatObj) {
-        document.getElementById("currentCategoryTitle").innerText = currentCatObj.icon + " " + (currentCatObj[currentLang] || currentCatObj.en);
+        document.getElementById('currentCategoryTitle').innerText = currentCatObj.icon + ' ' + (currentCatObj[currentLang] || currentCatObj.en);
       }
     }
 
     function handleSearch() {
-      const q = document.getElementById("searchInput").value.trim();
-      const banner = document.getElementById("jainBannerStrip");
+      const q = document.getElementById('searchInput').value.trim();
+      const banner = document.getElementById('jainBannerStrip');
 
       if (q.length > 0) {
-        banner.style.display = "none";
-        document.getElementById("currentCategoryTitle").innerText = "🔍 શોધ પરિણામ: \"" + q + "\"";
+        banner.style.display = 'none';
+        document.getElementById('currentCategoryTitle').innerText = `🔍 શોધ પરિણામ: "${q}"`;
       } else {
-        banner.style.display = activeCategory === "jain" ? "flex" : "none";
+        banner.style.display = activeCategory === 'jain' ? 'flex' : 'none';
         const currentCatObj = categoriesList.find(c => c.id === activeCategory);
         if (currentCatObj) {
-          document.getElementById("currentCategoryTitle").innerText = currentCatObj.icon + " " + (currentCatObj[currentLang] || currentCatObj.en);
+          document.getElementById('currentCategoryTitle').innerText = currentCatObj.icon + ' ' + (currentCatObj[currentLang] || currentCatObj.en);
         }
       }
       renderMenu();
@@ -901,20 +1387,20 @@
     function openPhotoModal(id) {
       const item = menuData.find(i => i.id === id);
       if (!item || !item.img) return;
-      document.getElementById("photoModalImg").src = item.img;
-      document.getElementById("photoModalTitle").innerText = item.name;
-      document.getElementById("photoModalPrice").innerText = item.isPizza ? "₹" + item.price + "+" : "₹" + item.price;
-      document.getElementById("photoModal").classList.add("active");
+      document.getElementById('photoModalImg').src = item.img;
+      document.getElementById('photoModalTitle').innerText = item.name;
+      document.getElementById('photoModalPrice').innerText = item.isPizza ? `₹${item.price}+` : `₹${item.price}`;
+      document.getElementById('photoModal').classList.add('active');
     }
 
     function closePhotoModal() {
-      document.getElementById("photoModal").classList.remove("active");
+      document.getElementById('photoModal').classList.remove('active');
     }
 
     function closeOptionModal(e) {
-      if (!e || e.target.id === "optionModal") {
+      if (!e || e.target.id === 'optionModal') {
         pendingItem = null;
-        document.getElementById("optionModal").classList.remove("active");
+        document.getElementById('optionModal').classList.remove('active');
       }
     }
 
@@ -927,27 +1413,27 @@
     }
 
     function renderMenu() {
-      const container = document.getElementById("menuList");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const banner = document.getElementById("jainBannerStrip");
+      const container = document.getElementById('menuList');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const banner = document.getElementById('jainBannerStrip');
 
       if (q.length === 0) {
-        banner.style.display = (activeCategory === "jain") ? "flex" : "none";
+        banner.style.display = (activeCategory === 'jain') ? 'flex' : 'none';
       } else {
-        banner.style.display = "none";
+        banner.style.display = 'none';
       }
 
-      container.innerHTML = "";
+      container.innerHTML = '';
 
-      const filtered = menuData.filter(item => {
-        const matchCat = (item.cat === activeCategory);
-        const matchSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+      let filtered = menuData.filter(item => {
+        let matchCat = (item.cat === activeCategory);
+        let matchSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
         if (q.length > 0) return matchSearch;
         return matchCat;
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = "<div style=\"text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px; font-weight:700;\">કોઈ વાનગી મળી નથી.</div>";
+        container.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px; font-weight:700;">કોઈ વાનગી મળી નથી.</div>`;
         return;
       }
 
@@ -958,44 +1444,49 @@
           if (cart[key].id === item.id) itemTotalQty += cart[key].qty;
         }
 
-        let badgeHtml = "";
-        if (item.badge === "jain" || item.isJain) {
-          badgeHtml = "<span class=\"item-badge badge-jain\">🌱 Jain Special</span>";
-        } else if (item.badge === "bestseller") {
-          badgeHtml = "<span class=\"item-badge badge-bestseller\">★ Bestseller</span>";
-        } else if (item.badge === "special") {
-          badgeHtml = "<span class=\"item-badge badge-special\">✦ Special</span>";
+        let badgeHtml = '';
+        if (item.badge === 'jain' || item.isJain) {
+          badgeHtml = '<span class="item-badge badge-jain">🌱 Jain Special</span>';
+        } else if (item.badge === 'bestseller') {
+          badgeHtml = '<span class="item-badge badge-bestseller">★ Bestseller</span>';
+        } else if (item.badge === 'special') {
+          badgeHtml = '<span class="item-badge badge-special">✦ Special</span>';
         }
 
-        const div = document.createElement("div");
-        div.className = "menu-card " + (availableNow ? "" : "disabled");
+        let div = document.createElement('div');
+        div.className = `menu-card ${availableNow ? '' : 'disabled'}`;
+        
+        let actionArea = availableNow ? `
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="handleItemMinus(${item.id})">-</button>
+            <span class="qty-count" id="c-${item.id}">${itemTotalQty}</span>
+            <button class="qty-btn" onclick="handleItemPlus(${item.id})">+</button>
+          </div>
+        ` : `
+          <div class="soldout-tag">${UI_TRANSLATIONS[currentLang].soldOut}</div>
+        `;
 
-        const actionArea = availableNow ?
-          "<div class=\"qty-controls\">" +
-            "<button class=\"qty-btn\" onclick=\"handleItemMinus(" + item.id + ")\">-</button>" +
-            "<span class=\"qty-count\" id=\"c-" + item.id + "\">" + itemTotalQty + "</span>" +
-            "<button class=\"qty-btn\" onclick=\"handleItemPlus(" + item.id + ")\">+</button>" +
-          "</div>" :
-          "<div class=\"soldout-tag\">" + UI_TRANSLATIONS[currentLang].soldOut + "</div>";
+        let priceDisplay = item.isPizza ? `₹${item.price}+` : `₹${item.price}`;
 
-        const priceDisplay = item.isPizza ? "₹" + item.price + "+" : "₹" + item.price;
+        let thumbHtml = item.img ? `
+          <div class="item-thumb-wrap" onclick="openPhotoModal(${item.id})">
+            <img src="${item.img}" alt="${item.name}" onerror="this.parentElement.style.display='none';">
+          </div>
+        ` : '';
 
-        const thumbHtml = item.img ?
-          "<div class=\"item-thumb-wrap\" onclick=\"openPhotoModal(" + item.id + ")\"><img src=\"" + item.img + "\" alt=\"" + item.name + "\" onerror=\"this.parentElement.style.display='none';\"></div>" : "";
-
-        div.innerHTML =
-          thumbHtml +
-          "<div class=\"item-details\">" +
-            "<div class=\"item-top\">" +
-              "<div class=\"veg-icon\"><span></span></div>" +
-              badgeHtml +
-              "<div class=\"item-name\">" + item.name + "</div>" +
-            "</div>" +
-            "<div class=\"item-desc\">" + item.desc + "</div>" +
-            "<div class=\"item-price\">" + priceDisplay + "</div>" +
-          "</div>" +
-          actionArea;
-
+        div.innerHTML = `
+          ${thumbHtml}
+          <div class="item-details">
+            <div class="item-top">
+              <div class="veg-icon"><span></span></div>
+              ${badgeHtml}
+              <div class="item-name">${item.name}</div>
+            </div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="item-price">${priceDisplay}</div>
+          </div>
+          ${actionArea}
+        `;
         container.appendChild(div);
       });
     }
@@ -1009,46 +1500,51 @@
       } else if (item.isPizza) {
         openPizzaSizeModal(item);
       } else {
-        addToCart(item, "", item.price);
+        addToCart(item, '', item.price);
       }
     }
 
     function openMaggiModal(item) {
       pendingItem = item;
-      document.getElementById("optionModalIcon").innerText = "🍜";
-      document.getElementById("optionModalItemName").innerText = item.name;
-      document.getElementById("optionModalDesc").innerText = "શું તમારે આ જૈન મેગીમાં જૈન મેગી મસાલો ઉમેરવો છે?";
-
-      const btnContainer = document.getElementById("optionButtonsContainer");
-      btnContainer.innerHTML =
-        "<button class=\"btn-option-item\" onclick=\"confirmOptionChoice('હા (Jain Masala Yes)')\"><span>✅ હા (Yes, Jain Masala)</span></button>" +
-        "<button class=\"btn-option-item\" onclick=\"confirmOptionChoice('ના (Plain - No Masala)')\"><span>❌ ના (Plain - No Masala)</span></button>";
-      document.getElementById("optionModal").classList.add("active");
+      document.getElementById('optionModalIcon').innerText = '🍜';
+      document.getElementById('optionModalItemName').innerText = item.name;
+      document.getElementById('optionModalDesc').innerText = 'શું તમારે આ જૈન મેગીમાં જૈન મેગી મસાલો ઉમેરવો છે?';
+      
+      const btnContainer = document.getElementById('optionButtonsContainer');
+      btnContainer.innerHTML = `
+        <button class="btn-option-item" onclick="confirmOptionChoice('હા (Jain Masala Yes)')">
+          <span>✅ હા (Yes, Jain Masala)</span>
+        </button>
+        <button class="btn-option-item" onclick="confirmOptionChoice('ના (Plain - No Masala)')">
+          <span>❌ ના (Plain - No Masala)</span>
+        </button>
+      `;
+      document.getElementById('optionModal').classList.add('active');
     }
 
     function openPizzaSizeModal(item) {
       pendingItem = item;
-      document.getElementById("optionModalIcon").innerText = "🍕";
-      document.getElementById("optionModalItemName").innerText = item.name;
-      document.getElementById("optionModalDesc").innerText = "કૃપા કરીને પીઝાની સાઈઝ પસંદ કરો:";
-
-      const btnContainer = document.getElementById("optionButtonsContainer");
-      btnContainer.innerHTML = "";
-
+      document.getElementById('optionModalIcon').innerText = '🍕';
+      document.getElementById('optionModalItemName').innerText = item.name;
+      document.getElementById('optionModalDesc').innerText = 'કૃપા કરીને પીઝાની સાઈઝ પસંદ કરો:';
+      
+      const btnContainer = document.getElementById('optionButtonsContainer');
+      btnContainer.innerHTML = '';
+      
       const enabledSizes = (item.sizes || []).filter(s => s.enabled !== false);
       if (enabledSizes.length === 0) {
-        btnContainer.innerHTML = "<div class=\"soldout-tag\" style=\"text-align:center; padding:10px;\">" + UI_TRANSLATIONS[currentLang].soldOut + "</div>";
+        btnContainer.innerHTML = `<div class="soldout-tag" style="text-align:center; padding:10px;">${UI_TRANSLATIONS[currentLang].soldOut}</div>`;
       } else {
         enabledSizes.forEach(size => {
-          const btn = document.createElement("button");
-          btn.className = "btn-option-item";
-          btn.innerHTML = "<span>📏 " + size.name + "</span> <b>₹" + size.price + "</b>";
+          let btn = document.createElement('button');
+          btn.className = 'btn-option-item';
+          btn.innerHTML = `<span>📏 ${size.name}</span> <b>₹${size.price}</b>`;
           btn.onclick = () => confirmPizzaSize(size.name, size.price);
           btnContainer.appendChild(btn);
         });
       }
 
-      document.getElementById("optionModal").classList.add("active");
+      document.getElementById('optionModal').classList.add('active');
     }
 
     function confirmOptionChoice(optionText) {
@@ -1056,7 +1552,7 @@
         addToCart(pendingItem, optionText, pendingItem.price);
         pendingItem = null;
       }
-      document.getElementById("optionModal").classList.remove("active");
+      document.getElementById('optionModal').classList.remove('active');
     }
 
     function confirmPizzaSize(sizeName, sizePrice) {
@@ -1064,7 +1560,7 @@
         addToCart(pendingItem, sizeName, sizePrice);
         pendingItem = null;
       }
-      document.getElementById("optionModal").classList.remove("active");
+      document.getElementById('optionModal').classList.remove('active');
     }
 
     function handleItemMinus(id) {
@@ -1082,13 +1578,13 @@
 
       updateTotal();
       renderMenu();
-      if (document.getElementById("billModal").classList.contains("active")) {
+      if (document.getElementById('billModal').classList.contains('active')) {
         renderBillItems();
       }
     }
 
     function addToCart(item, option, price) {
-      const cartKey = item.id + (option ? "_" + option : "");
+      let cartKey = item.id + (option ? '_' + option : '');
       if (!cart[cartKey]) {
         cart[cartKey] = {
           ...item,
@@ -1100,15 +1596,15 @@
       }
       cart[cartKey].qty += 1;
 
-      const cartBar = document.getElementById("cartBar");
+      const cartBar = document.getElementById('cartBar');
       if (cartBar) {
-        cartBar.classList.add("cart-bump");
-        setTimeout(() => cartBar.classList.remove("cart-bump"), 200);
+        cartBar.classList.add('cart-bump');
+        setTimeout(() => cartBar.classList.remove('cart-bump'), 200);
       }
 
       updateTotal();
       renderMenu();
-      if (document.getElementById("billModal").classList.contains("active")) {
+      if (document.getElementById('billModal').classList.contains('active')) {
         renderBillItems();
       }
     }
@@ -1130,22 +1626,22 @@
         totalQty += cart[key].qty;
         subtotal += cart[key].qty * cart[key].price;
       }
-      const cgst = subtotal * 0.025;
-      const sgst = subtotal * 0.025;
-      const grandTotal = Math.round(subtotal + cgst + sgst);
+      let cgst = subtotal * 0.025;
+      let sgst = subtotal * 0.025;
+      let grandTotal = Math.round(subtotal + cgst + sgst);
 
       return { totalQty, subtotal, cgst, sgst, grandTotal };
     }
 
     function updateTotal() {
       const calc = getCartCalculation();
-      document.getElementById("cartCount").innerText = calc.totalQty + " " + UI_TRANSLATIONS[currentLang].cartText;
-      document.getElementById("cartGrandTotal").innerText = calc.grandTotal;
+      document.getElementById('cartCount').innerText = `${calc.totalQty} ${UI_TRANSLATIONS[currentLang].cartText}`;
+      document.getElementById('cartGrandTotal').innerText = calc.grandTotal;
 
-      document.getElementById("billSubtotal").innerText = calc.subtotal;
-      document.getElementById("billCgst").innerText = calc.cgst.toFixed(2);
-      document.getElementById("billSgst").innerText = calc.sgst.toFixed(2);
-      document.getElementById("billFinalTotal").innerText = calc.grandTotal;
+      document.getElementById('billSubtotal').innerText = calc.subtotal;
+      document.getElementById('billCgst').innerText = calc.cgst.toFixed(2);
+      document.getElementById('billSgst').innerText = calc.sgst.toFixed(2);
+      document.getElementById('billFinalTotal').innerText = calc.grandTotal;
     }
 
     function openBillModal() {
@@ -1155,71 +1651,73 @@
         return;
       }
       renderBillItems();
-      document.getElementById("billModal").classList.add("active");
+      document.getElementById('billModal').classList.add('active');
     }
 
     function closeBillModal(e) {
-      if (!e || e.target.id === "billModal" || e.target.classList.contains("btn-close")) {
-        document.getElementById("billModal").classList.remove("active");
+      if (!e || e.target.id === 'billModal' || e.target.classList.contains('btn-close')) {
+        document.getElementById('billModal').classList.remove('active');
       }
     }
 
     function renderBillItems() {
-      const container = document.getElementById("billItemsContainer");
-      container.innerHTML = "";
+      const container = document.getElementById('billItemsContainer');
+      container.innerHTML = '';
       let hasItems = false;
 
       for (let key in cart) {
-        const item = cart[key];
+        let item = cart[key];
         if (item.qty > 0) {
           hasItems = true;
-          const optText = item.selectedOption ? "<div class=\"bill-item-opt\">⚙️ વિગત: " + item.selectedOption + "</div>" : "";
-          const row = document.createElement("div");
-          row.className = "bill-item-row";
-          row.innerHTML =
-            "<div class=\"bill-item-info\">" +
-              "<div class=\"bill-item-name\">" + item.name + "</div>" +
-              optText +
-              "<div class=\"bill-item-price\">₹" + item.price + " × " + item.qty + " = <b>₹" + (item.price * item.qty) + "</b></div>" +
-            "</div>" +
-            "<div class=\"qty-controls\" style=\"width: 80px;\">" +
-              "<button class=\"qty-btn\" onclick=\"updateCartDirect('" + item.cartKey + "', -1)\">-</button>" +
-              "<span class=\"qty-count\">" + item.qty + "</span>" +
-              "<button class=\"qty-btn\" onclick=\"updateCartDirect('" + item.cartKey + "', 1)\">+</button>" +
-            "</div>";
+          let optText = item.selectedOption ? `<div class="bill-item-opt">⚙️ વિગત: ${item.selectedOption}</div>` : '';
+          let row = document.createElement('div');
+          row.className = 'bill-item-row';
+          row.innerHTML = `
+            <div class="bill-item-info">
+              <div class="bill-item-name">${item.name}</div>
+              ${optText}
+              <div class="bill-item-price">₹${item.price} × ${item.qty} = <b>₹${item.price * item.qty}</b></div>
+            </div>
+            <div class="qty-controls" style="width: 80px;">
+              <button class="qty-btn" onclick="updateCartDirect('${item.cartKey}', -1)">-</button>
+              <span class="qty-count">${item.qty}</span>
+              <button class="qty-btn" onclick="updateCartDirect('${item.cartKey}', 1)">+</button>
+            </div>
+          `;
           container.appendChild(row);
         }
       }
 
       if (!hasItems) {
-        container.innerHTML = "<p style=\"text-align:center; color:var(--text-muted); padding:20px 0;\">" + UI_TRANSLATIONS[currentLang].emptyBill + "</p>";
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0;">${UI_TRANSLATIONS[currentLang].emptyBill}</p>`;
       }
     }
 
     function openWhatsAppUnified(phone, text) {
       const encodedText = encodeURIComponent(text);
-      const waUrl = "https://wa.me/" + phone + "?text=" + encodedText;
+      const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       if (isMobile) {
         window.location.href = waUrl;
       } else {
-        window.open(waUrl, "_blank", "noopener,noreferrer");
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
     }
 
     function sendServiceReq(type) {
-      const serviceTitle = type === "water" ? "💧 Water Request" : "🛎️ Call Waiter";
-      const message =
-        "🛎️ *DEVI COFFEE DAY - SERVICE REQUEST*\n" +
-        "📍 *Table Number:* " + tableNumber + " / " + TOTAL_TABLES + "\n" +
-        "📌 *Request:* " + serviceTitle + "\n" +
-        "_Please attend table immediately._";
+      let serviceTitle = type === 'water' ? '💧 Water Request' : '🛎️ Call Waiter';
+      let message = `🛎️ *DEVI COFFEE DAY - SERVICE REQUEST*\n` +
+                    `📍 *Table Number:* ${tableNumber} / ${TOTAL_TABLES}\n` +
+                    `📌 *Request:* ${serviceTitle}\n` +
+                    `_Please attend table immediately._`;
+      
       openWhatsAppUnified(RESTAURANT_PHONE, message);
     }
 
     function sendOrderWhatsAppDirect() {
       const calc = getCartCalculation();
+
       if (calc.totalQty === 0) {
         alert(UI_TRANSLATIONS[currentLang].alertNoItem);
         return;
@@ -1227,43 +1725,43 @@
 
       let orderItemsText = "";
       for (let key in cart) {
-        const item = cart[key];
+        let item = cart[key];
         if (item.qty > 0) {
-          const itemCost = item.qty * item.price;
-          const opt = item.selectedOption ? " [" + item.selectedOption + "]" : "";
-          orderItemsText += "• *" + item.name + "*" + opt + "\n   " + item.qty + " × ₹" + item.price + " = ₹" + itemCost + "\n";
+          let itemCost = item.qty * item.price;
+          let opt = item.selectedOption ? ` [${item.selectedOption}]` : '';
+          orderItemsText += `• *${item.name}*${opt}\n   ${item.qty} × ₹${item.price} = ₹${itemCost}\n`;
         }
       }
 
-      const note = document.getElementById("orderNote").value.trim();
-      const noteText = note ? "\n📝 *Special Note:* " + note : "";
+      let note = document.getElementById('orderNote').value.trim();
+      let noteText = note ? `\n📝 *Special Note:* ${note}` : "";
 
-      const message =
-        "🍽️ *DEVI COFFEE DAY - NEW ORDER* 🍽️\n" +
-        "--------------------------------\n" +
-        "📍 *Table Number:* " + tableNumber + " / " + TOTAL_TABLES + "\n" +
-        "--------------------------------\n" +
-        "📋 *ITEMS:*\n" +
-        orderItemsText +
-        "--------------------------------\n" +
-        "💵 *AMOUNT (Subtotal):* ₹" + calc.subtotal + "\n" +
-        "🏛️ *CGST (2.5%):* ₹" + calc.cgst.toFixed(2) + "\n" +
-        "🏛️ *SGST (2.5%):* ₹" + calc.sgst.toFixed(2) + "\n" +
-        "--------------------------------\n" +
-        "💰 *GRAND TOTAL: ₹" + calc.grandTotal + "*\n" +
-        "--------------------------------" +
-        noteText + "\n\n" +
-        "_Please confirm the order._";
+      let message = `🍽️ *DEVI COFFEE DAY - NEW ORDER* 🍽️\n` +
+                    `--------------------------------\n` +
+                    `📍 *Table Number:* ${tableNumber} / ${TOTAL_TABLES}\n` +
+                    `--------------------------------\n` +
+                    `📋 *ITEMS:*\n` +
+                    orderItemsText +
+                    `--------------------------------\n` +
+                    `💵 *AMOUNT (Subtotal):* ₹${calc.subtotal}\n` +
+                    `🏛️ *CGST (2.5%):* ₹${calc.cgst.toFixed(2)}\n` +
+                    `🏛 *SGST (2.5%):* ₹${calc.sgst.toFixed(2)}\n` +
+                    `--------------------------------\n` +
+                    `💰 *GRAND TOTAL: ₹${calc.grandTotal}*\n` +
+                    `--------------------------------` +
+                    noteText + `\n\n` +
+                    `_Please confirm the order._`;
 
       openWhatsAppUnified(RESTAURANT_PHONE, message);
     }
 
-    document.getElementById("lblTableNum").innerText = UI_TRANSLATIONS[currentLang].tableText;
+    document.getElementById('lblTableNum').innerText = UI_TRANSLATIONS[currentLang].tableText;
+    applySavedPizzaSizesToMenu();
     renderCategories();
     renderMenu();
     syncWithSheet();
     setInterval(syncWithSheet, 10000);
-    document.addEventListener("visibilitychange", () => {
+    document.addEventListener('visibilitychange', () => {
       if (!document.hidden) syncWithSheet();
     });
   </script>
