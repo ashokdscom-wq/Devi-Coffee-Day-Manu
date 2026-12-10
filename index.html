@@ -1664,15 +1664,29 @@
       }
     }
 
-    // Universal WhatsApp Launcher
+    // Direct WhatsApp Launcher (Works with WhatsApp Business & Normal WhatsApp)
     function openWhatsAppUnified(phone, text) {
       const encodedText = encodeURIComponent(text);
+      const nativeUrl = `whatsapp://send?phone=${phone}&text=${encodedText}`;
+      const fallbackUrl = `https://wa.me/${phone}?text=${encodedText}`;
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       if (isMobile) {
-        window.location.href = `https://wa.me/${phone}?text=${encodedText}`;
+        let openedFallback = false;
+        const fallbackTimer = setTimeout(() => {
+          if (!openedFallback && document.visibilityState === 'visible') {
+            openedFallback = true;
+            window.location.href = fallbackUrl;
+          }
+        }, 1200);
+
+        window.addEventListener('visibilitychange', () => {
+          if (document.hidden) clearTimeout(fallbackTimer);
+        }, { once: true });
+
+        window.location.href = nativeUrl;
       } else {
-        window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${encodedText}`, '_blank');
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
       }
     }
 
