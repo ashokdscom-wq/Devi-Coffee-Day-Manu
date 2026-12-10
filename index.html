@@ -865,8 +865,7 @@
         soldOut: "હાજર નથી (Sold Out)",
         alertNoItem: "કૃપા કરીને પહેલા વાનગી પસંદ કરો (+ બટન દબાવો)!",
         emptyBill: "તમારા કાર્ટમાં કોઈ વાનગી નથી.",
-        jainBanner: "🌱 <b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)",
-        confirmClearCart: "શું તમારો ઓર્ડર WhatsApp પર મોકલાઈ ગયો છે? કાર્ટ ખાલી કરવું છે?"
+        jainBanner: "🌱 <b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)"
       },
       en: {
         water: "Order Water",
@@ -884,8 +883,7 @@
         soldOut: "Sold Out",
         alertNoItem: "Please add items to cart first!",
         emptyBill: "Your cart is empty.",
-        jainBanner: "🌱 <b>100% Pure Jain Food</b> — Specially prepared without onion & garlic",
-        confirmClearCart: "Order opened in WhatsApp. Do you want to clear your current cart?"
+        jainBanner: "🌱 <b>100% Pure Jain Food</b> — Specially prepared without onion & garlic"
       },
       hi: {
         water: "पानी मंगवाएं",
@@ -903,8 +901,7 @@
         soldOut: "उपलब्ध नहीं (Sold Out)",
         alertNoItem: "कृपया पहले आइटम चुनें (+ बटन दबाएं)!",
         emptyBill: "आपके कार्ट में कोई आइटम नहीं है।",
-        jainBanner: "🌱 <b>100% शुद्ध जैन व्यंजन</b> — बिना प्याज और लहसुन के तैयार",
-        confirmClearCart: "ऑर्डर WhatsApp पर भेज दिया गया? क्या कार्ट खाली करना चाहते हैं?"
+        jainBanner: "🌱 <b>100% शुद्ध जैन व्यंजन</b> — बिना प्याज और लहसुन के तैयार"
       }
     };
 
@@ -1664,29 +1661,16 @@
       }
     }
 
-    // Direct WhatsApp Launcher (Works with WhatsApp Business & Normal WhatsApp)
+    // Direct WhatsApp Launcher (Works with WhatsApp Business & Normal WhatsApp without extra popups)
     function openWhatsAppUnified(phone, text) {
       const encodedText = encodeURIComponent(text);
-      const nativeUrl = `whatsapp://send?phone=${phone}&text=${encodedText}`;
-      const fallbackUrl = `https://wa.me/${phone}?text=${encodedText}`;
+      const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       if (isMobile) {
-        let openedFallback = false;
-        const fallbackTimer = setTimeout(() => {
-          if (!openedFallback && document.visibilityState === 'visible') {
-            openedFallback = true;
-            window.location.href = fallbackUrl;
-          }
-        }, 1200);
-
-        window.addEventListener('visibilitychange', () => {
-          if (document.hidden) clearTimeout(fallbackTimer);
-        }, { once: true });
-
-        window.location.href = nativeUrl;
+        window.location.href = waUrl;
       } else {
-        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -1738,17 +1722,6 @@
                     `_Please confirm the order._`;
 
       openWhatsAppUnified(RESTAURANT_PHONE, message);
-
-      // Confirmation prompt before clearing cart
-      setTimeout(() => {
-        if (confirm(UI_TRANSLATIONS[currentLang].confirmClearCart)) {
-          cart = {};
-          document.getElementById('orderNote').value = "";
-          closeBillModal();
-          updateTotal();
-          renderMenu();
-        }
-      }, 1000);
     }
 
     // Initialization
