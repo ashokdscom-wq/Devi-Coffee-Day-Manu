@@ -866,6 +866,7 @@
 
     const RESTAURANT_PHONE = "919898237900";
     const SHEET_ID = "1tmy2M5sRI8pNpvsgv_dwRXyIGitCTDlVUBDpQI2bjaU";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyv_3sImVVqtMJ8e8qUuHnwPy0waFcDxB-BhVXf8AQpU1Y1XP9w0PMwqBrOzFBlW5p2/exec";
     const TOTAL_TABLES = 18;
 
     const params = new URLSearchParams(window.location.search);
@@ -1247,35 +1248,81 @@
     let cart = {};
     let activeCategory = 'hot-coffee';
 
-    // Live Google Sheet Sync (Column A: ID, Column E: Status ON/OFF, optional Column F: Image URL)
-    async function syncWithSheet() {
-      if (!SHEET_ID) return;
-      try {
-        const gvizUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
-        const res = await fetch(gvizUrl);
-        const text = await res.text();
-        const json = JSON.parse(text.substring(47).slice(0, -2));
-        const rows = json.table.rows;
+    function applyRowStatus(rowId, statusVal, photoVal, priceVal) {
+      const item = menuData.find(m => m.id === Number(rowId));
+      if (!item) return;
 
-        rows.forEach(r => {
-          const c = r.c;
-          if (c && c[0]) {
-            const rowId = Number(c[0].v);
-            const item = menuData.find(m => m.id === rowId);
-            if (item) {
-              if (c[4] && c[4].v !== null) {
-                const status = String(c[4].v).toUpperCase().trim();
-                item.isAvailable = (status !== 'OFF' && status !== 'NO' && status !== '0' && status !== 'FALSE' && status !== 'SOLDOUT' && status !== 'SOLD OUT');
+      if (statusVal !== undefined && statusVal !== null && String(statusVal).trim() !== '') {
+        const status = String(statusVal).toUpperCase().trim();
+        item.isAvailable = (status !== 'OFF' && status !== 'NO' && status !== '0' && status !== 'FALSE' && status !== 'SOLDOUT' && status !== 'SOLD OUT');
+      }
+      if (photoVal !== undefined && photoVal !== null) {
+        item.img = String(photoVal).trim();
+      }
+      if (priceVal !== undefined && priceVal !== null && !isNaN(Number(priceVal)) && Number(priceVal) > 0) {
+        item.price = Number(priceVal);
+      }
+
+      if (!item.isAvailable) {
+        for (let key in cart) {
+          if (cart[key].id === item.id) delete cart[key];
+        }
+      }
+    }
+
+    // Live Google Apps Script + Sheet Sync (Real-time ON/OFF, Photo, Price)
+    async function syncWithSheet() {
+      let synced = false;
+
+      if (SCRIPT_URL) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`, { cache: "no-store" });
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.items || data.rows || data.data || []);
+          if (Array.isArray(list) && list.length > 0) {
+            list.forEach(row => {
+              const id = row.id ?? row.ID ?? row.Id;
+              const status = row.status ?? row.Status ?? row.isAvailable;
+              const photo = row.photo ?? row.Photo ?? row.img ?? row.image;
+              const price = row.price ?? row.Price;
+              if (id !== undefined) {
+                applyRowStatus(id, status, photo, price);
+                synced = true;
               }
-              if (c[5] && c[5].v) {
-                item.img = String(c[5].v).trim();
-              }
-            }
+            });
           }
-        });
-        renderMenu();
-      } catch (err) {
-        console.log("Using local default menu status");
+        } catch (e) {
+          // Fallback to gviz if doGet is not returning JSON array
+        }
+      }
+
+      if (!synced && SHEET_ID) {
+        try {
+          const gvizUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&_=${Date.now()}`;
+          const res = await fetch(gvizUrl, { cache: "no-store" });
+          const text = await res.text();
+          const json = JSON.parse(text.substring(47).slice(0, -2));
+          const rows = json.table.rows;
+
+          rows.forEach(r => {
+            const c = r.c;
+            if (c && c[0] && c[0].v !== null) {
+              const rowId = Number(c[0].v);
+              const priceVal = (c[3] && c[3].v !== null) ? c[3].v : null;
+              const statusVal = (c[4] && c[4].v !== null) ? c[4].v : null;
+              const photoVal = (c[5] && c[5].v !== null) ? c[5].v : undefined;
+              applyRowStatus(rowId, statusVal, photoVal, priceVal);
+            }
+          });
+        } catch (err) {
+          console.log("Using local default menu status");
+        }
+      }
+
+      updateTotal();
+      renderMenu();
+      if (document.getElementById('billModal').classList.contains('active')) {
+        renderBillItems();
       }
     }
 
@@ -1703,6 +1750,10 @@
     renderCategories();
     renderMenu();
     syncWithSheet();
+    setInterval(syncWithSheet, 10000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncWithSheet();
+    });
   </script>
 </body>
 </html>
