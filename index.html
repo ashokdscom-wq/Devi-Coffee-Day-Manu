@@ -787,13 +787,14 @@
     </button>
   </footer>
 
-  <!-- Option Modal -->
-  <div class="modal-overlay center-modal" id="optionModal">
+  <!-- Option Modal (Pizza Sizes / Jain Maggi) -->
+  <div class="modal-overlay center-modal" id="optionModal" onclick="closeOptionModal(event)">
     <div class="option-dialog" onclick="event.stopPropagation()">
       <div id="optionModalIcon" style="font-size:32px; margin-bottom:6px;">🍕</div>
       <h4 id="optionModalItemName">Item Name</h4>
       <p id="optionModalDesc">કૃપા કરીને વિકલ્પ પસંદ કરો:</p>
       <div class="option-buttons" id="optionButtonsContainer"></div>
+      <button class="btn-option-item" style="justify-content:center; margin-top:10px; background:#f3f4f6;" onclick="closeOptionModal()">બંધ કરો (Cancel)</button>
     </div>
   </div>
 
@@ -967,7 +968,7 @@
       { id: 'extra', icon: '➕', en: 'Extra', gu: 'Extra', hi: 'એક્સ્ટ્રા', colorClass: 'cat-btn-extra' }
     ];
 
-    // Each item supports optional `img` property (URL or local path)
+    // Single pizza item per pizza variety with 8 Inch & 11 Inch popup options
     let menuData = [
       // 1. HOT COFFEE
       { id: 1, cat: 'hot-coffee', name: 'Espresso', price: 79, desc: 'Creamy, brewed hot under pressure.', img: '', isAvailable: true },
@@ -1103,7 +1104,7 @@
       { id: 98, cat: 'pasta', name: 'Rosato Pasta (Pink Sauce)', price: 309, desc: 'Pink sauce herb pasta.', img: '', isAvailable: true },
       { id: 99, cat: 'pasta', name: 'Mac-N-Cheese Pasta', price: 329, desc: 'Baked mac and cheddar cheese.', badge: 'special', img: '', isAvailable: true },
 
-      // 16. PIZZA (8 INCH & 11 INCH BOTH ENABLED)
+      // 16. PIZZA (SINGLE ITEM PER VARIETY - POPUP OPENS 8 INCH & 11 INCH TOGETHER)
       { 
         id: 101, cat: 'pizza', name: 'Classic Margherita Pizza', price: 249,
         desc: 'Signature Sauce, Fresh Basil, Mozzarella cheese.', badge: 'bestseller', img: '', isAvailable: true,
@@ -1191,7 +1192,7 @@
       { id: 141, cat: 'dessert', name: 'Sizzling Brownie', price: 249, desc: 'Chocolate brownie, vanilla ice cream on sizzler.', badge: 'special', img: '', isAvailable: true },
       { id: 142, cat: 'dessert', name: 'Special Dessert', price: 269, desc: 'Brownie topped with dual ice cream & KitKat.', img: '', isAvailable: true },
 
-      // 21. JAIN ITEMS (8 INCH & 11 INCH BOTH ENABLED FOR JAIN PIZZAS)
+      // 21. JAIN ITEMS (SINGLE JAIN PIZZA ITEM PER VARIETY - POPUP OPENS 8 INCH & 11 INCH TOGETHER)
       { id: 202, cat: 'jain', isJain: true, name: 'Butter toast (jain)', price: 89, desc: 'Crispy butter toasted bread without root vegetables.', badge: 'jain', img: '', isAvailable: true },
       { id: 203, cat: 'jain', isJain: true, name: 'Cheese corn toast (jain)', price: 119, desc: 'Jain bread topped with premium cheese and tender sweet corn.', badge: 'jain', img: '', isAvailable: true },
       { id: 204, cat: 'jain', isJain: true, name: 'Italian toast (jain)', price: 139, desc: 'Toasted with aromatic Italian herbs, cheese and capsicum.', badge: 'jain', img: '', isAvailable: true },
@@ -1352,6 +1353,13 @@
 
     function closePhotoModal() {
       document.getElementById('photoModal').classList.remove('active');
+    }
+
+    function closeOptionModal(e) {
+      if (!e || e.target.id === 'optionModal') {
+        pendingItem = null;
+        document.getElementById('optionModal').classList.remove('active');
+      }
     }
 
     function renderMenu() {
