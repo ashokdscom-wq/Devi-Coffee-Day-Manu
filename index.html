@@ -1226,100 +1226,88 @@
     let cart = {};
     let activeCategory = 'hot-coffee';
 
-    function normalizeSizeName(rawName) {
-      const s = String(rawName || '').toLowerCase().replace(/\s+/g, '');
-      if (s.includes('8')) return '8 Inch';
-      if (s.includes('11')) return '11 Inch';
-      return String(rawName || '').trim();
+    function parseSheetBool(val, defVal = true) {
+      if (val === undefined || val === null || String(val).trim() === '') return defVal;
+      const s = String(val).toLowerCase().trim();
+      if (s.includes('off') || s === 'no' || s === '0' || s === 'false' || s.includes('sold')) return false;
+      if (s.includes('on') || s === 'yes' || s === '1' || s === 'true') return true;
+      return defVal;
     }
 
     function applySavedPizzaSizesToMenu() {
-      let savedMap = {};
-      try {
-        savedMap = JSON.parse(localStorage.getItem(PIZZA_SIZES_KEY)) || {};
-      } catch (e) {
-        savedMap = {};
-      }
-
+      const savedMap = JSON.parse(localStorage.getItem(PIZZA_SIZES_KEY)) || {};
       menuData.forEach(item => {
-        if (item.isPizza && Array.isArray(item.sizes)) {
-          const savedSizes = savedMap[item.id] ?? savedMap[String(item.id)];
-          if (Array.isArray(savedSizes) && savedSizes.length > 0) {
-            item.sizes = item.sizes.map(s => {
-              const norm = normalizeSizeName(s.name);
-              const match = savedSizes.find(x => normalizeSizeName(x.name || x.size || x.label) === norm);
-              if (!match) return s;
-
-              const rawEn = match.enabled ?? match.isEnabled ?? match.active ?? match.available;
-              const isEn = (rawEn === false || String(rawEn).toUpperCase() === 'OFF' || String(rawEn).toUpperCase() === 'NO' || String(rawEn).toUpperCase() === 'FALSE' || String(rawEn) === '0') ? false : true;
-              const parsedPrice = Number(match.price ?? match.rate ?? s.price);
-              const finalPrice = (!isNaN(parsedPrice) && parsedPrice > 0) ? parsedPrice : s.price;
-
-              if (!isEn) {
-                const cartKey = item.id + '_' + s.name;
-                if (cart[cartKey]) delete cart[cartKey];
-              }
-              return { ...s, price: finalPrice, enabled: isEn };
-            });
-          }
-
-          const firstEnabled = item.sizes.find(s => s.enabled !== false);
-          if (firstEnabled) {
-            item.price = firstEnabled.price;
-          }
+        if (item.isPizza && Array.isArray(item.sizes) && savedMap[item.id]) {
+          item.sizes = item.sizes.map(s => {
+            const match = savedMap[item.id].find(x => x.name === s.name);
+            const isEn = match ? (match.enabled !== false) : (s.enabled !== false);
+            if (!isEn) {
+              const cartKey = item.id + '_' + s.name;
+              if (cart[cartKey]) delete cart[cartKey];
+            }
+            return { ...s, price: (match && match.price) || s.price, enabled: isEn };
+          });
           const anySizeOn = item.sizes.some(s => s.enabled !== false);
-          if (!anySizeOn) {
-            item.isAvailable = false;
-          }
+          item.isAvailable = anySizeOn;
         }
       });
     }
 
-    function applyRowStatus(rowId, statusVal, photoVal, priceVal, nameVal, descVal, catVal, sizesVal) {
-      const targetId = Number(String(rowId).replace(/[^0-9]/g, ''));
-      if (!targetId) return;
+    function applyRowFromSource(r) {
+      const rowId = Number(r.id ?? r.ID ?? r.Id);
+      if (isNaN(rowId)) return;
 
-      const item = menuData.find(m => Number(m.id) === targetId);
-      if (!item) return;
+      let item = menuData.find(m => Number(m.id) === rowId);
+      const catRaw = String(r.category ?? r.cat ?? '').trim();
+      const nameRaw = String(r.name ?? r.Name ?? '').trim();
+      const priceRaw = r.price ?? r.Price;
+      const statusRaw = r.status ?? r.Status;
+      const photoRaw = r.photo ?? r.Photo ?? r.img ?? r.image;
 
-      if (nameVal !== undefined && nameVal !== null && String(nameVal).trim() !== '') {
-        item.name = String(nameVal).trim();
+      if (!item) {
+        if (!nameRaw) return;
+        const cleanCat = categoriesList.some(c => c.id === catRaw) ? catRaw : 'extra';
+        item = {
+          id: rowId,
+          cat: cleanCat,
+          name: nameRaw,
+          price: Number(priceRaw) || 0,
+          desc: '',
+          img: photoRaw !== undefined ? String(photoRaw).trim() : '',
+          isAvailable: true
+        };
+        if (cleanCat === 'jain') item.isJain = true;
+        menuData.push(item);
       }
-      if (descVal !== undefined && descVal !== null && String(descVal).trim() !== '') {
-        item.desc = String(descVal).trim();
+
+      if (nameRaw !== '') item.name = nameRaw;
+      if (catRaw !== '' && categoriesList.some(c => c.id === catRaw)) {
+        item.cat = catRaw;
       }
-      if (catVal !== undefined && catVal !== null && String(catVal).trim() !== '') {
-        const cleanCat = String(catVal).trim().toLowerCase().replace(/\s+/g, '-');
-        if (categoriesList.some(c => c.id === cleanCat)) {
-          item.cat = cleanCat;
-        }
+      if (priceRaw !== undefined && priceRaw !== null && String(priceRaw).trim() !== '') {
+        const pNum = Number(priceRaw);
+        if (!isNaN(pNum) && pNum > 0) item.price = pNum;
       }
-      if (statusVal !== undefined && statusVal !== null && String(statusVal).trim() !== '') {
-        const status = String(statusVal).toUpperCase().trim();
-        item.isAvailable = (status !== 'OFF' && status !== 'NO' && status !== '0' && status !== 'FALSE' && status !== 'SOLDOUT' && status !== 'SOLD OUT');
-      }
-      if (photoVal !== undefined && photoVal !== null && String(photoVal).trim() !== '') {
-        item.img = String(photoVal).trim();
-      }
-      if (priceVal !== undefined && priceVal !== null && String(priceVal).trim() !== '' && !isNaN(Number(priceVal)) && Number(priceVal) > 0) {
-        item.price = Number(priceVal);
+      if (photoRaw !== undefined && photoRaw !== null) {
+        item.img = String(photoRaw).trim();
       }
 
       if (item.isPizza && Array.isArray(item.sizes)) {
-        if (Array.isArray(sizesVal) && sizesVal.length > 0) {
-          item.sizes = item.sizes.map(s => {
-            const norm = normalizeSizeName(s.name);
-            const match = sizesVal.find(x => normalizeSizeName(x.name || x.size || x.label) === norm);
-            if (!match) return s;
-            const rawEn = match.enabled ?? match.isEnabled ?? match.active ?? match.available;
-            const isEn = (rawEn === false || String(rawEn).toUpperCase() === 'OFF' || String(rawEn).toUpperCase() === 'NO' || String(rawEn).toUpperCase() === 'FALSE' || String(rawEn) === '0') ? false : true;
-            const p = Number(match.price ?? match.rate ?? s.price);
-            return { ...s, price: (!isNaN(p) && p > 0) ? p : s.price, enabled: isEn };
-          });
-        } else if (priceVal !== undefined && priceVal !== null && !isNaN(Number(priceVal)) && Number(priceVal) > 0) {
-          const s8 = item.sizes.find(s => normalizeSizeName(s.name) === '8 Inch');
-          if (s8) s8.price = Number(priceVal);
+        const en8 = (r.en8 !== undefined) ? Boolean(r.en8) : parseSheetBool(statusRaw, true);
+        const en11 = (r.en11 !== undefined) ? Boolean(r.en11) : true;
+        const s8 = item.sizes.find(s => s.name.includes('8'));
+        const s11 = item.sizes.find(s => s.name.includes('11'));
+        if (s8) {
+          s8.enabled = en8;
+          if (item.price > 0) s8.price = item.price;
         }
+        if (s11) s11.enabled = en11;
+        item.isAvailable = en8 || en11;
+
+        if (!en8 && cart[item.id + '_8 Inch']) delete cart[item.id + '_8 Inch'];
+        if (!en11 && cart[item.id + '_11 Inch']) delete cart[item.id + '_11 Inch'];
+      } else if (statusRaw !== undefined && statusRaw !== null && String(statusRaw).trim() !== '') {
+        item.isAvailable = parseSheetBool(statusRaw, true);
       }
 
       if (!item.isAvailable) {
@@ -1330,10 +1318,7 @@
         for (let key in cart) {
           if (cart[key].id === item.id) {
             cart[key].name = item.name;
-            cart[key].desc = item.desc;
-            if (!cart[key].selectedOption) {
-              cart[key].price = item.price;
-            }
+            if (!cart[key].selectedOption) cart[key].price = item.price;
           }
         }
       }
@@ -1346,27 +1331,11 @@
         try {
           const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`, { cache: "no-store" });
           const data = await res.json();
-
-          if (data && data.pizzaSizes && typeof data.pizzaSizes === 'object') {
-            localStorage.setItem(PIZZA_SIZES_KEY, JSON.stringify(data.pizzaSizes));
-          }
-
           const list = Array.isArray(data) ? data : (data.items || data.rows || data.data || []);
           if (Array.isArray(list) && list.length > 0) {
             list.forEach(row => {
-              const id = row.id ?? row.ID ?? row.Id ?? row.itemId;
-              const name = row.name ?? row.Name ?? row.title ?? row.Title ?? row.itemName;
-              const desc = row.desc ?? row.Desc ?? row.description ?? row.Description ?? row.details ?? row.Details;
-              const cat = row.cat ?? row.Cat ?? row.category ?? row.Category;
-              const status = row.status ?? row.Status ?? row.isAvailable ?? row.available;
-              const photo = row.photo ?? row.Photo ?? row.img ?? row.image ?? row.Image;
-              const price = row.price ?? row.Price ?? row.rate ?? row.Rate;
-              const sizes = row.sizes ?? row.Sizes;
-
-              if (id !== undefined) {
-                applyRowStatus(id, status, photo, price, name, desc, cat, sizes);
-                synced = true;
-              }
+              applyRowFromSource(row);
+              synced = true;
             });
           }
         } catch (e) {}
@@ -1383,19 +1352,23 @@
           rows.forEach(r => {
             const c = r.c;
             if (c && c[0] && c[0].v !== null) {
-              const rowId = Number(c[0].v);
-              const nameVal = (c[1] && c[1].v !== null) ? String(c[1].v) : null;
-              const descVal = (c[2] && c[2].v !== null) ? String(c[2].v) : null;
-              const priceVal = (c[3] && c[3].v !== null) ? c[3].v : null;
-              const statusVal = (c[4] && c[4].v !== null) ? c[4].v : null;
-              const photoVal = (c[5] && c[5].v !== null) ? c[5].v : undefined;
-              applyRowStatus(rowId, statusVal, photoVal, priceVal, nameVal, descVal, null, null);
+              const colE = (c[4] && c[4].v !== null) ? String(c[4].v) : 'on';
+              const colF = (c[5] && c[5].v !== null) ? String(c[5].v) : '';
+              applyRowFromSource({
+                id: Number(c[0].v),
+                category: (c[1] && c[1].v !== null) ? String(c[1].v) : '',
+                name: (c[2] && c[2].v !== null) ? String(c[2].v) : '',
+                price: (c[3] && c[3].v !== null) ? c[3].v : null,
+                status: colE,
+                en8: parseSheetBool(colE, true),
+                en11: colF !== '' ? parseSheetBool(colF, true) : true,
+                photo: (c[6] && c[6].v !== null) ? String(c[6].v) : ''
+              });
             }
           });
         } catch (err) {}
       }
 
-      applySavedPizzaSizesToMenu();
       updateTotal();
       renderMenu();
       if (document.getElementById('billModal').classList.contains('active')) {
