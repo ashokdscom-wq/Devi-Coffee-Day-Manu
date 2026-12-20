@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -461,13 +461,13 @@
     }
 
     /* Note & Social Footer */
-    .note-section { padding: 8px 4px; }
+    .note-section { padding: 10px 0 2px; }
     .note-section input {
       width: 100%;
       padding: 10px 14px;
       border-radius: 10px;
       border: 1.5px solid var(--border-color);
-      background: #ffffff;
+      background: #fdfaf6;
       font-size: 12px;
       outline: none;
     }
@@ -593,6 +593,21 @@
       margin-bottom: 12px;
     }
     .bill-header h3 { font-size: 17px; color: var(--primary); font-weight: 800; }
+    .bill-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-clear-cart {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .btn-close {
       background: #f1ece7;
       border: none;
@@ -604,7 +619,7 @@
       cursor: pointer;
       color: var(--primary);
     }
-    .bill-items-list { margin-bottom: 14px; }
+    .bill-items-list { margin-bottom: 10px; }
     .bill-item-row {
       display: flex;
       justify-content: space-between;
@@ -658,7 +673,7 @@
       box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
     }
 
-    /* Option Modal & Photo Preview Modal */
+    /* Option Modal, Photo Modal & Thank You Modal */
     .option-dialog {
       background: #ffffff;
       width: 100%;
@@ -715,15 +730,16 @@
       <div class="slide-img active" style="background-image: url('banner1.jpg'), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800');"></div>
       <div class="slide-img" style="background-image: url('banner2.jpg'), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800');"></div>
       <div class="slide-img" style="background-image: url('banner3.jpg'), url('https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800');"></div>
-      <div class="slide-img" style="background-image: url('banner4.jpg');"></div>
-      <div class="slide-img" style="background-image: url('banner5.jpg');"></div>
+      <div class="slide-img" style="background-image: url('banner4.jpg'), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800');"></div>
+      <div class="slide-img" style="background-image: url('banner5.jpg'), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800');"></div>
     </div>
     <div class="header-overlay"></div>
 
     <div class="header-content">
+      <!-- English First & Active by default -->
       <div class="lang-switcher">
-        <button class="lang-btn active" id="btn-gu" onclick="setLanguage('gu')">ગુજરાતી</button>
-        <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" id="btn-gu" onclick="setLanguage('gu')">ગુજરાતી</button>
         <button class="lang-btn" id="btn-hi" onclick="setLanguage('hi')">हिन्दी</button>
       </div>
 
@@ -738,36 +754,27 @@
   <!-- Top Controls (Service & Search) -->
   <div class="top-controls">
     <div class="service-bar">
-      <button class="service-btn" onclick="sendServiceReq('water')">💧 <span id="lblWater">પાણી મંગાવો</span></button>
-      <button class="service-btn" onclick="sendServiceReq('waiter')">🛎️ <span id="lblWaiter">વેઈટર બોલાવો</span></button>
+      <button class="service-btn" onclick="sendServiceReq('water')">💧 <span id="lblWater">Order Water</span></button>
+      <button class="service-btn" onclick="sendServiceReq('waiter')">🛎️ <span id="lblWaiter">Call Waiter</span></button>
     </div>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="🔍 મેનુમાં વાનગી શોધો..." oninput="handleSearch()">
+      <input type="text" id="searchInput" placeholder="🔍 Search menu..." oninput="handleSearch()">
     </div>
   </div>
 
-  <!-- 2-COLUMN MAIN LAYOUT: Left Vertical Categories, Right Menu Content -->
+  <!-- 2-COLUMN MAIN LAYOUT -->
   <div class="layout-wrapper">
-    <!-- Left Vertical Category Sidebar -->
     <nav class="categories-nav" id="categoryNav"></nav>
 
-    <!-- Right Scrollable Menu Items -->
     <main class="menu-scroll-area">
-      <!-- Special Jain Info Strip -->
       <div id="jainBannerStrip" class="jain-info-banner">
         <span>🌱</span>
-        <div><b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)</div>
+        <div><b>100% Pure Jain Food</b> — Specially prepared without onion & garlic</div>
       </div>
 
       <div class="active-cat-header" id="currentCategoryTitle">☕ Hot Coffee</div>
       <div id="menuList"></div>
 
-      <!-- Note Input -->
-      <div class="note-section">
-        <input type="text" id="orderNote" placeholder="✍️ કોઈ ખાસ નોંધ? (દા.ત. Less Spicy, Jain)">
-      </div>
-
-      <!-- Social Footer -->
       <div class="social-footer">
         <a href="https://instagram.com/devicoffeeday" target="_blank" rel="noopener noreferrer" class="instagram-link">
           📸 Instagram: <b>@devicoffeeday</b>
@@ -779,12 +786,12 @@
   <!-- Bottom Cart Bar -->
   <footer class="cart-bar" id="cartBar">
     <div class="cart-info" onclick="openBillModal()">
-      <span style="font-size:11px; color:var(--text-muted); font-weight:700;" id="cartCount">0 આઇટમ્સ સિલેક્ટ કરી</span>
+      <span style="font-size:11px; color:var(--text-muted); font-weight:700;" id="cartCount">0 items selected</span>
       <span class="cart-total-price">₹<span id="cartGrandTotal">0</span></span>
-      <span class="cart-gst-hint" id="lblGstInclusive">(GST સહિત) <span class="view-bill-btn">બિલ જુઓ 📋</span></span>
+      <span class="cart-gst-hint" id="lblGstInclusive">(Incl. GST) <span class="view-bill-btn">View Bill 📋</span></span>
     </div>
     <button class="btn-whatsapp" onclick="openBillModal()">
-      <span id="lblOrderBtn">ઓર્ડર કરો</span> 🛒
+      <span id="lblOrderBtn">Place Order</span> 🛒
     </button>
   </footer>
 
@@ -793,9 +800,9 @@
     <div class="option-dialog" onclick="event.stopPropagation()">
       <div id="optionModalIcon" style="font-size:32px; margin-bottom:6px;">🍕</div>
       <h4 id="optionModalItemName">Item Name</h4>
-      <p id="optionModalDesc">કૃપા કરીને વિકલ્પ પસંદ કરો:</p>
+      <p id="optionModalDesc">Please select an option:</p>
       <div class="option-buttons" id="optionButtonsContainer"></div>
-      <button class="btn-option-item" style="justify-content:center; margin-top:10px; background:#f3f4f6;" onclick="closeOptionModal()">બંધ કરો (Cancel)</button>
+      <button class="btn-option-item" style="justify-content:center; margin-top:10px; background:#f3f4f6;" id="btnCancelOption" onclick="closeOptionModal()">Cancel</button>
     </div>
   </div>
 
@@ -805,7 +812,17 @@
       <img id="photoModalImg" class="photo-preview-img" src="" alt="">
       <h4 id="photoModalTitle">Item Photo</h4>
       <p id="photoModalPrice" style="font-weight:800; color:var(--primary); margin-bottom:10px;"></p>
-      <button class="btn-option-item" style="justify-content:center;" onclick="closePhotoModal()">બંધ કરો (Close)</button>
+      <button class="btn-option-item" style="justify-content:center;" onclick="closePhotoModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Thank You Modal -->
+  <div class="modal-overlay center-modal" id="thankYouModal" onclick="closeThankYouModal()">
+    <div class="option-dialog" onclick="event.stopPropagation()">
+      <div style="font-size:40px; margin-bottom:8px;">😊</div>
+      <h4>DEVI COFFEE DAY પર ઓર્ડર કરવા THANK YOU 😊</h4>
+      <p style="margin-top:8px;">Your order is opening in WhatsApp. Please press <b>Send</b> in WhatsApp to confirm your order.</p>
+      <button class="btn-option-item" style="justify-content:center; background:var(--primary); color:#fff; border:none;" onclick="closeThankYouModal()">OK</button>
     </div>
   </div>
 
@@ -814,18 +831,26 @@
     <div class="bill-sheet" onclick="event.stopPropagation()">
       <div class="bill-header">
         <div>
-          <h3 id="lblBillTitle">🧾 તમારો ઓર્ડર (બિલ)</h3>
-          <span style="font-size:12px; color:var(--text-muted); font-weight:700;" id="lblTableNum">ટેબલ નંબર: 1 / 18</span>
+          <h3 id="lblBillTitle">🧾 Your Order (Bill)</h3>
+          <span style="font-size:12px; color:var(--text-muted); font-weight:700;" id="lblTableNum">Table Number: 1 / 18</span>
         </div>
-        <button class="btn-close" onclick="closeBillModal()">✕</button>
+        <div class="bill-header-actions">
+          <button class="btn-clear-cart" id="btnClearCart" onclick="clearCartAll()">🗑️ Clear</button>
+          <button class="btn-close" onclick="closeBillModal()">✕</button>
+        </div>
       </div>
 
       <div class="bill-items-list" id="billItemsContainer"></div>
 
+      <!-- Note Input inside Bill Modal -->
+      <div class="note-section">
+        <input type="text" id="orderNote" placeholder="✍️ Special instructions? (e.g. Less Spicy, Jain)">
+      </div>
+
       <!-- Calculation Details -->
       <div class="bill-summary-box">
         <div class="summary-row">
-          <span id="lblSubtotal">આઇટમ સબટોટલ (AMOUNT):</span>
+          <span id="lblSubtotal">Item Amount (Subtotal):</span>
           <span>₹<span id="billSubtotal">0</span></span>
         </div>
         <div class="summary-row">
@@ -837,13 +862,13 @@
           <span>₹<span id="billSgst">0.00</span></span>
         </div>
         <div class="summary-row total-row">
-          <span id="lblGrandTotal">કુલ રકમ (GRAND TOTAL):</span>
+          <span id="lblGrandTotal">Grand Total:</span>
           <span>₹<span id="billFinalTotal">0</span></span>
         </div>
       </div>
 
       <div class="payment-methods-strip">
-        <span>💳 UPI સ્વીકાર્ય છે:</span>
+        <span>💳 UPI Accepted:</span>
         <b>GPay • PhonePe • Paytm • Cash</b>
       </div>
 
@@ -890,13 +915,15 @@
     const SHEET_ID = "1tmy2M5sRI8pNpvsgv_dwRXyIGitCTDlVUBDpQI2bjaU";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyStXlPNq9XI3Gk3eIRI8oHPW60sEaPjs8nsYUHnP2jOWtY2ZwqxWt3oOHqyMBXMs02/exec";
     const PIZZA_SIZES_KEY = "dcd_pizza_sizes_v1";
+    const CART_STORAGE_KEY = "dcd_cart_v1";
     const TOTAL_TABLES = 18;
 
     const params = new URLSearchParams(window.location.search);
     const rawTable = parseInt(params.get('table') || params.get('Table') || params.get('t') || '1', 10);
     const tableNumber = (!isNaN(rawTable) && rawTable >= 1 && rawTable <= TOTAL_TABLES) ? String(rawTable) : '1';
 
-    let currentLang = 'gu';
+    // Default language set to English
+    let currentLang = 'en';
     let pendingItem = null;
 
     // Background Slider
@@ -911,28 +938,11 @@
     }, 3000);
 
     const UI_TRANSLATIONS = {
-      gu: {
-        water: "પાણી મંગાવો",
-        waiter: "વેઈટર બોલાવો",
-        search: "🔍 મેનુમાં વાનગી શોધો...",
-        note: "✍️ કોઈ ખાસ નોંધ? (દા.ત. Less Spicy, Jain)",
-        cartText: "આઇટમ્સ સિલેક્ટ કરી",
-        orderBtn: "ઓર્ડર કરો",
-        gstInclusive: "(GST સહિત) બિલ જુઓ 📋",
-        billTitle: "🧾 તમારો ઓર્ડર (બિલ)",
-        tableText: `ટેબલ નંબર: ${tableNumber} / ${TOTAL_TABLES}`,
-        subtotal: "આઇટમ સબટોટલ (AMOUNT):",
-        grandTotal: "કુલ રકમ (GRAND TOTAL):",
-        sendBtn: "Send Order on WhatsApp",
-        soldOut: "હાજર નથી (Sold Out)",
-        alertNoItem: "કૃપા કરીને પહેલા વાનગી પસંદ કરો (+ બટન દબાવો)!",
-        emptyBill: "તમારા કાર્ટમાં કોઈ વાનગી નથી.",
-        jainBanner: "🌱 <b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)"
-      },
       en: {
         water: "Order Water",
         waiter: "Call Waiter",
         search: "🔍 Search menu...",
+        searchPrefix: "🔍 Search results:",
         note: "✍️ Special instructions? (e.g. Less Spicy, Jain)",
         cartText: "items selected",
         orderBtn: "Place Order",
@@ -945,12 +955,38 @@
         soldOut: "Sold Out",
         alertNoItem: "Please add items to cart first!",
         emptyBill: "Your cart is empty.",
+        optionPrefix: "⚙️ Option:",
+        cancelBtn: "Cancel",
+        clearBtn: "🗑️ Clear",
         jainBanner: "🌱 <b>100% Pure Jain Food</b> — Specially prepared without onion & garlic"
+      },
+      gu: {
+        water: "પાણી મંગાવો",
+        waiter: "વેઈટર બોલાવો",
+        search: "🔍 મેનુમાં વાનગી શોધો...",
+        searchPrefix: "🔍 શોધ પરિણામ:",
+        note: "✍️ કોઈ ખાસ નોંધ? (દા.ત. Less Spicy, Jain)",
+        cartText: "આઇટમ્સ સિલેક્ટ કરી",
+        orderBtn: "ઓર્ડર કરો",
+        gstInclusive: "(GST સહિત) બિલ જુઓ 📋",
+        billTitle: "🧾 તમારો ઓર્ડર (બિલ)",
+        tableText: `ટેબલ નંબર: ${tableNumber} / ${TOTAL_TABLES}`,
+        subtotal: "આઇટમ સબટોટલ (AMOUNT):",
+        grandTotal: "કુલ રકમ (GRAND TOTAL):",
+        sendBtn: "Send Order on WhatsApp",
+        soldOut: "હાજર નથી (Sold Out)",
+        alertNoItem: "કૃપા કરીને પહેલા વાનગી પસંદ કરો (+ બટન દબાવો)!",
+        emptyBill: "તમારા કાર્ટમાં કોઈ વાનગી નથી.",
+        optionPrefix: "⚙️ વિગત:",
+        cancelBtn: "બંધ કરો (Cancel)",
+        clearBtn: "🗑️ ખાલી કરો",
+        jainBanner: "🌱 <b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)"
       },
       hi: {
         water: "पानी मंगवाएं",
         waiter: "वेटर को बुलाएं",
         search: "🔍 मेनू में खोजें...",
+        searchPrefix: "🔍 खोज परिणाम:",
         note: "✍️ कोई विशेष निर्देश? (उदा. Less Spicy, Jain)",
         cartText: "आइटम चुने गए",
         orderBtn: "ऑर्डर करें",
@@ -963,6 +999,9 @@
         soldOut: "उपलब्ध नहीं (Sold Out)",
         alertNoItem: "कृपया पहले आइटम चुनें (+ बटन दबाएं)!",
         emptyBill: "आपके कार्ट में कोई आइटम नहीं है।",
+        optionPrefix: "⚙️ विकल्प:",
+        cancelBtn: "बंद करें (Cancel)",
+        clearBtn: "🗑️ साफ करें",
         jainBanner: "🌱 <b>100% शुद्ध जैन व्यंजन</b> — बिना प्याज और लहसुन के तैयार"
       }
     };
@@ -1248,6 +1287,31 @@
     let cart = {};
     let activeCategory = 'hot-coffee';
 
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
+        if (saved && typeof saved === 'object') {
+          cart = saved;
+        }
+      } catch (e) {
+        cart = {};
+      }
+    }
+
+    function clearCartAll() {
+      cart = {};
+      saveCart();
+      updateTotal();
+      renderMenu();
+      renderBillItems();
+    }
+
     function parseSheetBool(val, defVal = true) {
       if (val === undefined || val === null || String(val).trim() === '') return defVal;
       const s = String(val).toLowerCase().trim();
@@ -1396,6 +1460,7 @@
         } catch (err) {}
       }
 
+      saveCart();
       updateTotal();
       renderMenu();
       if (document.getElementById('billModal').classList.contains('active')) {
@@ -1420,6 +1485,8 @@
       document.getElementById('lblSubtotal').innerText = t.subtotal;
       document.getElementById('lblGrandTotal').innerText = t.grandTotal;
       document.getElementById('lblSendOrderBtn').innerText = t.sendBtn;
+      document.getElementById('btnCancelOption').innerText = t.cancelBtn;
+      document.getElementById('btnClearCart').innerText = t.clearBtn;
       document.getElementById('jainBannerStrip').innerHTML = `<span>🌱</span><div>${t.jainBanner}</div>`;
 
       renderCategories();
@@ -1455,7 +1522,7 @@
 
       if (q.length > 0) {
         banner.style.display = 'none';
-        document.getElementById('currentCategoryTitle').textContent = `🔍 શોધ પરિણામ: "${q}"`;
+        document.getElementById('currentCategoryTitle').textContent = `${UI_TRANSLATIONS[currentLang].searchPrefix} "${q}"`;
       } else {
         banner.style.display = activeCategory === 'jain' ? 'flex' : 'none';
         const currentCatObj = categoriesList.find(c => c.id === activeCategory);
@@ -1477,6 +1544,10 @@
 
     function closePhotoModal() {
       document.getElementById('photoModal').classList.remove('active');
+    }
+
+    function closeThankYouModal() {
+      document.getElementById('thankYouModal').classList.remove('active');
     }
 
     function closeOptionModal(e) {
@@ -1515,7 +1586,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px; font-weight:700;">કોઈ વાનગી મળી નથી.</div>`;
+        container.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px; font-weight:700;">No items found.</div>`;
         return;
       }
 
@@ -1591,15 +1662,19 @@
       pendingItem = item;
       document.getElementById('optionModalIcon').textContent = '🍜';
       document.getElementById('optionModalItemName').textContent = item.name;
-      document.getElementById('optionModalDesc').textContent = 'શું તમારે આ જૈન મેગીમાં જૈન મેગી મસાલો ઉમેરવો છે?';
+      document.getElementById('optionModalDesc').textContent = currentLang === 'gu'
+        ? 'શું તમારે આ જૈન મેગીમાં જૈન મેગી મસાલો ઉમેરવો છે?'
+        : currentLang === 'hi'
+          ? 'क्या आप इस जैन मैगी में जैन मैगी मसाला डालना चाहते हैं?'
+          : 'Do you want to add Jain Maggi Masala?';
       
       const btnContainer = document.getElementById('optionButtonsContainer');
       btnContainer.innerHTML = `
-        <button class="btn-option-item" onclick="confirmOptionChoice('હા (Jain Masala Yes)')">
-          <span>✅ હા (Yes, Jain Masala)</span>
+        <button class="btn-option-item" onclick="confirmOptionChoice('Yes (Jain Masala)')">
+          <span>✅ Yes (Jain Masala)</span>
         </button>
-        <button class="btn-option-item" onclick="confirmOptionChoice('ના (Plain - No Masala)')">
-          <span>❌ ના (Plain - No Masala)</span>
+        <button class="btn-option-item" onclick="confirmOptionChoice('No (Plain - No Masala)')">
+          <span>❌ No (Plain - No Masala)</span>
         </button>
       `;
       document.getElementById('optionModal').classList.add('active');
@@ -1609,7 +1684,11 @@
       pendingItem = item;
       document.getElementById('optionModalIcon').textContent = '🍕';
       document.getElementById('optionModalItemName').textContent = item.name;
-      document.getElementById('optionModalDesc').textContent = 'કૃપા કરીને પીઝાની સાઈઝ પસંદ કરો:';
+      document.getElementById('optionModalDesc').textContent = currentLang === 'gu'
+        ? 'કૃપા કરીને પીઝાની સાઈઝ પસંદ કરો:'
+        : currentLang === 'hi'
+          ? 'कृपया पिज़्ज़ा का साइज़ चुनें:'
+          : 'Please select pizza size:';
       
       const btnContainer = document.getElementById('optionButtonsContainer');
       btnContainer.innerHTML = '';
@@ -1659,6 +1738,7 @@
         if (cart[foundKey].qty <= 0) delete cart[foundKey];
       }
 
+      saveCart();
       updateTotal();
       renderMenu();
       if (document.getElementById('billModal').classList.contains('active')) {
@@ -1685,6 +1765,7 @@
         setTimeout(() => cartBar.classList.remove('cart-bump'), 200);
       }
 
+      saveCart();
       updateTotal();
       renderMenu();
       if (document.getElementById('billModal').classList.contains('active')) {
@@ -1697,6 +1778,7 @@
         cart[cartKey].qty += delta;
         if (cart[cartKey].qty <= 0) delete cart[cartKey];
       }
+      saveCart();
       updateTotal();
       renderMenu();
       renderBillItems();
@@ -1752,7 +1834,7 @@
         let item = cart[key];
         if (item.qty > 0) {
           hasItems = true;
-          let optText = item.selectedOption ? `<div class="bill-item-opt">⚙️ વિગત: ${escapeHTML(item.selectedOption)}</div>` : '';
+          let optText = item.selectedOption ? `<div class="bill-item-opt">${escapeHTML(UI_TRANSLATIONS[currentLang].optionPrefix)} ${escapeHTML(item.selectedOption)}</div>` : '';
           let row = document.createElement('div');
           row.className = 'bill-item-row';
 
@@ -1797,9 +1879,10 @@
       }
     }
 
+    // Direct WhatsApp / WhatsApp Business Open
     function openWhatsAppUnified(phone, text) {
       const encodedText = encodeURIComponent(text);
-      const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
+      const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedText}`;
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       if (isMobile) {
@@ -1856,13 +1939,17 @@
                     noteText + `\n\n` +
                     `_Please confirm the order._`;
 
+      // Show Thank You popup on the website right as WhatsApp opens
+      document.getElementById('billModal').classList.remove('active');
+      document.getElementById('thankYouModal').classList.add('active');
+
+      // Open WhatsApp / WhatsApp Business directly
       openWhatsAppUnified(RESTAURANT_PHONE, message);
     }
 
-    document.getElementById('lblTableNum').innerText = UI_TRANSLATIONS[currentLang].tableText;
+    loadCart();
+    setLanguage('en');
     applySavedPizzaSizesToMenu();
-    renderCategories();
-    renderMenu();
     syncWithSheet();
     setInterval(syncWithSheet, 30000);
     document.addEventListener('visibilitychange', () => {
