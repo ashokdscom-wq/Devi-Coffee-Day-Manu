@@ -496,9 +496,10 @@
       left: 0;
       right: 0;
       background: #ffffff;
-      padding: 8px 16px;
-      box-shadow: 0 -4px 15px rgba(0,0,0,0.12);
+      padding: 10px 16px;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.12);
       border-top: 1.5px solid var(--border-color);
+      border-radius: 16px 16px 0 0;
       z-index: 999;
       display: flex;
       align-items: center;
@@ -741,7 +742,7 @@
       <button class="service-btn" onclick="sendServiceReq('waiter')">🛎️ <span id="lblWaiter">વેઈટર બોલાવો</span></button>
     </div>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="🔍 મેનુમાં વાનગી શોધો..." onkeyup="handleSearch()">
+      <input type="text" id="searchInput" placeholder="🔍 મેનુમાં વાનગી શોધો..." oninput="handleSearch()">
     </div>
   </div>
 
@@ -768,7 +769,7 @@
 
       <!-- Social Footer -->
       <div class="social-footer">
-        <a href="https://instagram.com/devicoffeeday" target="_blank" class="instagram-link">
+        <a href="https://instagram.com/devicoffeeday" target="_blank" rel="noopener noreferrer" class="instagram-link">
           📸 Instagram: <b>@devicoffeeday</b>
         </a>
       </div>
@@ -853,6 +854,27 @@
   </div>
 
   <script>
+    // XSS Safety Helper
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Safe URL Checker for Images
+    function safeUrl(url) {
+      if (!url) return '';
+      const trimmed = String(url).trim();
+      if (/^(https?:\/\/|\/|\.\/|\.\.\/|[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif))/i.test(trimmed)) {
+        return escapeHTML(trimmed);
+      }
+      return '';
+    }
+
     // Splash screen auto dismiss after 1.8 seconds
     window.addEventListener('load', () => {
       setTimeout(() => {
@@ -947,27 +969,27 @@
 
     const categoriesList = [
       { id: 'hot-coffee', icon: '☕', en: 'Hot Coffee', gu: 'Hot Coffee', hi: 'हॉट कॉफ़ी', colorClass: 'cat-btn-hot-coffee' },
-      { id: 'hot-chocolate', icon: '🍫', en: 'Hot Choco', gu: 'Hot Choco', hi: 'हૉટ ચોકલેટ', colorClass: 'cat-btn-hot-chocolate' },
+      { id: 'hot-chocolate', icon: '🍫', en: 'Hot Choco', gu: 'Hot Choco', hi: 'हॉट चॉकलेट', colorClass: 'cat-btn-hot-chocolate' },
       { id: 'cold-coffee', icon: '🥤', en: 'Cold Coffee', gu: 'Cold Coffee', hi: 'कोल्ड कॉफ़ी', colorClass: 'cat-btn-cold-coffee' },
       { id: 'ice-blended', icon: '🧊', en: 'Ice Blended', gu: 'Ice Blended', hi: 'आइस ब्लेंडेड', colorClass: 'cat-btn-ice-blended' },
-      { id: 'ice-latte', icon: '🧋', en: 'Ice Latte', gu: 'Ice Latte', hi: 'આઇસ લાટે', colorClass: 'cat-btn-ice-latte' },
+      { id: 'ice-latte', icon: '🧋', en: 'Ice Latte', gu: 'Ice Latte', hi: 'आइस लाटे', colorClass: 'cat-btn-ice-latte' },
       { id: 'mocktails', icon: '🍹', en: 'Mocktails', gu: 'Mocktails', hi: 'मॉकटेल', colorClass: 'cat-btn-mocktails' },
       { id: 'thick-shakes', icon: '🥤', en: 'Thick Shakes', gu: 'Thick Shakes', hi: 'थिक शेक्स', colorClass: 'cat-btn-thick-shakes' },
       { id: 'iced-coffee', icon: '🧊', en: 'Iced Coffee', gu: 'Iced Coffee', hi: 'आइस्ड कॉफ़ी', colorClass: 'cat-btn-iced-coffee' },
       { id: 'iced-tea', icon: '🧋', en: 'Iced Tea', gu: 'Iced Tea', hi: 'आइस्ड टी', colorClass: 'cat-btn-iced-tea' },
       { id: 'appetizers', icon: '🍟', en: 'Appetisers', gu: 'Appetisers', hi: 'ऐपेटाइज़र', colorClass: 'cat-btn-appetizers' },
-      { id: 'toast', icon: '🍞', en: 'Toast', gu: 'Toast', hi: 'ટોસ્ટ', colorClass: 'cat-btn-toast' },
-      { id: 'sandwich', icon: '🥪', en: 'Sandwich', gu: 'Sandwich', hi: 'સैंडવિચ', colorClass: 'cat-btn-sandwich' },
-      { id: 'club-sandwich', icon: '🥪', en: 'Club Sand.', gu: 'Club Sand.', hi: 'ક્લબ સેન્ડવિચ', colorClass: 'cat-btn-club-sandwich' },
-      { id: 'garlic-bread', icon: '🥖', en: 'Garlic Bread', gu: 'Garlic Bread', hi: 'ગાર્લિક બ્રેડ', colorClass: 'cat-btn-garlic-bread' },
-      { id: 'pasta', icon: '🍝', en: 'Pasta', gu: 'Pasta', hi: 'પાસ્તા', colorClass: 'cat-btn-pasta' },
+      { id: 'toast', icon: '🍞', en: 'Toast', gu: 'Toast', hi: 'टोस्ट', colorClass: 'cat-btn-toast' },
+      { id: 'sandwich', icon: '🥪', en: 'Sandwich', gu: 'Sandwich', hi: 'सैंडविच', colorClass: 'cat-btn-sandwich' },
+      { id: 'club-sandwich', icon: '🥪', en: 'Club Sand.', gu: 'Club Sand.', hi: 'क्लब सैंडविच', colorClass: 'cat-btn-club-sandwich' },
+      { id: 'garlic-bread', icon: '🥖', en: 'Garlic Bread', gu: 'Garlic Bread', hi: 'गार्लिक ब्रेड', colorClass: 'cat-btn-garlic-bread' },
+      { id: 'pasta', icon: '🍝', en: 'Pasta', gu: 'Pasta', hi: 'पास्ता', colorClass: 'cat-btn-pasta' },
       { id: 'pizza', icon: '🍕', en: 'Pizza', gu: 'Pizza', hi: 'पिज़्ज़ा', colorClass: 'cat-btn-pizza' },
       { id: 'maggi', icon: '🍜', en: 'Maggi', gu: 'Maggi', hi: 'मैगी', colorClass: 'cat-btn-maggi' },
-      { id: 'nachos', icon: '🧀', en: 'Nachos', gu: 'Nachos', hi: 'નાચોસ', colorClass: 'cat-btn-nachos' },
-      { id: 'rice-bowl', icon: '🍚', en: 'Rice Bowl', gu: 'Rice Bowl', hi: 'રાઇસ બાઉલ', colorClass: 'cat-btn-rice-bowl' },
-      { id: 'dessert', icon: '🍨', en: 'Dessert', gu: 'Dessert', hi: 'ડેઝર્ટ', colorClass: 'cat-btn-dessert' },
+      { id: 'nachos', icon: '🧀', en: 'Nachos', gu: 'Nachos', hi: 'नाचोस', colorClass: 'cat-btn-nachos' },
+      { id: 'rice-bowl', icon: '🍚', en: 'Rice Bowl', gu: 'Rice Bowl', hi: 'राइस बाउल', colorClass: 'cat-btn-rice-bowl' },
+      { id: 'dessert', icon: '🍨', en: 'Dessert', gu: 'Dessert', hi: 'डेज़र्ट', colorClass: 'cat-btn-dessert' },
       { id: 'jain', icon: '🌱', en: 'Pure Jain', gu: 'જૈન સ્પેશિયલ', hi: 'जैन स्पेशल', colorClass: 'cat-btn-jain' },
-      { id: 'extra', icon: '➕', en: 'Extra', gu: 'Extra', hi: 'એક્સ્ટ્રા', colorClass: 'cat-btn-extra' }
+      { id: 'extra', icon: '➕', en: 'Extra', gu: 'Extra', hi: 'एक्स्ट्रा', colorClass: 'cat-btn-extra' }
     ];
 
     let menuData = [
@@ -1004,7 +1026,7 @@
       { id: 27, cat: 'mocktails', name: 'Virgin Mojito', price: 199, desc: 'Lemon & fresh mint mojito.', badge: 'bestseller', img: '', isAvailable: true },
       { id: 28, cat: 'mocktails', name: 'Watermelon Mojito', price: 209, desc: 'Watermelon twist with Sprite.', img: '', isAvailable: true },
       { id: 29, cat: 'mocktails', name: 'Orange Basil Mojito', price: 219, desc: 'Fresh basil, orange & lemon.', img: '', isAvailable: true },
-      { id: 30, cat: 'mocktails', name: 'Bloody Marry (Mocktail)', price: 219, desc: 'Cranberry juice, lemon & grenadine.', img: '', isAvailable: true },
+      { id: 30, cat: 'mocktails', name: 'Bloody Mary (Mocktail)', price: 219, desc: 'Cranberry juice, lemon & grenadine.', img: '', isAvailable: true },
       { id: 31, cat: 'mocktails', name: 'Blue Lagoon', price: 219, desc: 'Blue curacao, lemon & Sprite.', img: '', isAvailable: true },
       { id: 32, cat: 'mocktails', name: 'Cucumber Mojito', price: 229, desc: 'Mojito with fresh cucumber.', img: '', isAvailable: true },
       { id: 33, cat: 'mocktails', name: 'Sex on the Beach (Mocktail)', price: 229, desc: 'Peach, cranberry & fizz.', img: '', isAvailable: true },
@@ -1062,7 +1084,7 @@
       { id: 79, cat: 'sandwich', name: 'Cheese Chocolate Sandwich', price: 199, desc: 'Cheese and sweet chocolate.', img: '', isAvailable: true },
       { id: 80, cat: 'sandwich', name: 'Cheese Chutney Grilled', price: 199, desc: 'Green chutney and cheese.', img: '', isAvailable: true },
       { id: 81, cat: 'sandwich', name: 'Garlic Bonanza Grilled Sandwich', price: 209, desc: 'Garlic flavor explosion.', img: '', isAvailable: true },
-      { id: 82, cat: 'sandwich', name: 'Pizzawhich', price: 219, desc: 'Pizza grilled sandwich.', img: '', isAvailable: true },
+      { id: 82, cat: 'sandwich', name: 'Pizzawich', price: 219, desc: 'Pizza grilled sandwich.', img: '', isAvailable: true },
 
       { id: 83, cat: 'club-sandwich', name: 'American Club Grilled Sandwich', price: 249, desc: 'Triple-decker club sandwich.', img: '', isAvailable: true },
       { id: 84, cat: 'club-sandwich', name: 'Chipotle Blast Club Sandwich', price: 259, desc: 'Chipotle sauce & melted cheese.', img: '', isAvailable: true },
@@ -1183,16 +1205,16 @@
       { id: 155, cat: 'ice-latte', name: 'Vanilla Ice Latte', price: 199, desc: 'Smooth chilled espresso combined with vanilla syrup.', img: '', isAvailable: true },
       { id: 156, cat: 'ice-latte', name: 'Caramel Ice Latte', price: 199, desc: 'Chilled espresso and milk layered with rich caramel.', badge: 'special', img: '', isAvailable: true },
 
-      { id: 202, cat: 'jain', isJain: true, name: 'Butter toast (jain)', price: 89, desc: 'Crispy butter toasted bread without root vegetables.', badge: 'jain', img: '', isAvailable: true },
-      { id: 203, cat: 'jain', isJain: true, name: 'Cheese corn toast (jain)', price: 119, desc: 'Jain bread topped with premium cheese and tender sweet corn.', badge: 'jain', img: '', isAvailable: true },
-      { id: 204, cat: 'jain', isJain: true, name: 'Italian toast (jain)', price: 139, desc: 'Toasted with aromatic Italian herbs, cheese and capsicum.', badge: 'jain', img: '', isAvailable: true },
-      { id: 205, cat: 'jain', isJain: true, name: 'Classic wage sandwich (2 lear jain)', price: 159, desc: '2-Layer grilled sandwich with tomatoes, capsicum, cucumber and cheese.', badge: 'jain', img: '', isAvailable: true },
-      { id: 206, cat: 'jain', isJain: true, name: 'Cheese chutney grilled sandwich (2 lear jain)', price: 199, desc: '2-Layer grilled sandwich with fresh Jain mint-coriander chutney & cheese.', badge: 'jain', img: '', isAvailable: true },
-      { id: 207, cat: 'jain', isJain: true, name: 'American club sandwich (3 lear jain)', price: 249, desc: 'Triple-decker Jain club sandwich layered with fresh veggies and cheese.', badge: 'jain', img: '', isAvailable: true },
-      { id: 208, cat: 'jain', isJain: true, name: 'Arabita pasta (jain)', price: 269, desc: 'Penne in tangy Jain tomato sauce (No onion, No garlic) + Jain bread.', badge: 'jain', img: '', isAvailable: true },
-      { id: 209, cat: 'jain', isJain: true, name: 'Alfredo pasta (jain)', price: 279, desc: 'Rich creamy white cheese sauce pasta prepared in pure Jain style.', badge: 'jain', img: '', isAvailable: true },
-      { id: 210, cat: 'jain', isJain: true, name: 'Bakedo pene muzela pasta (jain)', price: 299, desc: 'Oven-baked pasta loaded with melted Mozzarella cheese (Jain).', badge: 'jain', img: '', isAvailable: true },
-      { id: 211, cat: 'jain', isJain: true, name: 'Rojato pasta (jain)', price: 309, desc: 'Pink sauce pasta blending creamy cheese & tangy tomato Jain base.', badge: 'jain', img: '', isAvailable: true },
+      { id: 202, cat: 'jain', isJain: true, name: 'Butter Toast (Jain)', price: 89, desc: 'Crispy butter toasted bread without root vegetables.', badge: 'jain', img: '', isAvailable: true },
+      { id: 203, cat: 'jain', isJain: true, name: 'Cheese Corn Toast (Jain)', price: 119, desc: 'Jain bread topped with premium cheese and tender sweet corn.', badge: 'jain', img: '', isAvailable: true },
+      { id: 204, cat: 'jain', isJain: true, name: 'Italian Toast (Jain)', price: 139, desc: 'Toasted with aromatic Italian herbs, cheese and capsicum.', badge: 'jain', img: '', isAvailable: true },
+      { id: 205, cat: 'jain', isJain: true, name: 'Classic Veg Sandwich (2 Layer Jain)', price: 159, desc: '2-Layer grilled sandwich with tomatoes, capsicum, cucumber and cheese.', badge: 'jain', img: '', isAvailable: true },
+      { id: 206, cat: 'jain', isJain: true, name: 'Cheese Chutney Grilled Sandwich (2 Layer Jain)', price: 199, desc: '2-Layer grilled sandwich with fresh Jain mint-coriander chutney & cheese.', badge: 'jain', img: '', isAvailable: true },
+      { id: 207, cat: 'jain', isJain: true, name: 'American Club Sandwich (3 Layer Jain)', price: 249, desc: 'Triple-decker Jain club sandwich layered with fresh veggies and cheese.', badge: 'jain', img: '', isAvailable: true },
+      { id: 208, cat: 'jain', isJain: true, name: 'Arrabiata Pasta (Jain)', price: 269, desc: 'Penne in tangy Jain tomato sauce (No onion, No garlic) + Jain bread.', badge: 'jain', img: '', isAvailable: true },
+      { id: 209, cat: 'jain', isJain: true, name: 'Alfredo Pasta (Jain)', price: 279, desc: 'Rich creamy white cheese sauce pasta prepared in pure Jain style.', badge: 'jain', img: '', isAvailable: true },
+      { id: 210, cat: 'jain', isJain: true, name: 'Baked Penne Mozzarella Pasta (Jain)', price: 299, desc: 'Oven-baked pasta loaded with melted Mozzarella cheese (Jain).', badge: 'jain', img: '', isAvailable: true },
+      { id: 211, cat: 'jain', isJain: true, name: 'Rosato Pasta (Jain)', price: 309, desc: 'Pink sauce pasta blending creamy cheese & tangy tomato Jain base.', badge: 'jain', img: '', isAvailable: true },
       { 
         id: 212, cat: 'jain', isJain: true, name: 'Classic Margherita Pizza (Jain)', price: 249,
         desc: 'Fresh basil, signature Jain tomato sauce and 100% Mozzarella cheese.', badge: 'jain', img: '', isAvailable: true,
@@ -1213,14 +1235,14 @@
         desc: 'Ultimate cheese overload pizza with 7 types of rich cheese (Jain).', badge: 'jain', img: '', isAvailable: true,
         isPizza: true, sizes: [ { name: '8 Inch', price: 399, enabled: true }, { name: '11 Inch', price: 619, enabled: true } ]
       },
-      { id: 220, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Masala meggi (Jain)', price: 99, desc: 'Classic noodles in special Jain spices (No Onion/Garlic).', badge: 'jain', img: '', isAvailable: true },
-      { id: 221, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Butter Meggi (Jain)', price: 119, desc: 'Buttery noodles cooked in pure Jain recipe.', badge: 'jain', img: '', isAvailable: true },
-      { id: 222, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Cheese masala meggi (Jain)', price: 139, desc: 'Mouthwatering melted cheese Jain Maggi.', badge: 'jain', img: '', isAvailable: true },
-      { id: 223, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Vegetable meggi (Jain)', price: 149, desc: 'Tossed with capsicum, corn and tomatoes.', badge: 'jain', img: '', isAvailable: true },
-      { id: 224, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Cheese Vegetable meggi (Jain)', price: 169, desc: 'Loaded with rich cheese and fresh Jain veggies.', badge: 'jain', img: '', isAvailable: true },
-      { id: 225, cat: 'jain', isJain: true, name: 'Cheese nachos (jain)', price: 179, desc: 'Crisp nachos served with fresh Jain tomato salsa & warm cheese sauce.', badge: 'jain', img: '', isAvailable: true },
-      { id: 226, cat: 'jain', isJain: true, name: 'Italian Risotto (jain)', price: 229, desc: 'Creamy Italian rice with sweet corn, capsicum & white cheese gravy.', badge: 'jain', img: '', isAvailable: true },
-      { id: 227, cat: 'jain', isJain: true, name: 'Pink Risotto (jain)', price: 249, desc: 'Creamy pink sauce risotto with pure Jain herbs and veggies.', badge: 'jain', img: '', isAvailable: true }
+      { id: 220, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Masala Maggi (Jain)', price: 99, desc: 'Classic noodles in special Jain spices (No Onion/Garlic).', badge: 'jain', img: '', isAvailable: true },
+      { id: 221, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Butter Maggi (Jain)', price: 119, desc: 'Buttery noodles cooked in pure Jain recipe.', badge: 'jain', img: '', isAvailable: true },
+      { id: 222, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Cheese Masala Maggi (Jain)', price: 139, desc: 'Mouthwatering melted cheese Jain Maggi.', badge: 'jain', img: '', isAvailable: true },
+      { id: 223, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Vegetable Maggi (Jain)', price: 149, desc: 'Tossed with capsicum, corn and tomatoes.', badge: 'jain', img: '', isAvailable: true },
+      { id: 224, cat: 'jain', isJain: true, isJainMaggi: true, name: 'Cheese Vegetable Maggi (Jain)', price: 169, desc: 'Loaded with rich cheese and fresh Jain veggies.', badge: 'jain', img: '', isAvailable: true },
+      { id: 225, cat: 'jain', isJain: true, name: 'Cheese Nachos (Jain)', price: 179, desc: 'Crisp nachos served with fresh Jain tomato salsa & warm cheese sauce.', badge: 'jain', img: '', isAvailable: true },
+      { id: 226, cat: 'jain', isJain: true, name: 'Italian Risotto (Jain)', price: 229, desc: 'Creamy Italian rice with sweet corn, capsicum & white cheese gravy.', badge: 'jain', img: '', isAvailable: true },
+      { id: 227, cat: 'jain', isJain: true, name: 'Pink Risotto (Jain)', price: 249, desc: 'Creamy pink sauce risotto with pure Jain herbs and veggies.', badge: 'jain', img: '', isAvailable: true }
     ];
 
     let cart = {};
@@ -1235,7 +1257,12 @@
     }
 
     function applySavedPizzaSizesToMenu() {
-      const savedMap = JSON.parse(localStorage.getItem(PIZZA_SIZES_KEY)) || {};
+      let savedMap = {};
+      try {
+        savedMap = JSON.parse(localStorage.getItem(PIZZA_SIZES_KEY)) || {};
+      } catch (e) {
+        savedMap = {};
+      }
       menuData.forEach(item => {
         if (item.isPizza && Array.isArray(item.sizes) && savedMap[item.id]) {
           item.sizes = item.sizes.map(s => {
@@ -1406,7 +1433,7 @@
       categoriesList.forEach(cat => {
         const btn = document.createElement('button');
         btn.className = `cat-btn ${cat.colorClass}` + (activeCategory === cat.id ? ' active' : '');
-        btn.innerHTML = `<span class="cat-icon">${cat.icon}</span><span class="cat-name">${cat[currentLang] || cat.en}</span>`;
+        btn.innerHTML = `<span class="cat-icon">${cat.icon}</span><span class="cat-name">${escapeHTML(cat[currentLang] || cat.en)}</span>`;
         btn.onclick = () => {
           activeCategory = cat.id;
           document.getElementById('searchInput').value = '';
@@ -1428,12 +1455,12 @@
 
       if (q.length > 0) {
         banner.style.display = 'none';
-        document.getElementById('currentCategoryTitle').innerText = `🔍 શોધ પરિણામ: "${q}"`;
+        document.getElementById('currentCategoryTitle').textContent = `🔍 શોધ પરિણામ: "${q}"`;
       } else {
         banner.style.display = activeCategory === 'jain' ? 'flex' : 'none';
         const currentCatObj = categoriesList.find(c => c.id === activeCategory);
         if (currentCatObj) {
-          document.getElementById('currentCategoryTitle').innerText = currentCatObj.icon + ' ' + (currentCatObj[currentLang] || currentCatObj.en);
+          document.getElementById('currentCategoryTitle').textContent = currentCatObj.icon + ' ' + (currentCatObj[currentLang] || currentCatObj.en);
         }
       }
       renderMenu();
@@ -1442,9 +1469,9 @@
     function openPhotoModal(id) {
       const item = menuData.find(i => i.id === id);
       if (!item || !item.img) return;
-      document.getElementById('photoModalImg').src = item.img;
-      document.getElementById('photoModalTitle').innerText = item.name;
-      document.getElementById('photoModalPrice').innerText = item.isPizza ? `₹${item.price}+` : `₹${item.price}`;
+      document.getElementById('photoModalImg').src = safeUrl(item.img);
+      document.getElementById('photoModalTitle').textContent = item.name;
+      document.getElementById('photoModalPrice').textContent = item.isPizza ? `₹${item.price}+` : `₹${item.price}`;
       document.getElementById('photoModal').classList.add('active');
     }
 
@@ -1513,19 +1540,20 @@
         
         let actionArea = availableNow ? `
           <div class="qty-controls">
-            <button class="qty-btn" onclick="handleItemMinus(${item.id})">-</button>
-            <span class="qty-count" id="c-${item.id}">${itemTotalQty}</span>
-            <button class="qty-btn" onclick="handleItemPlus(${item.id})">+</button>
+            <button class="qty-btn" onclick="handleItemMinus(${Number(item.id)})">-</button>
+            <span class="qty-count" id="c-${Number(item.id)}">${itemTotalQty}</span>
+            <button class="qty-btn" onclick="handleItemPlus(${Number(item.id)})">+</button>
           </div>
         ` : `
-          <div class="soldout-tag">${UI_TRANSLATIONS[currentLang].soldOut}</div>
+          <div class="soldout-tag">${escapeHTML(UI_TRANSLATIONS[currentLang].soldOut)}</div>
         `;
 
-        let priceDisplay = item.isPizza ? `₹${item.price}+` : `₹${item.price}`;
+        let priceDisplay = item.isPizza ? `₹${Number(item.price)}+` : `₹${Number(item.price)}`;
+        let imgUrl = safeUrl(item.img);
 
-        let thumbHtml = item.img ? `
-          <div class="item-thumb-wrap" onclick="openPhotoModal(${item.id})">
-            <img src="${item.img}" alt="${item.name}" onerror="this.parentElement.style.display='none';">
+        let thumbHtml = imgUrl ? `
+          <div class="item-thumb-wrap" onclick="openPhotoModal(${Number(item.id)})">
+            <img src="${imgUrl}" alt="${escapeHTML(item.name)}" onerror="this.parentElement.style.display='none';">
           </div>
         ` : '';
 
@@ -1535,9 +1563,9 @@
             <div class="item-top">
               <div class="veg-icon"><span></span></div>
               ${badgeHtml}
-              <div class="item-name">${item.name}</div>
+              <div class="item-name">${escapeHTML(item.name)}</div>
             </div>
-            <div class="item-desc">${item.desc}</div>
+            <div class="item-desc">${escapeHTML(item.desc)}</div>
             <div class="item-price">${priceDisplay}</div>
           </div>
           ${actionArea}
@@ -1561,9 +1589,9 @@
 
     function openMaggiModal(item) {
       pendingItem = item;
-      document.getElementById('optionModalIcon').innerText = '🍜';
-      document.getElementById('optionModalItemName').innerText = item.name;
-      document.getElementById('optionModalDesc').innerText = 'શું તમારે આ જૈન મેગીમાં જૈન મેગી મસાલો ઉમેરવો છે?';
+      document.getElementById('optionModalIcon').textContent = '🍜';
+      document.getElementById('optionModalItemName').textContent = item.name;
+      document.getElementById('optionModalDesc').textContent = 'શું તમારે આ જૈન મેગીમાં જૈન મેગી મસાલો ઉમેરવો છે?';
       
       const btnContainer = document.getElementById('optionButtonsContainer');
       btnContainer.innerHTML = `
@@ -1579,21 +1607,21 @@
 
     function openPizzaSizeModal(item) {
       pendingItem = item;
-      document.getElementById('optionModalIcon').innerText = '🍕';
-      document.getElementById('optionModalItemName').innerText = item.name;
-      document.getElementById('optionModalDesc').innerText = 'કૃપા કરીને પીઝાની સાઈઝ પસંદ કરો:';
+      document.getElementById('optionModalIcon').textContent = '🍕';
+      document.getElementById('optionModalItemName').textContent = item.name;
+      document.getElementById('optionModalDesc').textContent = 'કૃપા કરીને પીઝાની સાઈઝ પસંદ કરો:';
       
       const btnContainer = document.getElementById('optionButtonsContainer');
       btnContainer.innerHTML = '';
       
       const enabledSizes = (item.sizes || []).filter(s => s.enabled !== false);
       if (enabledSizes.length === 0) {
-        btnContainer.innerHTML = `<div class="soldout-tag" style="text-align:center; padding:10px;">${UI_TRANSLATIONS[currentLang].soldOut}</div>`;
+        btnContainer.innerHTML = `<div class="soldout-tag" style="text-align:center; padding:10px;">${escapeHTML(UI_TRANSLATIONS[currentLang].soldOut)}</div>`;
       } else {
         enabledSizes.forEach(size => {
           let btn = document.createElement('button');
           btn.className = 'btn-option-item';
-          btn.innerHTML = `<span>📏 ${size.name}</span> <b>₹${size.price}</b>`;
+          btn.innerHTML = `<span>📏 ${escapeHTML(size.name)}</span> <b>₹${Number(size.price)}</b>`;
           btn.onclick = () => confirmPizzaSize(size.name, size.price);
           btnContainer.appendChild(btn);
         });
@@ -1724,27 +1752,48 @@
         let item = cart[key];
         if (item.qty > 0) {
           hasItems = true;
-          let optText = item.selectedOption ? `<div class="bill-item-opt">⚙️ વિગત: ${item.selectedOption}</div>` : '';
+          let optText = item.selectedOption ? `<div class="bill-item-opt">⚙️ વિગત: ${escapeHTML(item.selectedOption)}</div>` : '';
           let row = document.createElement('div');
           row.className = 'bill-item-row';
-          row.innerHTML = `
-            <div class="bill-item-info">
-              <div class="bill-item-name">${item.name}</div>
-              ${optText}
-              <div class="bill-item-price">₹${item.price} × ${item.qty} = <b>₹${item.price * item.qty}</b></div>
-            </div>
-            <div class="qty-controls" style="width: 80px;">
-              <button class="qty-btn" onclick="updateCartDirect('${item.cartKey}', -1)">-</button>
-              <span class="qty-count">${item.qty}</span>
-              <button class="qty-btn" onclick="updateCartDirect('${item.cartKey}', 1)">+</button>
-            </div>
+
+          const infoDiv = document.createElement('div');
+          infoDiv.className = 'bill-item-info';
+          infoDiv.innerHTML = `
+            <div class="bill-item-name">${escapeHTML(item.name)}</div>
+            ${optText}
+            <div class="bill-item-price">₹${Number(item.price)} × ${Number(item.qty)} = <b>₹${Number(item.price) * Number(item.qty)}</b></div>
           `;
+
+          const qtyDiv = document.createElement('div');
+          qtyDiv.className = 'qty-controls';
+          qtyDiv.style.width = '80px';
+
+          const minusBtn = document.createElement('button');
+          minusBtn.className = 'qty-btn';
+          minusBtn.textContent = '-';
+          minusBtn.onclick = () => updateCartDirect(item.cartKey, -1);
+
+          const countSpan = document.createElement('span');
+          countSpan.className = 'qty-count';
+          countSpan.textContent = item.qty;
+
+          const plusBtn = document.createElement('button');
+          plusBtn.className = 'qty-btn';
+          plusBtn.textContent = '+';
+          plusBtn.onclick = () => updateCartDirect(item.cartKey, 1);
+
+          qtyDiv.appendChild(minusBtn);
+          qtyDiv.appendChild(countSpan);
+          qtyDiv.appendChild(plusBtn);
+
+          row.appendChild(infoDiv);
+          row.appendChild(qtyDiv);
           container.appendChild(row);
         }
       }
 
       if (!hasItems) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0;">${UI_TRANSLATIONS[currentLang].emptyBill}</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0;">${escapeHTML(UI_TRANSLATIONS[currentLang].emptyBill)}</p>`;
       }
     }
 
@@ -1815,7 +1864,7 @@
     renderCategories();
     renderMenu();
     syncWithSheet();
-    setInterval(syncWithSheet, 10000);
+    setInterval(syncWithSheet, 30000);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) syncWithSheet();
     });
