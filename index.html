@@ -1340,25 +1340,27 @@
     let activeCategory = 'hot-coffee';
 
     function saveCart() {
+      // Old items will not persist after reload/new visit
       try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        localStorage.removeItem(CART_STORAGE_KEY);
       } catch (e) {}
     }
 
     function loadCart() {
+      // Always start with an empty cart on page load
+      cart = {};
       try {
-        const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
-        if (saved && typeof saved === 'object') {
-          cart = saved;
-        }
-      } catch (e) {
-        cart = {};
-      }
+        localStorage.removeItem(CART_STORAGE_KEY);
+      } catch (e) {}
     }
 
     function clearCartAll() {
       cart = {};
-      saveCart();
+      const noteEl = document.getElementById('orderNote');
+      if (noteEl) noteEl.value = '';
+      try {
+        localStorage.removeItem(CART_STORAGE_KEY);
+      } catch (e) {}
       updateTotal();
       renderMenu();
       renderBillItems();
@@ -2123,6 +2125,9 @@
                     `--------------------------------` +
                     noteText + `\n\n` +
                     `_Please confirm the order._`;
+
+      // Clear cart & note immediately so old items do not stay saved for the next order
+      clearCartAll();
 
       // Show Thank You popup on the website right as WhatsApp opens
       document.getElementById('billModal').classList.remove('active');
