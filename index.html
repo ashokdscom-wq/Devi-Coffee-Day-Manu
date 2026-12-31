@@ -418,6 +418,7 @@
     .badge-bestseller { background: #fff1d6; color: #8a5300; }
     .badge-special { background: #fee2e2; color: #991b1b; }
     .badge-jain { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-extra { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
     .item-name { font-size: 14px; font-weight: 700; color: #111111; word-break: break-word; }
     .item-desc { font-size: 11px; color: var(--text-muted); line-height: 1.3; margin: 2px 0 5px; }
@@ -673,7 +674,7 @@
       box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
     }
 
-    /* Option Modal, Photo Modal & Thank You Modal */
+    /* Option Modal, Extra Modal, Photo Modal & Thank You Modal */
     .option-dialog {
       background: #ffffff;
       width: 100%;
@@ -682,6 +683,8 @@
       padding: 20px 16px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      max-height: 85vh;
+      overflow-y: auto;
     }
     .option-dialog h4 { font-size: 16px; color: var(--primary); font-weight: 800; margin-bottom: 5px; }
     .option-dialog p { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
@@ -699,6 +702,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+    .extra-check-row {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #fdfaf6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .extra-check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
     .photo-preview-img {
       width: 100%;
@@ -803,6 +827,22 @@
       <p id="optionModalDesc">Please select an option:</p>
       <div class="option-buttons" id="optionButtonsContainer"></div>
       <button class="btn-option-item" style="justify-content:center; margin-top:10px; background:#f3f4f6;" id="btnCancelOption" onclick="closeOptionModal()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Extra Add-ons Modal -->
+  <div class="modal-overlay center-modal" id="extraModal" onclick="closeExtraModal(event)">
+    <div class="option-dialog" onclick="event.stopPropagation()">
+      <div style="font-size:30px; margin-bottom:4px;">➕</div>
+      <h4 id="extraModalItemName">Item Name</h4>
+      <p id="extraModalDesc">Would you like to add any extra?</p>
+      <div class="option-buttons" id="extraListContainer"></div>
+      <button class="btn-option-item" style="justify-content:center; margin-top:12px; background:var(--primary); color:#fff; border:none;" id="btnExtraConfirm" onclick="confirmExtrasAndAdd()">
+        ✅ Add with Selected Extras
+      </button>
+      <button class="btn-option-item" style="justify-content:center; margin-top:8px; background:#f3f4f6; color:#374151;" id="btnExtraSkip" onclick="skipExtrasAndAdd()">
+        ❌ No Thanks (Skip)
+      </button>
     </div>
   </div>
 
@@ -914,7 +954,9 @@
     const RESTAURANT_PHONE = "919898237900";
     const SHEET_ID = "1tmy2M5sRI8pNpvsgv_dwRXyIGitCTDlVUBDpQI2bjaU";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyStXlPNq9XI3Gk3eIRI8oHPW60sEaPjs8nsYUHnP2jOWtY2ZwqxWt3oOHqyMBXMs02/exec";
+    const DB_KEY = "dcd_proper_dashboard_v3";
     const PIZZA_SIZES_KEY = "dcd_pizza_sizes_v1";
+    const EXTRAS_KEY = "dcd_item_extras_v1";
     const CART_STORAGE_KEY = "dcd_cart_v1";
     const TOTAL_TABLES = 18;
 
@@ -925,6 +967,7 @@
     // Default language set to English
     let currentLang = 'en';
     let pendingItem = null;
+    let pendingExtraBase = null;
 
     // Background Slider
     const bgSlides = Array.from(document.querySelectorAll('.slide-img'));
@@ -958,7 +1001,10 @@
         optionPrefix: "⚙️ Option:",
         cancelBtn: "Cancel",
         clearBtn: "🗑️ Clear",
-        jainBanner: "🌱 <b>100% Pure Jain Food</b> — Specially prepared without onion & garlic"
+        jainBanner: "🌱 <b>100% Pure Jain Food</b> — Specially prepared without onion & garlic",
+        extraDesc: "Would you like to add any extra?",
+        extraConfirm: "✅ Add with Selected Extras",
+        extraSkip: "❌ No Thanks (Skip)"
       },
       gu: {
         water: "પાણી મંગાવો",
@@ -980,7 +1026,10 @@
         optionPrefix: "⚙️ વિગત:",
         cancelBtn: "બંધ કરો (Cancel)",
         clearBtn: "🗑️ ખાલી કરો",
-        jainBanner: "🌱 <b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)"
+        jainBanner: "🌱 <b>100% શુદ્ધ જૈન વાનગીઓ</b> — કાંદા-લસણ વગર બનાવેલ (No Onion • No Garlic)",
+        extraDesc: "શું તમારે આમાં કોઈ Extra ઉમેરવું છે?",
+        extraConfirm: "✅ Extra સાથે Add કરો",
+        extraSkip: "❌ ના, એડ નથી કરવું (Skip)"
       },
       hi: {
         water: "पानी मंगवाएं",
@@ -1002,7 +1051,10 @@
         optionPrefix: "⚙️ विकल्प:",
         cancelBtn: "बंद करें (Cancel)",
         clearBtn: "🗑️ साफ करें",
-        jainBanner: "🌱 <b>100% शुद्ध जैन व्यंजन</b> — बिना प्याज और लहसुन के तैयार"
+        jainBanner: "🌱 <b>100% शुद्ध जैन व्यंजन</b> — बिना प्याज और लहसुन के तैयार",
+        extraDesc: "क्या आप इसमें कोई Extra जोड़ना चाहते हैं?",
+        extraConfirm: "✅ Extra के साथ Add करें",
+        extraSkip: "❌ नहीं, Skip करें"
       }
     };
 
@@ -1320,6 +1372,41 @@
       return defVal;
     }
 
+    function parseExtrasField(val) {
+      if (!val) return null;
+      if (Array.isArray(val)) return val;
+      try {
+        const parsed = JSON.parse(String(val));
+        if (Array.isArray(parsed)) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function applyLocalDashboardData() {
+      try {
+        const dashItems = JSON.parse(localStorage.getItem(DB_KEY));
+        if (Array.isArray(dashItems) && dashItems.length > 0) {
+          dashItems.forEach(d => {
+            let item = menuData.find(m => Number(m.id) === Number(d.id));
+            if (item) {
+              Object.assign(item, d);
+            } else {
+              menuData.push(d);
+            }
+          });
+        }
+      } catch (e) {}
+
+      try {
+        const extrasMap = JSON.parse(localStorage.getItem(EXTRAS_KEY)) || {};
+        menuData.forEach(item => {
+          if (Array.isArray(extrasMap[item.id])) {
+            item.extras = extrasMap[item.id];
+          }
+        });
+      } catch (e) {}
+    }
+
     function applySavedPizzaSizesToMenu() {
       let savedMap = {};
       try {
@@ -1354,6 +1441,7 @@
       const priceRaw = r.price ?? r.Price;
       const statusRaw = r.status ?? r.Status;
       const photoRaw = r.photo ?? r.Photo ?? r.img ?? r.image;
+      const extrasRaw = parseExtrasField(r.extras ?? r.Extras ?? r.addons);
 
       if (!item) {
         if (!nameRaw) return;
@@ -1365,7 +1453,8 @@
           price: Number(priceRaw) || 0,
           desc: '',
           img: photoRaw !== undefined ? String(photoRaw).trim() : '',
-          isAvailable: true
+          isAvailable: true,
+          extras: extrasRaw || []
         };
         if (cleanCat === 'jain') item.isJain = true;
         menuData.push(item);
@@ -1381,6 +1470,9 @@
       }
       if (photoRaw !== undefined && photoRaw !== null) {
         item.img = String(photoRaw).trim();
+      }
+      if (extrasRaw !== null) {
+        item.extras = extrasRaw;
       }
 
       if (item.isPizza && Array.isArray(item.sizes)) {
@@ -1453,13 +1545,15 @@
                 status: colE,
                 en9: parseSheetBool(colE, true),
                 en12: colF !== '' ? parseSheetBool(colF, true) : true,
-                photo: (c[6] && c[6].v !== null) ? String(c[6].v) : ''
+                photo: (c[6] && c[6].v !== null) ? String(c[6].v) : '',
+                extras: (c[7] && c[7].v !== null) ? String(c[7].v) : null
               });
             }
           });
         } catch (err) {}
       }
 
+      applyLocalDashboardData();
       saveCart();
       updateTotal();
       renderMenu();
@@ -1467,6 +1561,16 @@
         renderBillItems();
       }
     }
+
+    // Live instant sync when Dashboard updates in same browser
+    window.addEventListener('storage', (e) => {
+      if (e.key === DB_KEY || e.key === EXTRAS_KEY || e.key === PIZZA_SIZES_KEY) {
+        applyLocalDashboardData();
+        applySavedPizzaSizesToMenu();
+        renderMenu();
+        updateTotal();
+      }
+    });
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -1487,6 +1591,9 @@
       document.getElementById('lblSendOrderBtn').innerText = t.sendBtn;
       document.getElementById('btnCancelOption').innerText = t.cancelBtn;
       document.getElementById('btnClearCart').innerText = t.clearBtn;
+      document.getElementById('extraModalDesc').innerText = t.extraDesc;
+      document.getElementById('btnExtraConfirm').innerText = t.extraConfirm;
+      document.getElementById('btnExtraSkip').innerText = t.extraSkip;
       document.getElementById('jainBannerStrip').innerHTML = `<span>🌱</span><div>${t.jainBanner}</div>`;
 
       renderCategories();
@@ -1557,6 +1664,13 @@
       }
     }
 
+    function closeExtraModal(e) {
+      if (!e || e.target.id === 'extraModal') {
+        pendingExtraBase = null;
+        document.getElementById('extraModal').classList.remove('active');
+      }
+    }
+
     function isPizzaItemAvailable(item) {
       if (!item.isAvailable) return false;
       if (item.isPizza && Array.isArray(item.sizes)) {
@@ -1580,7 +1694,7 @@
 
       let filtered = menuData.filter(item => {
         let matchCat = (item.cat === activeCategory);
-        let matchSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        let matchSearch = item.name.toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
         if (q.length > 0) return matchSearch;
         return matchCat;
       });
@@ -1605,6 +1719,9 @@
         } else if (item.badge === 'special') {
           badgeHtml = '<span class="item-badge badge-special">✦ Special</span>';
         }
+
+        const hasExtras = Array.isArray(item.extras) && item.extras.length > 0;
+        const extraBadgeHtml = hasExtras ? `<span class="item-badge badge-extra">➕ Extra</span>` : '';
 
         let div = document.createElement('div');
         div.className = `menu-card ${availableNow ? '' : 'disabled'}`;
@@ -1634,9 +1751,10 @@
             <div class="item-top">
               <div class="veg-icon"><span></span></div>
               ${badgeHtml}
+              ${extraBadgeHtml}
               <div class="item-name">${escapeHTML(item.name)}</div>
             </div>
-            <div class="item-desc">${escapeHTML(item.desc)}</div>
+            <div class="item-desc">${escapeHTML(item.desc || '')}</div>
             <div class="item-price">${priceDisplay}</div>
           </div>
           ${actionArea}
@@ -1654,8 +1772,73 @@
       } else if (item.isPizza) {
         openPizzaSizeModal(item);
       } else {
-        addToCart(item, '', item.price);
+        checkExtrasOrAdd(item, '', item.price);
       }
+    }
+
+    function checkExtrasOrAdd(item, baseOption, basePrice) {
+      const extras = Array.isArray(item.extras) ? item.extras.filter(ex => ex && ex.name) : [];
+      if (extras.length > 0) {
+        openExtraModal(item, baseOption, basePrice, extras);
+      } else {
+        addToCart(item, baseOption, basePrice);
+      }
+    }
+
+    function openExtraModal(item, baseOption, basePrice, extras) {
+      pendingExtraBase = { item, baseOption, basePrice, extras };
+      document.getElementById('extraModalItemName').textContent = item.name + (baseOption ? ` (${baseOption})` : '');
+      const listEl = document.getElementById('extraListContainer');
+      listEl.innerHTML = '';
+
+      extras.forEach((ex, idx) => {
+        const priceNum = Number(ex.price) || 0;
+        const lbl = document.createElement('label');
+        lbl.className = 'extra-check-row';
+        lbl.innerHTML = `
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" class="extra-cb" value="${idx}">
+            <span>${escapeHTML(ex.name)}</span>
+          </div>
+          <b style="color:var(--primary);">+₹${priceNum}</b>
+        `;
+        listEl.appendChild(lbl);
+      });
+
+      document.getElementById('extraModal').classList.add('active');
+    }
+
+    function confirmExtrasAndAdd() {
+      if (!pendingExtraBase) return;
+      const { item, baseOption, basePrice, extras } = pendingExtraBase;
+      const checked = Array.from(document.querySelectorAll('#extraListContainer .extra-cb:checked'));
+      let selectedNames = [];
+      let extraTotal = 0;
+
+      checked.forEach(cb => {
+        const ex = extras[Number(cb.value)];
+        if (ex) {
+          const p = Number(ex.price) || 0;
+          extraTotal += p;
+          selectedNames.push(`${ex.name} (+₹${p})`);
+        }
+      });
+
+      let finalOptParts = [];
+      if (baseOption) finalOptParts.push(baseOption);
+      if (selectedNames.length > 0) finalOptParts.push(selectedNames.join(', '));
+
+      addToCart(item, finalOptParts.join(' | '), Number(basePrice) + extraTotal);
+      pendingExtraBase = null;
+      document.getElementById('extraModal').classList.remove('active');
+    }
+
+    function skipExtrasAndAdd() {
+      if (!pendingExtraBase) return;
+      const { item, baseOption, basePrice } = pendingExtraBase;
+      addToCart(item, baseOption, Number(basePrice));
+      pendingExtraBase = null;
+      document.getElementById('extraModal').classList.remove('active');
     }
 
     function openMaggiModal(item) {
@@ -1711,18 +1894,20 @@
 
     function confirmOptionChoice(optionText) {
       if (pendingItem) {
-        addToCart(pendingItem, optionText, pendingItem.price);
+        const it = pendingItem;
         pendingItem = null;
+        document.getElementById('optionModal').classList.remove('active');
+        checkExtrasOrAdd(it, optionText, it.price);
       }
-      document.getElementById('optionModal').classList.remove('active');
     }
 
     function confirmPizzaSize(sizeName, sizePrice) {
       if (pendingItem) {
-        addToCart(pendingItem, sizeName, sizePrice);
+        const it = pendingItem;
         pendingItem = null;
+        document.getElementById('optionModal').classList.remove('active');
+        checkExtrasOrAdd(it, sizeName, sizePrice);
       }
-      document.getElementById('optionModal').classList.remove('active');
     }
 
     function handleItemMinus(id) {
@@ -1949,6 +2134,7 @@
 
     loadCart();
     setLanguage('en');
+    applyLocalDashboardData();
     applySavedPizzaSizesToMenu();
     syncWithSheet();
     setInterval(syncWithSheet, 30000);
