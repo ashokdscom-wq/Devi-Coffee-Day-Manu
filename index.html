@@ -919,7 +919,6 @@
   </div>
 
   <script>
-    // XSS Safety Helper
     function escapeHTML(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -930,7 +929,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Safe URL Checker for Images
     function safeUrl(url) {
       if (!url) return '';
       const trimmed = String(url).trim();
@@ -940,7 +938,6 @@
       return '';
     }
 
-    // Splash screen auto dismiss after 1.8 seconds
     window.addEventListener('load', () => {
       setTimeout(() => {
         const splash = document.getElementById('welcomeSplash');
@@ -954,9 +951,6 @@
     const RESTAURANT_PHONE = "919898237900";
     const SHEET_ID = "1tmy2M5sRI8pNpvsgv_dwRXyIGitCTDlVUBDpQI2bjaU";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyStXlPNq9XI3Gk3eIRI8oHPW60sEaPjs8nsYUHnP2jOWtY2ZwqxWt3oOHqyMBXMs02/exec";
-    const DB_KEY = "dcd_proper_dashboard_v3";
-    const PIZZA_SIZES_KEY = "dcd_pizza_sizes_v1";
-    const EXTRAS_KEY = "dcd_item_extras_v1";
     const CART_STORAGE_KEY = "dcd_cart_v1";
     const TOTAL_TABLES = 18;
 
@@ -964,15 +958,13 @@
     const rawTable = parseInt(params.get('table') || params.get('Table') || params.get('t') || '1', 10);
     const tableNumber = (!isNaN(rawTable) && rawTable >= 1 && rawTable <= TOTAL_TABLES) ? String(rawTable) : '1';
 
-    // Default language set to English
     let currentLang = 'en';
     let pendingItem = null;
     let pendingExtraBase = null;
+    let syncRequestSeq = 0;
 
-    // Background Slider
     const bgSlides = Array.from(document.querySelectorAll('.slide-img'));
     let currentBgIdx = 0;
-
     setInterval(() => {
       if (bgSlides.length <= 1) return;
       bgSlides[currentBgIdx].classList.remove('active');
@@ -1340,27 +1332,19 @@
     let activeCategory = 'hot-coffee';
 
     function saveCart() {
-      // Old items will not persist after reload/new visit
-      try {
-        localStorage.removeItem(CART_STORAGE_KEY);
-      } catch (e) {}
+      try { localStorage.removeItem(CART_STORAGE_KEY); } catch (e) {}
     }
 
     function loadCart() {
-      // Always start with an empty cart on page load
       cart = {};
-      try {
-        localStorage.removeItem(CART_STORAGE_KEY);
-      } catch (e) {}
+      try { localStorage.removeItem(CART_STORAGE_KEY); } catch (e) {}
     }
 
     function clearCartAll() {
       cart = {};
       const noteEl = document.getElementById('orderNote');
       if (noteEl) noteEl.value = '';
-      try {
-        localStorage.removeItem(CART_STORAGE_KEY);
-      } catch (e) {}
+      try { localStorage.removeItem(CART_STORAGE_KEY); } catch (e) {}
       updateTotal();
       renderMenu();
       renderBillItems();
@@ -1384,30 +1368,6 @@
       return null;
     }
 
-    function applySavedPizzaSizesToMenu() {
-      let savedMap = {};
-      try {
-        savedMap = JSON.parse(localStorage.getItem(PIZZA_SIZES_KEY)) || {};
-      } catch (e) {
-        savedMap = {};
-      }
-      menuData.forEach(item => {
-        if (item.isPizza && Array.isArray(item.sizes) && savedMap[item.id]) {
-          item.sizes = item.sizes.map(s => {
-            const match = savedMap[item.id].find(x => x.name === s.name);
-            const isEn = match ? (match.enabled !== false) : (s.enabled !== false);
-            if (!isEn) {
-              const cartKey = item.id + '_' + s.name;
-              if (cart[cartKey]) delete cart[cartKey];
-            }
-            return { ...s, price: (match && match.price) || s.price, enabled: isEn };
-          });
-          const anySizeOn = item.sizes.some(s => s.enabled !== false);
-          item.isAvailable = anySizeOn;
-        }
-      });
-    }
-
     function applyRowFromSource(r) {
       const rowId = Number(r.id ?? r.ID ?? r.Id);
       if (isNaN(rowId)) return;
@@ -1417,6 +1377,7 @@
       const nameRaw = String(r.name ?? r.Name ?? '').trim();
       const priceRaw = r.price ?? r.Price;
       const statusRaw = r.status ?? r.Status;
+      const isAvailBool = (typeof r.isAvailable === 'boolean') ? r.isAvailable : null;
       const photoRaw = r.photo ?? r.Photo ?? r.img ?? r.image;
       const extrasRaw = parseExtrasField(r.extras ?? r.Extras ?? r.addons);
 
@@ -1438,23 +1399,17 @@
       }
 
       if (nameRaw !== '') item.name = nameRaw;
-      if (catRaw !== '' && categoriesList.some(c => c.id === catRaw)) {
-        item.cat = catRaw;
-      }
+      if (catRaw !== '' && categoriesList.some(c => c.id === catRaw)) item.cat = catRaw;
       if (priceRaw !== undefined && priceRaw !== null && String(priceRaw).trim() !== '') {
         const pNum = Number(priceRaw);
         if (!isNaN(pNum) && pNum > 0) item.price = pNum;
       }
-      if (photoRaw !== undefined && photoRaw !== null) {
-        item.img = String(photoRaw).trim();
-      }
-      if (extrasRaw !== null) {
-        item.extras = extrasRaw;
-      }
+      if (photoRaw !== undefined && photoRaw !== null) item.img = String(photoRaw).trim();
+      if (extrasRaw !== null) item.extras = extrasRaw;
 
       if (item.isPizza && Array.isArray(item.sizes)) {
-        const en9 = (r.en9 !== undefined) ? Boolean(r.en9) : ((r.en8 !== undefined) ? Boolean(r.en8) : parseSheetBool(statusRaw, true));
-        const en12 = (r.en12 !== undefined) ? Boolean(r.en12) : ((r.en11 !== undefined) ? Boolean(r.en11) : true);
+        const en9 = (typeof r.en9 === 'boolean') ? r.en9 : ((typeof r.en8 === 'boolean') ? r.en8 : parseSheetBool(statusRaw, true));
+        const en12 = (typeof r.en12 === 'boolean') ? r.en12 : ((typeof r.en11 === 'boolean') ? r.en11 : true);
         const s9 = item.sizes.find(s => s.name.includes('9'));
         const s12 = item.sizes.find(s => s.name.includes('12'));
         if (s9) {
@@ -1466,6 +1421,8 @@
 
         if (!en9 && cart[item.id + '_9 Inch']) delete cart[item.id + '_9 Inch'];
         if (!en12 && cart[item.id + '_12 Inch']) delete cart[item.id + '_12 Inch'];
+      } else if (isAvailBool !== null) {
+        item.isAvailable = isAvailBool;
       } else if (statusRaw !== undefined && statusRaw !== null && String(statusRaw).trim() !== '') {
         item.isAvailable = parseSheetBool(statusRaw, true);
       }
@@ -1485,7 +1442,8 @@
     }
 
     async function syncWithSheet() {
-      let synced = false;
+      const mySeq = ++syncRequestSeq;
+      let syncedList = null;
 
       if (SCRIPT_URL) {
         try {
@@ -1493,28 +1451,25 @@
           const data = await res.json();
           const list = Array.isArray(data) ? data : (data.items || data.rows || data.data || []);
           if (Array.isArray(list) && list.length > 0) {
-            list.forEach(row => {
-              applyRowFromSource(row);
-              synced = true;
-            });
+            syncedList = list;
           }
         } catch (e) {}
       }
 
-      if (!synced && SHEET_ID) {
+      if (!syncedList && SHEET_ID) {
         try {
           const gvizUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&_=${Date.now()}`;
           const res = await fetch(gvizUrl, { cache: "no-store" });
           const text = await res.text();
           const json = JSON.parse(text.substring(47).slice(0, -2));
-          const rows = json.table.rows;
-
-          rows.forEach(r => {
-            const c = r.c;
-            if (c && c[0] && c[0].v !== null) {
+          const rows = json.table.rows || [];
+          syncedList = rows
+            .filter(r => r && r.c && r.c[0] && r.c[0].v !== null)
+            .map(r => {
+              const c = r.c;
               const colE = (c[4] && c[4].v !== null) ? String(c[4].v) : 'on';
               const colF = (c[5] && c[5].v !== null) ? String(c[5].v) : '';
-              applyRowFromSource({
+              return {
                 id: Number(c[0].v),
                 category: (c[1] && c[1].v !== null) ? String(c[1].v) : '',
                 name: (c[2] && c[2].v !== null) ? String(c[2].v) : '',
@@ -1524,17 +1479,21 @@
                 en12: colF !== '' ? parseSheetBool(colF, true) : true,
                 photo: (c[6] && c[6].v !== null) ? String(c[6].v) : '',
                 extras: (c[7] && c[7].v !== null) ? String(c[7].v) : null
-              });
-            }
-          });
+              };
+            });
         } catch (err) {}
       }
 
-      saveCart();
-      updateTotal();
-      renderMenu();
-      if (document.getElementById('billModal').classList.contains('active')) {
-        renderBillItems();
+      // Ignore out-of-order stale responses so ON/OFF never flips back
+      if (mySeq !== syncRequestSeq) return;
+
+      if (Array.isArray(syncedList) && syncedList.length > 0) {
+        syncedList.forEach(row => applyRowFromSource(row));
+        updateTotal();
+        renderMenu();
+        if (document.getElementById('billModal').classList.contains('active')) {
+          renderBillItems();
+        }
       }
     }
 
@@ -2030,7 +1989,6 @@
       }
     }
 
-    // Direct WhatsApp / WhatsApp Business Open
     function openWhatsAppUnified(phone, text) {
       const encodedText = encodeURIComponent(text);
       const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedText}`;
@@ -2090,22 +2048,16 @@
                     noteText + `\n\n` +
                     `_Please confirm the order._`;
 
-      // Clear cart & note immediately so old items do not stay saved for the next order
       clearCartAll();
-
-      // Show Thank You popup on the website right as WhatsApp opens
       document.getElementById('billModal').classList.remove('active');
       document.getElementById('thankYouModal').classList.add('active');
-
-      // Open WhatsApp / WhatsApp Business directly
       openWhatsAppUnified(RESTAURANT_PHONE, message);
     }
 
     loadCart();
     setLanguage('en');
-    applySavedPizzaSizesToMenu();
     syncWithSheet();
-    setInterval(syncWithSheet, 5000);
+    setInterval(syncWithSheet, 2000);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) syncWithSheet();
     });
