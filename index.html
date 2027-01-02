@@ -1384,31 +1384,6 @@
       return null;
     }
 
-    function applyLocalDashboardData() {
-      try {
-        const dashItems = JSON.parse(localStorage.getItem(DB_KEY));
-        if (Array.isArray(dashItems) && dashItems.length > 0) {
-          dashItems.forEach(d => {
-            let item = menuData.find(m => Number(m.id) === Number(d.id));
-            if (item) {
-              Object.assign(item, d);
-            } else {
-              menuData.push(d);
-            }
-          });
-        }
-      } catch (e) {}
-
-      try {
-        const extrasMap = JSON.parse(localStorage.getItem(EXTRAS_KEY)) || {};
-        menuData.forEach(item => {
-          if (Array.isArray(extrasMap[item.id])) {
-            item.extras = extrasMap[item.id];
-          }
-        });
-      } catch (e) {}
-    }
-
     function applySavedPizzaSizesToMenu() {
       let savedMap = {};
       try {
@@ -1555,7 +1530,6 @@
         } catch (err) {}
       }
 
-      applyLocalDashboardData();
       saveCart();
       updateTotal();
       renderMenu();
@@ -1563,16 +1537,6 @@
         renderBillItems();
       }
     }
-
-    // Live instant sync when Dashboard updates in same browser
-    window.addEventListener('storage', (e) => {
-      if (e.key === DB_KEY || e.key === EXTRAS_KEY || e.key === PIZZA_SIZES_KEY) {
-        applyLocalDashboardData();
-        applySavedPizzaSizesToMenu();
-        renderMenu();
-        updateTotal();
-      }
-    });
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -2139,10 +2103,9 @@
 
     loadCart();
     setLanguage('en');
-    applyLocalDashboardData();
     applySavedPizzaSizesToMenu();
     syncWithSheet();
-    setInterval(syncWithSheet, 30000);
+    setInterval(syncWithSheet, 5000);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) syncWithSheet();
     });
